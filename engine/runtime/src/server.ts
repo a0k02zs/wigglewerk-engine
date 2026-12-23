@@ -10,6 +10,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { fileURLToPath } from "node:url";
 import { loadWorkflows } from "./load.ts";
 import { MemoryStore } from "./memory-store.ts";
+import { claudeAgent } from "./claude-agent.ts";
 import { mockHandlers } from "./mock.ts";
 import { PgStore } from "./pg-store.ts";
 import { Engine } from "./runner.ts";
@@ -236,6 +237,13 @@ export function unconnectedHandlers(): Handlers {
   return { agent: no("agent"), tool: no("tool"), check: no("compliance check") };
 }
 
+const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
+function agentEffort(v: string | undefined): (typeof EFFORTS)[number] | undefined {
+  if (!v) return undefined;
+  if (!(EFFORTS as readonly string[]).includes(v)) throw new Error(`WIGGLEWERK_ENGINE_AGENT_EFFORT must be one of ${EFFORTS.join(", ")}`);
+  return v as (typeof EFFORTS)[number];
+}
+
 export function authFromEnv(env: NodeJS.ProcessEnv = process.env): AuthConfig {
   let users: AuthConfig["users"];
   if (env.WIGGLEWERK_ENGINE_USER_TOKENS) {
@@ -260,6 +268,8 @@ async function main() {
   const store = env.DATABASE_URL ? await PgStore.connect(env.DATABASE_URL) : new MemoryStore();
   // Mock handlers do no real work. They are allowed only in development.
   const handlers = dev && env.WIGGLEWERK_ENGINE_HANDLERS === "mock" ? mockHandlers() : unconnectedHandlers();
+  // WIGGLEWERK_ENGINE_AGENT=claude runs agent steps on the Claude API. Tool steps and compliance checks stay unconnected.
+  if (env.WIGGLEWERK_ENGINE_AGENT === "claude") handlers.agent = claudeAgent({ effort: agentEffort(env.WIGGLEWERK_ENGINE_AGENT_EFFORT) });
   const engine = new Engine({ store, handlers });
   const { workflows, errors } = loadWorkflows();
   let ok = 0;

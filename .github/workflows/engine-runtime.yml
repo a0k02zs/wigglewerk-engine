@@ -1,10 +1,10 @@
 name: engine-runtime
 on:
   pull_request:
-    paths: ["engine/**", "services/*/workflows/**", ".github/workflows/engine-runtime.yml"]
+    paths: ["engine/**", "services/*/workflows/**", "services/*/prompts/**", "services/*/schemas/**", "services/*/config/market-rules.json", ".github/workflows/engine-runtime.yml"]
   push:
     branches: [main]
-    paths: ["engine/**", "services/*/workflows/**"]
+    paths: ["engine/**", "services/*/workflows/**", "services/*/prompts/**", "services/*/schemas/**", "services/*/config/market-rules.json"]
 jobs:
   test:
     runs-on: ubuntu-latest
