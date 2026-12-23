@@ -18,6 +18,9 @@ The rules of a run are in [`engine/specs/workflow.md`](../specs/workflow.md), se
 | `src/server.ts` | The HTTP API (`engine/contracts/openapi.yaml`) and the start command. |
 | `src/simulate.ts` | The run simulator. It tries every outcome of every decision point of a workflow. |
 | `src/mock.ts` | Handlers that do no real work. Tests, the simulator and development use them. |
+| `src/agent-registry.ts` | Finds the prompt and the output schema of every agent step in `services/*/prompts` and `services/*/schemas`. |
+| `src/claude-agent.ts` | The Claude agent adapter. It runs an agent step on the Claude API and checks the answer against the output schema. |
+| `scripts/try-agent.ts` | Runs 1 agent step on 1 client brain, outside a workflow, to test a prompt. |
 
 ## Commands
 
@@ -54,13 +57,16 @@ The engine registers each workflow in `services/*/workflows` when it starts. It 
 | `WIGGLEWERK_ENGINE_TICK_SECONDS` | How frequently the engine looks for waits, retries and timeouts that are due. Default `30`. |
 | `WIGGLEWERK_ENGINE_DEV` | `1` lets the engine start with no token and with the memory store. Do not set it in production. |
 | `WIGGLEWERK_ENGINE_HANDLERS` | `mock` uses the handlers that do no work. This works only with `WIGGLEWERK_ENGINE_DEV=1`. |
+| `WIGGLEWERK_ENGINE_AGENT` | `claude` runs agent steps on the Claude API. The engine then needs Claude API credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. |
+| `WIGGLEWERK_ENGINE_AGENT_EFFORT` | Optional: `low`, `medium`, `high`, `xhigh` or `max`. Without it each model uses its own default. |
 
 Do not put a token in the repository.
 
 ## Limits
 
 - **1 engine process for each database.** The process takes a Postgres advisory lock. A second process stops with an error.
-- **No adapters are connected.** An agent step, a tool step or a compliance check fails with "no adapter is connected". The integration adapters are a different build.
+- **Only the agent adapter is built.** With `WIGGLEWERK_ENGINE_AGENT=claude`, agent steps run on the Claude API. A tool step or a compliance check still fails with "no adapter is connected". Those adapters are a different build.
+- **The brain comes from the run input.** The agent adapter reads the client brain from `input.brain` until the engine has a brain store.
 - **No cron triggers.** A caller must start a run through `POST /runs` or an event.
 - **No loader for the functions of a service.** A `check` step that calls a service function (for example `flows.match`) needs a handler.
 - **People come from `WIGGLEWERK_ENGINE_USER_TOKENS`.** Personal sign-in and roles are a different build.
@@ -77,3 +83,23 @@ The limit is 250 ordered paths for each workflow. Above the limit, the simulator
 - `input`, `markets`: the input of the run.
 - `outputs`: outputs of agent and tool steps, when a later step needs a value.
 - `impossible`: paths that the data cannot take. Each entry needs a reason.
+
+## The Claude agent adapter
+
+`claudeAgent()` in `src/claude-agent.ts` runs 1 agent step:
+
+1. It finds the prompt by `agent.prompt_ref` and the service's `_preamble.md`.
+2. It fills `{brain}`, `{brain.client_name}`, `{market_rules}` and the other `{names}` of the prompt. The market rules are the service's `config/market-rules.json`, cut to the markets of the run.
+3. It sends the step input and the output schema. The system prompt is cached, because it is the same for each run of the step for 1 client.
+4. It reads the JSON answer and checks it against `agent.output_schema`.
+
+An answer that is not JSON or does not match the schema throws a retryable error, so the runner tries the step again. A refusal or an answer cut off at `max_tokens` fails the step at once. A request uses the model that the step names; Opus and Sonnet requests turn on the server-side refusal fallback. The adapter only returns JSON. It never sends, posts, spends or signs.
+
+To test 1 prompt on a client brain, with no workflow run:
+
+```bash
+node scripts/try-agent.ts --prompt social/creator@1 --brain brain.json --input input.json --markets GB,AE --dry   # prints the request, calls nothing
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+node scripts/try-agent.ts --prompt social/creator@1 --brain brain.json --input input.json --markets GB,AE         # calls Claude; billed
+```
+

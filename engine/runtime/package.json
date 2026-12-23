@@ -12,6 +12,9 @@
     "start": "node src/server.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
     "pg": "8.13.1"
   },
   "devDependencies": {
