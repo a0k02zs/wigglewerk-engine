@@ -214,7 +214,7 @@ export function VideoProjectPage() {
             <dt>Goal</dt><dd>{v.brief.objective}</dd>
             <dt>Platforms</dt><dd>{v.brief.platforms.map((x) => PLATFORMS.find((y) => y.id === x)?.name).join(", ")}</dd>
             <dt>Offer</dt><dd>{v.brief.offer || "None"} · CTA "{v.brief.cta}"</dd>
-            <dt>Key frame</dt><dd>{v.brief.key_frame_url ? <a href={v.brief.key_frame_url} target="_blank" rel="noopener noreferrer">Image <Icon name="external" size={12} /></a> : <span className="muted">None, so jobs are simulated</span>}</dd>
+            <dt>Key frame</dt><dd>{v.brief.key_frame_url ? <a href={v.brief.key_frame_url} target="_blank" rel="noopener noreferrer">Image <Icon name="external" size={12} /></a> : <span className="muted">None, so the video starts from the text</span>}</dd>
           </dl>
         </Card>
         <Card title={<span className="row gap-s"><Icon name="shield" /> Checks</span>} action={<Pill tone={v.checks.outcome === "pass" ? "good" : v.checks.outcome === "warn" ? "warn" : "bad"}>{v.checks.outcome}</Pill>}>
