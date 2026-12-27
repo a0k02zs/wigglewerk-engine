@@ -40,7 +40,7 @@ export function LineChart({ rows, series, height = 220, format = compact }: {
         ))}
         {rows.map((r, i) => (i % 7 === 0 ? <text key={i} x={x(i)} y={height - 6} textAnchor="middle" className="axis">{String(r.date).slice(5)}</text> : null))}
         {series.map((s) => (
-          <path key={s.key} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round"
+          <path key={s.key} fill="none" stroke={s.color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"
             d={rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(Number(r[s.key] ?? 0)).toFixed(1)}`).join("")} />
         ))}
         {hover !== null && (

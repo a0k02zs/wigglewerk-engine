@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-ro
 import type { Client, Overview, ServiceInfo, User } from "../server/types";
 import { currentUserId, setCurrentUserId, useApi } from "./api";
 import { AccessGate, type Session } from "./components/AccessGate";
+import { Wordmark } from "./components/Brand";
 import { Icon, type IconName } from "./components/icons";
 import { AnalyticsPage } from "./pages/Analytics";
 import { ApprovalsPage } from "./pages/Approvals";
@@ -63,9 +64,9 @@ function Shell({ session, signOut }: { session: Session; signOut: () => void }) 
       <a className="skip" href="#main">Skip to content</a>
       <aside className={`side${menu ? " open" : ""}`}>
         <div className="brand">
-          <span className="logo" aria-hidden>P</span>
+          <Wordmark className="side-logo" />
           <div className="brand-text">
-            <b>Wigglewerk</b> Command Centre
+            <span className="brand-name">Command Centre</span>
             <div className="small dim">Engine contract {meta.data?.contract_version ?? "…"}</div>
           </div>
           <button className="icon-btn menu-btn" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
