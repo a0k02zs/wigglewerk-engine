@@ -5,6 +5,7 @@ import { createApp } from "../server/app.js";
 import { catalog, SERVICES } from "../server/catalog.js";
 import type { Fetch } from "../server/connections.js";
 import { clientLinks, serviceLinks } from "../server/links.js";
+import { publicImageUrl } from "../server/video.js";
 import { Store } from "../server/store.js";
 import { Workspace } from "../server/workspace.js";
 
@@ -173,7 +174,7 @@ describe("video studio (beta)", () => {
     expect(p.checks.ai_labels.map((l: { label: string }) => l.label).join(" ")).toMatch(/AI info.*AI-generated/);
     const sb = (await call("POST", `/video/projects/${p.id}/storyboard`)).body;
     expect(sb.shots.length).toBe(4);
-    expect(new Set(sb.shots.map((s: { engine: string }) => s.engine))).toEqual(new Set(["runway", "higgsfield"]));
+    expect(new Set(sb.shots.map((s: { engine: string }) => s.engine))).toEqual(new Set(["wan"]));
     expect((await call("POST", `/video/projects/${p.id}/export`)).status).toBe(409);
     const gen = (await call("POST", `/video/projects/${p.id}/generate`)).body;
     expect(gen.variants.length).toBe(3);
@@ -193,6 +194,58 @@ describe("video studio (beta)", () => {
     const done = (await call("POST", `/video/projects/${p.id}/export`)).body;
     expect(done.status).toBe("exported");
     expect(done.export.files[0].label).toMatch(/AI info/);
+  });
+
+  it("runs Wan 2.2 on the self-hosted ComfyUI server, with or without a key frame", async () => {
+    const calls: Array<{ url: string; init?: RequestInit }> = [];
+    const fetcher: Fetch = async (url, init) => {
+      calls.push({ url, init });
+      if (url === "https://cdn.example.com/serum.png") return new Response(new Uint8Array([1, 2, 3]), { headers: { "content-type": "image/png" } });
+      if (url.endsWith("/upload/image")) return Response.json({ name: "key.png", subfolder: "", type: "input" });
+      if (url.endsWith("/prompt")) return Response.json({ prompt_id: `p-${calls.length}` });
+      const id = url.split("/history/")[1];
+      return Response.json({ [id]: { status: { status_str: "success" }, outputs: { "58": { images: [{ filename: "ad_00001_.mp4", subfolder: "wigglewerk", type: "output" }], animated: [true] } } } });
+    };
+    const { call, byName } = setup({ env: { COMFYUI_URL: "https://gpu.example.com/", COMFYUI_TOKEN: "cf-secret" }, fetch: fetcher });
+    const run = async (extra: Record<string, unknown>) => {
+      calls.length = 0;
+      const p = (await call("POST", "/video/projects", brief(byName("Lumen").id, extra))).body;
+      await call("POST", `/video/projects/${p.id}/storyboard`);
+      const gen = (await call("POST", `/video/projects/${p.id}/generate`)).body;
+      const graphs = calls.filter((c) => c.url.endsWith("/prompt")).map((c) => JSON.parse(String(c.init!.body)).prompt);
+      return { p, gen, graphs };
+    };
+    const text = await run({});
+    expect(text.gen.variants.flatMap((v: { jobs: Array<{ mode: string }> }) => v.jobs.map((j) => j.mode))).toEqual(Array(12).fill("live"));
+    expect(text.graphs[0]["56"]).toBeUndefined();
+    expect(text.graphs[0]["55"].inputs).toMatchObject({ width: 704, height: 1280, length: 97 });
+    expect(new Set(text.graphs.map((g) => g["3"].inputs.seed)).size).toBe(12);
+
+    const image = await run({ key_frame_url: "https://cdn.example.com/serum.png" });
+    expect(image.graphs[0]["56"].inputs.image).toBe("key.png");
+    expect(image.graphs[0]["55"].inputs.start_image).toEqual(["56", 0]);
+    expect(calls.filter((c) => c.url.endsWith("/upload/image"))).toHaveLength(1);
+    // The token goes only to our own server, never to the website that holds the key frame or to the browser.
+    for (const c of calls) expect((c.init?.headers as Record<string, string> | undefined)?.Authorization).toBe(c.url.startsWith("https://gpu.example.com/") ? "Bearer cf-secret" : undefined);
+    expect(JSON.stringify(image.gen)).not.toContain("cf-secret");
+    const after = (await call("POST", `/video/projects/${image.p.id}/refresh`)).body;
+    expect(after.status).toBe("review");
+    expect(after.variants[0].jobs[0].output_url).toBe("https://gpu.example.com/view?filename=ad_00001_.mp4&subfolder=wigglewerk&type=output");
+  });
+
+  it("does not download a key frame from a private address", () => {
+    for (const u of ["https://127.0.0.1/a.png", "https://169.254.169.254/a.png", "https://[::1]/a.png", "https://localhost/a.png", "https://db.internal/a.png", "https://x.example.com:8443/a.png", "http://example.com/a.png"]) {
+      expect(() => publicImageUrl(u), u).toThrow(/public https/);
+    }
+    expect(publicImageUrl("https://cdn.example.com/a.png").hostname).toBe("cdn.example.com");
+  });
+
+  it("offers a paid engine only when its key is set", async () => {
+    const { call, byName } = setup();
+    const p = (await call("POST", "/video/projects", brief(byName("Lumen").id))).body;
+    await call("POST", `/video/projects/${p.id}/storyboard`);
+    const v = (await call("PUT", `/video/projects/${p.id}/shots`, { shots: [{ id: "s1", engine: "runway" }] })).body;
+    expect(v.shots[0].engine).toBe("wan");
   });
 
   it("calls the Runway API with the server key when one is set and a key frame exists", async () => {

@@ -88,7 +88,7 @@
         "prompt_ref": "cro/researcher@1",
         "tools": [
           "clarity.insights.read",
-          "hotjar.surveys.read",
+          "surveys.read",
           "brain.search"
         ],
         "output_schema": "cro/evidence@1"
@@ -209,7 +209,7 @@
       "needs": [
         "build"
       ],
-      "name": "Create the variant as a draft (not live) in VWO or Optimizely",
+      "name": "Create the variant as a draft (not live) in GrowthBook",
       "tool": {
         "name": "cro",
         "action": "experiment.create_draft",

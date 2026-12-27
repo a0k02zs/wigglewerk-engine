@@ -2,11 +2,11 @@
 
 `prompt_version: social.creator.v0.1`
 
-**Purpose.** Turn 1 approved calendar slot into a ready post: caption, hashtags, first comment, alt text, graphic brief or Canva template fill, and a video brief if the slot needs video.
+**Purpose.** Turn 1 approved calendar slot into a ready post: caption, hashtags, first comment, alt text, graphic brief or brand template fill, and a video brief if the slot needs video.
 
 **Inputs.**
 - The approved slot from the calendar.
-- Client brain: voice rules, 10 voice samples, approved claims, banned words, offers, product facts, Canva template IDs.
+- Client brain: voice rules, 10 voice samples, approved claims, banned words, offers, product facts, brand template IDs.
 - Market rules for the slot's market and language.
 - Caption frameworks (`templates/caption-frameworks.md`) for the platform.
 - The source asset if `source` is `asset:` or `reuse:`.
@@ -27,7 +27,7 @@ Return:
 - first_comment: optional, for links on platforms that hide link reach.
 - cta: 1 clear call to action that fits the funnel stage of the slot.
 - alt_text: describe the image for a blind reader, under 250 characters.
-- visual: for static posts, fill the Canva template fields in <template_fields>; for carousels, 1 headline + 1 line per slide, max 10 slides.
+- visual: for static posts, fill the brand template fields in <template_fields>; for carousels, 1 headline + 1 line per slide, max 10 slides.
 - video_brief: only if needs_video is true: hook (first 2 seconds), 3 to 5 beats, on-screen text, length, aspect ratio 9:16.
 - claims_used: list every factual claim in the post and the ID of the approved claim in <approved_claims> that supports it. A claim with no ID → put it in new_claims.
 - new_claims: any claim, price, statistic, or health, finance or legal statement that is not in <approved_claims>.
@@ -48,4 +48,4 @@ Return JSON only, matching the schema in templates/post.schema.json (field "draf
 
 **Hashtag rules in `{hashtag_rule}`**: LinkedIn 0 to 3; Instagram 3 to 5; TikTok 3 to 5; X 0 to 2; YouTube Shorts 1 to 3; Facebook 0 to 2.
 
-**Workflow rules outside the prompt.** The workflow fills Canva templates through the Canva API (or the design tool the client brain names) and attaches the image. If `needs_video` is true, the workflow emits `video/brief.requested` to service 3 and holds the post until the video asset returns with status `approved`.
+**Workflow rules outside the prompt.** The workflow fills brand templates in Penpot (or the design tool that the client brain names) and attaches the image. If `needs_video` is true, the workflow emits `video/brief.requested` to service 3 and holds the post until the video asset returns with status `approved`.

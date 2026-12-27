@@ -7,7 +7,7 @@ The workflow layer runs every service pipeline from the plan. A pipeline is data
 | Type | What it does | Notes |
 |------|--------------|-------|
 | `agent` | Calls Claude with the client brain, the step input and a prompt template. Returns JSON that matches `output_schema`. | Reads the brain by default (`reads_brain: true`). Model default `claude-opus-5-5` for writing and strategy, `claude-haiku-5-5` for classification. |
-| `tool` | Calls an integration (Klaviyo, Meta Ads, Canva, HubSpot, ...). | Each tool action has a `risk` level (§5). |
+| `tool` | Calls an integration (Mautic, Meta Ads, Penpot, Twenty, ...). | Each tool action has a `risk` level (§5). |
 | `check` | Runs brand score, compliance, spam, links, accessibility or fact checks. | `compliance` calls `POST /compliance/check`. A `block` fails the step. |
 | `gate` | Opens an approval inbox item and waits for `engine/approval.decided`. | See `approval-inbox.md`. |
 | `wait` | Waits for an event or a time (for example, A/B test end). | |
@@ -120,7 +120,7 @@ The plan's "never alone" list is code. `POST /workflows` rejects a definition th
 | G9. Live site changes | Tool actions that change a client website (robots.txt, redirects, canonicals, templates, tracking tags) are risk `write_external` and always need a `go_live` gate with `client_developer` or `ops_lead`. This gate can never be skipped. |
 | G10. Removals are never blocked | Risk `remove` (hide or unpublish a post, pull an asset whose rights expired, pause an ad) needs no compliance check and no gate. It is logged and sends `engine/outbound.recorded` with `type=failed` only on error. Removing is always the safe direction. |
 
-Note on G10: opt-out and suppression syncs to a provider (for example a STOP keyword sent to Twilio or Klaviyo) use risk `remove`. They never wait on a check.
+Note on G10: opt-out and suppression syncs to a provider (for example a STOP keyword sent to the SMS or email platform) use risk `remove`. They never wait on a check.
 
 ## 6. Agent context
 

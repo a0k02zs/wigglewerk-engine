@@ -51,11 +51,11 @@ export function VideoStudioPage() {
   const eligible = clients.data.filter((c) => c.services.includes("video"));
   return (
     <>
-      <PageHead title="Video studio" sub={<>AI ads made with Runway and Higgsfield. Brief, script and storyboard, 3 variants, client approval, then export with AI labels. <Pill tone="info">Beta</Pill></>}
+      <PageHead title="Video studio" sub={<>AI ads made with Wan 2.2, a free self-hosted video model. Brief, script and storyboard, 3 variants, client approval, then export with AI labels. <Pill tone="info">Beta</Pill></>}
         actions={<button className="btn btn-primary" onClick={() => setParams({ new: "1" })}><Icon name="plus" size={16} /> New AI ad</button>} />
       <Card title="Engines">
-        <Engines engines={integ.data.engines} />
-        <p className="small muted">API keys stay on the server and never reach the browser. A live job also needs a key frame image URL, because both engines animate an image. Without them the studio simulates the jobs so the team can try the flow.</p>
+        <Engines engines={integ.data.engines.filter((e) => !e.paid || e.live)} />
+        <p className="small muted">Wan 2.2 runs on our own ComfyUI server, so there is no fee for each video. Until that server is connected, the studio simulates the jobs so the team can try the flow.</p>
       </Card>
       {open && <BriefForm clients={eligible} onClose={() => setParams({})} />}
       <Card title={`Projects (${projects.data.length})`} className="flush">
@@ -146,9 +146,9 @@ function BriefForm({ clients, onClose }: { clients: Client[]; onClose: () => voi
           <label className="field"><span>Call to action</span><input type="text" value={f.cta} onChange={set("cta")} /></label>
           <label className="field"><span>Look and feel</span><input type="text" value={f.style} onChange={set("style")} placeholder="bright, natural light, premium" /></label>
         </div>
-        <label className="field"><span>Key frame image URL (needed for live generation)</span>
+        <label className="field"><span>Key frame image URL (optional)</span>
           <input type="text" inputMode="url" value={f.key_frame_url} onChange={set("key_frame_url")} placeholder="https://… product photo the client owns" />
-          <small className="muted">Use an image the client owns or has rights to. Runway and Higgsfield animate it.</small>
+          <small className="muted">Use an image the client owns or has rights to. Wan 2.2 animates it. Without an image, it works from the text.</small>
         </label>
         <label className="check"><input type="checkbox" checked={likeness} onChange={(e) => setLikeness(e.target.checked)} /> The ad uses a real person's face or voice (avatar, voice clone, or a real creator)</label>
         {likeness && <label className="field"><span>Written consent reference</span><input type="text" value={f.likeness_consent_ref} onChange={set("likeness_consent_ref")} placeholder="Release form ID or contract link" /><small className="muted">Required before generation (rule G8).</small></label>}
@@ -168,6 +168,8 @@ export function VideoProjectPage() {
   const { id } = useParams();
   const p = useApi<VideoProject>(`/video/projects/${id}`);
   const clients = useApi<Client[]>("/clients");
+  const integ = useApi<{ engines: EngineStatus[] }>("/integrations");
+  const engines = integ.data?.engines ?? [];
   const [busy, setBusy] = useState(false);
   const toast = useToast();
   const status = p.data?.status;
@@ -212,7 +214,7 @@ export function VideoProjectPage() {
             <dt>Goal</dt><dd>{v.brief.objective}</dd>
             <dt>Platforms</dt><dd>{v.brief.platforms.map((x) => PLATFORMS.find((y) => y.id === x)?.name).join(", ")}</dd>
             <dt>Offer</dt><dd>{v.brief.offer || "None"} · CTA "{v.brief.cta}"</dd>
-            <dt>Key frame</dt><dd>{v.brief.key_frame_url ? <a href={v.brief.key_frame_url} target="_blank" rel="noopener noreferrer">Image <Icon name="external" size={12} /></a> : <span className="muted">None, so jobs are simulated</span>}</dd>
+            <dt>Key frame</dt><dd>{v.brief.key_frame_url ? <a href={v.brief.key_frame_url} target="_blank" rel="noopener noreferrer">Image <Icon name="external" size={12} /></a> : <span className="muted">None, so the video starts from the text</span>}</dd>
           </dl>
         </Card>
         <Card title={<span className="row gap-s"><Icon name="shield" /> Checks</span>} action={<Pill tone={v.checks.outcome === "pass" ? "good" : v.checks.outcome === "warn" ? "warn" : "bad"}>{v.checks.outcome}</Pill>}>
@@ -225,7 +227,7 @@ export function VideoProjectPage() {
       </div>
 
       <Card title="Script and storyboard" action={!locked && <button className="btn btn-sm" disabled={busy} onClick={() => act("storyboard", {}, "Storyboard written.")}><Icon name="sparkles" size={14} /> {v.shots.length ? "Write again" : "Write script and storyboard"}</button>}>
-        {!v.script ? <p className="muted">The app writes a hook, a voice-over line per shot and a storyboard from the brief and the client's tone. Each shot goes to the engine that suits it: Higgsfield for people and camera moves, Runway for product and scene shots. You can change it.</p> : (
+        {!v.script ? <p className="muted">The app writes a hook, a voice-over line per shot and a storyboard from the brief and the client's tone. Wan 2.2 makes every shot. You can change the text of each shot.</p> : (
           <>
             <p><b>Hook:</b> {v.script.hook} <span className="muted">· CTA: {v.script.cta}</span></p>
             <div className="shots">
@@ -236,14 +238,14 @@ export function VideoProjectPage() {
                   <div className="small muted">On screen: "{s.on_screen_text}"</div>
                   <label className="field compact"><span>Engine</span>
                     <select value={s.engine} disabled={locked || busy} onChange={(e) => void send("PUT", `/video/projects/${v.id}/shots`, { shots: [{ id: s.id, engine: e.target.value }] })}>
-                      <option value="runway">Runway</option><option value="higgsfield">Higgsfield</option>
+                      {engines.filter((e) => !e.paid || e.live || e.id === s.engine).map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
                     </select>
                   </label>
                   <details><summary className="small">Prompt</summary><p className="small mono prompt">{s.prompt}</p></details>
                 </div>
               ))}
             </div>
-            {!locked && <div className="row end"><button className="btn btn-primary" disabled={busy || v.checks.outcome === "block"} onClick={() => act("generate", {}, "Generating 3 variants.")}><Icon name="video" size={16} /> Generate 3 variants</button></div>}
+            {!locked && <div className="row end"><button className="btn btn-primary" disabled={busy || v.checks.outcome === "block"} onClick={() => act("generate", {}, "Generating variants.")}><Icon name="video" size={16} /> Generate variants</button></div>}
             {v.checks.outcome === "block" && <p className="small bad-text">Generation is blocked until the checks pass.</p>}
           </>
         )}

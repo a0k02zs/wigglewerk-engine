@@ -101,8 +101,8 @@ All targets are planning estimates, not measured data.
 
 ## 8. Tools
 
-Plan list: Notion, Google Docs, Surfer or Clearscope, Grammarly, WordPress, Webflow or Sanity, Canva.
-Engine stack: Claude API (`claude-opus-5-5` for writing, `claude-haiku-5-5` for checks), Inngest, Supabase.
+Free list: Nextcloud (documents), LanguageTool (grammar), WordPress (CMS) and Penpot (design), all self-hosted. Search Console and Bing Webmaster Tools give the keyword data. Use the client's own CMS if they have one.
+Engine stack: Claude API (`claude-opus-5-5` for writing, `claude-haiku-5-5` for checks), `engine/runtime`, Postgres.
 
 ## 9. What feeds this service, and what it feeds
 

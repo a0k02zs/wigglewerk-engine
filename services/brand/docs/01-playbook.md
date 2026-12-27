@@ -45,7 +45,7 @@ Each client gets the same 8 blocks. The names stay the same across clients, so a
 | 5 | Verbal identity | Voice traits, tone by situation, vocabulary, banned words, grammar and spelling rules per market, taglines, boilerplate | Yes |
 | 6 | Claims register | Approved claims with evidence and expiry date; claims that need approval; forbidden claims | Yes |
 | 7 | Visual identity | Logo set, colour, type, imagery, iconography, layout grid, motion basics, accessibility rules | Tokens and rules: yes. Files: links |
-| 8 | Templates | Social, email, ad, slide, document, video lower-thirds, in Figma and Canva | Links and IDs |
+| 8 | Templates | Social, email, ad, slide, document, video lower-thirds, in Penpot | Links and IDs |
 
 ## 4. B2B and B2C differences
 

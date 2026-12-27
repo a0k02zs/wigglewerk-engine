@@ -61,7 +61,7 @@
       "needs": [
         "write"
       ],
-      "name": "Fill Canva brand template, export per platform size",
+      "name": "Fill the brand template, export per platform size",
       "tool": {
         "name": "canva",
         "action": "template.fill_and_export",

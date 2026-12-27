@@ -39,7 +39,7 @@ All codes are in the engine `contracts/enums.json` → `kpis` (the search codes 
 | **`cwv_pass_rate`** | % of URLs that pass Core Web Vitals (field data) | CrUX | 75%+ |
 | **`index_coverage`** | Indexed pages ÷ pages that should be indexed | GSC | 95%+ |
 | **`pages_published`** | Expert-signed pages live this month | CMS | Per package |
-| **`referring_domains_new`** | New referring domains with authority above the client's floor | Ahrefs/Semrush | Trend up |
+| **`referring_domains_new`** | New referring domains with authority above the client's floor | Bing Webmaster Tools, Search Console links report | Trend up |
 
 ### GEO
 

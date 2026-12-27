@@ -32,13 +32,25 @@ People still record the episodes and send the invites from their own mailbox.
 ## KPIs
 Shared codes: `reach`, `completion_rate`, `leads`, `sessions`. Service-only codes: `podcast.downloads_7d`, `podcast.downloads_30d`, `podcast.unique_listeners`, `podcast.followers`, `podcast.clip_views`.
 
-## Packages (indicative prices, GBP per month)
+## Packages (average market rates, December 2026, GBP per month, before VAT)
 | Tier | What it includes | Price |
 |---|---|---|
-| Podcast Starter | 2 episodes a month, audio only, show notes, 3 clips each | 2,000 |
-| Podcast Growth | 4 episodes a month, video podcast, guest booking, 5 clips each | 4,000 |
-| Podcast Network | Up to 3 shows, 8 episodes a month, ad reads, multi-language feeds | 7,500 |
+| Podcast Starter | 2 episodes a month, audio only, show notes, 3 clips each | 1,250 |
+| Podcast Growth | 4 episodes a month, video podcast, guest booking, 5 clips each | 3,000 |
+| Podcast Network | Up to 3 shows, 8 episodes a month, ad reads, multi-language feeds | 11,900 |
+
+Each price is the middle of the matching market rate band. The method and the sources are in `packages/README.md`.
+
+## Tools (free or self-hosted)
+| Job | Tool | Cost |
+|---|---|---|
+| Remote call with the guest | Jitsi Meet, on our own server | Free, Apache-2.0 |
+| Record each speaker's own track | Audacity (audio) or OBS Studio (video) | Free, GPL |
+| Edit, loudness (-16 LUFS), clips | Audacity and FFmpeg | Free, open source |
+| Transcript | whisper.cpp, on our own server | Free, MIT |
+| Feed, hosting and stats | Castopod, on our own server | Free, AGPL-3.0 |
+
+Each speaker records their own track on their own computer, because a call recording has lower quality. The producer sends the guest a short guide before the session.
 
 ## Open questions for Boss
-1. Which host to use for feeds and stats (Transistor, Buzzsprout or Captivate).
-2. Do we offer AI voice translation of episodes? That needs a voice_clone grant from each speaker.
+1. Do we offer AI voice translation of episodes? That needs a voice_clone grant from each speaker.

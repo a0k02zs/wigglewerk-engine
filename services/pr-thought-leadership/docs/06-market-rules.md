@@ -12,7 +12,7 @@ These rules apply in all 5 markets.
 
 | # | Rule | How the service applies it |
 |---|---|---|
-| G1 | Journalist data is personal data. Lists from Muck Rack, Cision or Meltwater still need a lawful basis, a privacy notice and an opt-out. | Each journalist is a party (kind `journalist`) with channel `press_pitch` and `attributes.consent_basis` `legitimate_interest` (or the local equivalent) and a source field. Every pitch has a 1-line opt-out. An opt-out removes the journalist from all clients' lists. |
+| G1 | Journalist data is personal data. A list that we make from public bylines, or a list from a vendor, still needs a lawful basis, a privacy notice and an opt-out. | Each journalist is a party (kind `journalist`) with channel `press_pitch` and `attributes.consent_basis` `legitimate_interest` (or the local equivalent) and a source field. Every pitch has a 1-line opt-out. An opt-out removes the journalist from all clients' lists. |
 | G2 | Listed clients have disclosure rules. Price-sensitive news goes to the market first. | Client intake records the stock exchange. If the client is listed, every announcement and every executive post on results, deals or guidance needs `client_legal` approval. Embargoes are never offered on price-sensitive news. |
 | G3 | Advertorials and paid placements must be labelled. | Any paid media placement is a paid ad, not PR. It goes to Service 11 or 2 with the local label ("Advertisement", "Sponsored", "Ad"). |
 | G4 | No invented quotes, customers, numbers or awards. | The QA agent blocks a draft that has a claim not on the approved claims list. New claims go to the claim gate. |

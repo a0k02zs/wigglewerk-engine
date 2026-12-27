@@ -1,5 +1,18 @@
 # Engine contract changelog
 
+## Free and self-hosted tools for all 23 services — 2026-12-28 (contract version stays 0.1.3)
+
+Boss decided that all services use free or self-hosted tools. `specs/free-tools.md` lists the tool, the licence and the cost that stays for each job.
+
+- **Registry:** 22 descriptions in `enums.tool_registry` name the new tools. No tool name, action name, schema or event changed. The tools `canva` and `figma` keep their names, but the default adapter is Penpot.
+- **Workflows:** 7 step titles and 1 agent read action name changed (`hotjar.surveys.read` is now `surveys.read` in `cro.optimization_test`). No step, gate or order changed.
+- **Client accounts:** if a client already pays for a tool such as HubSpot or Salesforce, the service can still use the client's account.
+- **Not built:** the adapters and the servers for these tools do not exist yet.
+
+## Free and self-hosted tools for services 19 to 23 — 2026-12-27 (contract version stays 0.1.3)
+
+Boss decided that these 5 services use only free or self-hosted tools. The descriptions of `app_store`, `podcast`, `listings`, `listening` and `translation` in `enums.tool_registry` name the new tools. No tool name, action name, schema or event changed, so no workflow changes its behaviour. The adapters are still not built.
+
 ## 0.1.3 — 2026-12-27 (additive; 5 new services)
 
 Boss added 5 services. Each one has its own folder, agents, workflows, rules and tests, like the first 18.

@@ -55,7 +55,7 @@
     {
       "id": "send_sms",
       "type": "tool",
-      "name": "Send SMS through the aggregator (Twilio, Infobip), throttled per sender",
+      "name": "Send SMS through the client's aggregator, throttled per sender",
       "needs": [
         "route"
       ],
@@ -89,7 +89,7 @@
     {
       "id": "send_push",
       "type": "tool",
-      "name": "Send the push notification (Braze, OneSignal)",
+      "name": "Send the push notification (Firebase Cloud Messaging or ntfy)",
       "needs": [
         "route"
       ],

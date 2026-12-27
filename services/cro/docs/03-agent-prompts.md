@@ -88,7 +88,7 @@ Role: you find why visitors drop off at the problem steps.
 
 Input:
 - problems: from cro-funnel-auditor
-- heatmap_summaries, recording_tags: from Microsoft Clarity or Hotjar
+- heatmap_summaries, recording_tags: from Microsoft Clarity
   (rage clicks, dead clicks, quick backs, scroll depth)
 - survey_answers: on-page survey answers, with market
 - customer_voice: reviews, support tickets, sales call notes
@@ -242,7 +242,7 @@ Task:
 3. Keep the consent block, the privacy link and the legal footer for the
    market. Never remove them.
 4. For a test, output the variant as a change set for the test tool
-   (VWO or Optimizely), not a copy of the whole page.
+   (GrowthBook), not a copy of the whole page.
 5. Keep images under 200 KB, set width and height on every image, and lazy
    load images below the fold.
 

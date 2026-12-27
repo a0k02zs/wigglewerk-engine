@@ -29,13 +29,23 @@ Shared employees do the rest: Localizer (localisation service) for each new loca
 ## KPIs
 Shared codes: `impressions`, `conversions` (installs), `cvr`, `avg_rating`, `review_count`. Service-only codes: `aso.product_page_views`, `aso.keywords_top10`, `aso.install_cvr`, `aso.review_reply_rate`.
 
-## Packages (indicative prices, GBP per month)
+## Packages (average market rates, December 2026, GBP per month, before VAT)
 | Tier | What it includes | Price |
 |---|---|---|
-| ASO Starter | 1 app, 1 store, 2 locales, monthly listing update, review replies | 1,200 |
-| ASO Growth | 1 app, 2 stores, up to 6 locales, 1 experiment a month | 2,500 |
-| ASO Scale | Up to 3 apps, all stores and locales, 2 experiments a month, campaign product pages | 4,500 |
+| ASO Starter | 1 app, 1 store, 2 locales, monthly listing update, review replies | 2,100 |
+| ASO Growth | 1 app, 2 stores, up to 6 locales, 1 experiment a month | 3,450 |
+| ASO Scale | Up to 3 apps, all stores and locales, 2 experiments a month, campaign product pages | 7,700 |
+
+Each price is the middle of the matching market rate band. The method and the sources are in `packages/README.md`.
+
+## Tools (free or self-hosted)
+| Job | Tool | Cost |
+|---|---|---|
+| Listings, review replies, store tests | App Store Connect and Google Play Console | Included in the client's developer accounts |
+| Keyword research | `aso` library, on our own server | Free, MIT |
+| Watch competitor listings | changedetection.io, on our own server | Free, Apache-2.0 |
+
+The free keyword tool reads public store pages. It gives estimated scores, not the search volume data of a paid tool. The stores can block it or change their pages, so each run needs a slow request rate and a failure alert. Check the store terms before the first client run.
 
 ## Open questions for Boss
-1. Which keyword tool to license (AppTweak, Sensor Tower or data.ai). The workflows call it through the `app_store` tool.
-2. Do we sell Apple Search Ads in this service or in search (service 5)? The build puts paid search in service 5.
+1. Do we sell Apple Search Ads in this service or in search (service 5)? The build puts paid search in service 5.

@@ -86,7 +86,7 @@ Is a 15-minute call next week possible?
 11. **Payment:** {{fee}} {{currency}} within {{days}} business days of the post going live.
 12. **Contact:** {{name}}, {{email}}.
 
-## 4. Contract term sheet (feeds the DocuSign template)
+## 4. Contract term sheet (feeds the DocuSeal template)
 
 | Term | Default | Allowed range without legal review |
 |---|---|---|

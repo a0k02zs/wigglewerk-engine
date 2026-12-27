@@ -33,13 +33,28 @@
 ## KPIs
 Service-only codes: `reputation.avg_rating`, `reputation.review_count`, `reputation.reply_rate`, `reputation.reply_hours`, `reputation.negative_share`, `reputation.listing_accuracy`.
 
-## Packages (indicative prices, GBP per month)
+## Packages (average market rates, December 2026, GBP per month, before VAT)
 | Tier | What it includes | Price |
 |---|---|---|
-| Reputation Starter | 1 to 3 locations, 3 platforms, monitoring and listings | 900 |
-| Reputation Growth | Up to 15 locations, all platforms, fake review checks | 2,000 |
-| Reputation Scale | Multi-brand, multi-market, 24/7 red alerts | 4,000 |
+| Reputation Starter | 1 to 3 locations, 3 platforms, monitoring and listings | 1,650 |
+| Reputation Growth | Up to 15 locations, all platforms, fake review checks | 4,250 |
+| Reputation Scale | Multi-brand, multi-market, 24/7 red alerts | 7,700 |
+
+The Starter and Growth prices are the middle of the matching market rate band. The Scale price is a judgement, because no source gives an upper limit. The method and the sources are in `packages/README.md`.
+
+## Tools (free or self-hosted)
+| Job | Tool | Cost |
+|---|---|---|
+| Web and news mentions | SearXNG, on our own server | Free, AGPL-3.0 |
+| Feeds from sites with no feed | RSSHub, on our own server | Free, AGPL-3.0 |
+| Watch review pages and listings | changedetection.io, on our own server | Free, Apache-2.0 |
+| Business listings | Google Business Profile, Bing Places and Apple Business Connect, direct | Free accounts |
+| Trustpilot | Free business account | Free, but with no API access |
+
+Limits of the free tools:
+- Trustpilot sells API access only as an add-on to its higher plans. A person posts the approved Trustpilot replies in the free account.
+- The Google Business Profile API needs an access request before the first client run.
+- Coverage of closed social networks is lower than with a paid listening tool. Say this in the client proposal.
 
 ## Open questions for Boss
-1. Which listening tool to use (Brand24, Talkwalker or Mention), and which listings tool (Yext, Uberall or BrightLocal).
-2. Do we sell 24/7 alert cover, or business hours only?
+1. Do we sell 24/7 alert cover, or business hours only?

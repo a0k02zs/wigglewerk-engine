@@ -14,7 +14,7 @@ engine approval inbox (`approval-item.json`). Approval kinds and roles come from
 | A3 | Programme design | agent | Programme Designer agent: model, commission, tiers, cookie window, lock period, rules (template T2) | Programme proposal |
 | A4 | **GATE · Approve terms** | gate | `kind: budget`, approvers `client_finance` + `account_lead`. SLA 3 working days. | Approved commission and budget cap |
 | A5 | Terms and policy | agent + gate | Terms Drafter agent fills the approved terms template per market. **GATE** `kind: contract`, approver `client_legal`. | Programme terms, per market |
-| A6 | Platform setup | tool | Set up Impact.com, PartnerStack, Awin, Rewardful or Tapfiliate (see §Tool choice). Tracking test with 3 test orders. | Live tracking |
+| A6 | Platform setup | tool | Set up the self-hosted Refferq server, or the client's own network account (see §Tool choice). Tracking test with 3 test orders. | Live tracking |
 | A7 | Creative pack | agent + check + gate | Creative Packer agent makes banners, copy blocks and email swipes from approved assets. Brand score + compliance check. `kind: creative` gate, approver `creative_lead`; it skips only when every asset reuses approved creative with no new claim. | Partner creative library |
 | A8 | **GATE · Go live** | gate | `kind: go_live`, approver `account_lead`. Checklist: tracking test pass, terms live, disclosure guide live, payout method set. | Programme open |
 
@@ -87,11 +87,11 @@ engine approval inbox (`approval-item.json`). Approval kinds and roles come from
 
 ## Tool choice
 
-| Need | Default | Alternative |
+Use free or self-hosted tools by default (`engine/specs/free-tools.md`). A network takes a fee, so use one only when the client already has an account or decides to pay for its reach.
+
+| Need | Default | When the client already has one |
 |---|---|---|
-| B2C affiliate, wide reach (UK, EU) | Awin | Impact.com, CJ, Rakuten, Tradedoubler (EU) |
-| B2C or B2B, own programme with good API | Impact.com | Partnerize |
-| B2B SaaS partners and referrals | PartnerStack | Impact.com |
-| Small SaaS or Stripe billing | Rewardful | Tapfiliate, FirstPromoter |
-| Customer referral (e-commerce) | ReferralCandy or Yotpo | Friendbuy, Mention Me (UK) |
-| Payouts outside a network | Wise or Stripe Connect | PayPal Payouts |
+| Own affiliate or partner programme (B2C or B2B) | Refferq, self-hosted | Impact.com, PartnerStack, Rewardful |
+| Reach to publishers that work only through a network (UK, EU) | None is free. Recruit publishers directly first | Awin, CJ, Rakuten, Tradedoubler |
+| Customer referral (e-commerce) | Refferq referral links, or the store's own discount codes | ReferralCandy, Yotpo |
+| Payouts | Bank transfer file, approved by a person | Wise, PayPal or Stripe (each one charges a fee) |

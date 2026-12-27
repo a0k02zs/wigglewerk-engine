@@ -555,7 +555,7 @@
     {
       "id": "deliver",
       "type": "tool",
-      "name": "Store masters and exports in the asset library (Frame.io) and update the licence log",
+      "name": "Store masters and exports in the asset library (Nextcloud) and update the licence log",
       "needs": [
         "approve_final_client"
       ],

@@ -61,7 +61,7 @@ Stored as an engine party (`party.json`, kind `journalist`, `client_id` null so 
 | `do_not_pitch` | boolean | Set on any opt-out; global across all clients |
 | `relationship_owner` | user | The Wigglewerk person who owns the relationship |
 | `consent_basis` | code | `legitimate_interest` (UK, EU, SG, GCC), `opt_out_regime` (US), `casl_business_exemption` (CA) |
-| `source` | text | For example `muckrack:2026-10-21`; needed for the GDPR Article 14 notice |
+| `source` | text | For example `byline:2026-10-21`; needed for the GDPR Article 14 notice |
 
 ## T3. Angle card
 
@@ -167,7 +167,7 @@ All formats: hook in the first 2 lines (about 200 characters before "see more").
 | Data point | 1 number, its source, what it means, what to do | 80 to 150 words, 1 chart |
 | Behind the scenes | What the team did this week and why | 100 to 180 words, 1 photo |
 | News comment | The news in 1 line, the executive's view, 1 prediction | 80 to 150 words |
-| Carousel | 6 to 10 slides, 1 idea per slide, made with Canva brand templates | 20 to 40 words per slide |
+| Carousel | 6 to 10 slides, 1 idea per slide, made with the brand templates | 20 to 40 words per slide |
 | Article | 1 deep topic per month, with headings | 700 to 1,200 words |
 
 Draft header the agent adds for the approver (not published):

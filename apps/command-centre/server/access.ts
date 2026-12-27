@@ -10,8 +10,8 @@ const SESSION_HOURS = 12;
 const MAX_FAILS = 8;
 const FAIL_WINDOW_MS = 10 * 60_000;
 
-/** Keys that cost money or reach real accounts. The server ignores them while the app is open. */
-export const LIVE_KEYS = ["ANTHROPIC_API_KEY", "META_APP_SECRET", "RUNWAYML_API_SECRET", "HF_API_KEY_ID", "HF_API_KEY_SECRET"] as const;
+/** Keys that cost money or reach real accounts or our own servers. The server ignores them while the app is open. */
+export const LIVE_KEYS = ["ANTHROPIC_API_KEY", "META_APP_SECRET", "COMFYUI_URL", "COMFYUI_TOKEN", "RUNWAYML_API_SECRET", "HF_API_KEY_ID", "HF_API_KEY_SECRET"] as const;
 
 /**
  * The environment the server may use. With no WIGGLEWERK_ACCESS_CODE anyone with the URL can call the API,

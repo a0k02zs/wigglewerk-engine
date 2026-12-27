@@ -30,13 +30,24 @@ UK: Amazon, Tesco. US: Amazon, Walmart, Target. Canada: Amazon, Walmart. Singapo
 ## KPIs
 Shared codes: `spend`, `revenue`, `conversions`, `roas`, `cpa`, `impression_share`. Service-only codes: `retail_media.acos`, `retail_media.tacos`, `retail_media.new_to_brand_orders`, `retail_media.buy_box_share`, `retail_media.suppressed_listings`.
 
-## Packages (indicative prices, GBP per month, media at cost)
+## Packages (average market rates, December 2026, GBP per month, media at cost, before VAT)
 | Tier | What it includes | Price |
 |---|---|---|
-| Marketplace Starter | 1 marketplace, up to 50 SKUs, sponsored products | 1,800 |
-| Marketplace Growth | 2 marketplaces, up to 200 SKUs, all ad types, A+ content | 3,500 |
-| Marketplace Scale | Up to 5 marketplaces, retail DSP, multi-market | 6,500 |
+| Marketplace Starter | 1 marketplace, up to 50 SKUs, sponsored products | 1,900 |
+| Marketplace Growth | 2 marketplaces, up to 200 SKUs, all ad types, A+ content | 4,250 |
+| Marketplace Scale | Up to 5 marketplaces, retail DSP, multi-market | 8,650 |
+
+Each price is the middle of the matching market rate band. The method and the sources are in `packages/README.md`.
+
+## Tools (free or self-hosted)
+| Job | Tool | Cost |
+|---|---|---|
+| Amazon ads | Amazon Ads API, direct | No API fee |
+| Amazon listings and sales | Selling Partner API, direct | No API fee; the client needs a Professional selling plan |
+| Walmart and noon | The marketplace's own ad console and API | No tool licence; API access needs approval |
+| Bid and budget rules | The pure functions in this service | Free, our own code |
+
+A marketplace cannot be self-hosted. The build connects to each one directly and does not use a paid tool in between.
 
 ## Open questions for Boss
 1. Should the campaigns playbook give a budget share to retail media for B2C product launches? The build does not change the playbook splits.
-2. Which tool connects the marketplaces (Amazon Ads API and SP-API direct, or a tool such as Pacvue or Perpetua)?

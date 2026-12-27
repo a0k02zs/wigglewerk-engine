@@ -1,6 +1,6 @@
 # ABM pipeline — workflow spec
 
-The pipeline runs on the engine workflow layer (Inngest). It has 9 stages and 6 human gates (G1 to G6). Gates use the approval inbox. The machine-readable version is `abm-pipeline.json`: 6 workflow definitions (`abm.account_list`, `abm.intent_daily`, `abm.account_activation`, `abm.play_run`, `abm.sales_handoff`, `abm.weekly_report`). Each one validates against `engine/contracts/schemas/workflow-definition.json`. Roles and approval kinds use the codes in `engine/contracts/enums.json`.
+The pipeline runs on the engine workflow layer (`engine/runtime`). It has 9 stages and 6 human gates (G1 to G6). Gates use the approval inbox. The machine-readable version is `abm-pipeline.json`: 6 workflow definitions (`abm.account_list`, `abm.intent_daily`, `abm.account_activation`, `abm.play_run`, `abm.sales_handoff`, `abm.weekly_report`). Each one validates against `engine/contracts/schemas/workflow-definition.json`. Roles and approval kinds use the codes in `engine/contracts/enums.json`.
 
 Legend: **A** = agent step, **S** = system step (no AI), **G** = human gate.
 

@@ -59,7 +59,7 @@ A fit score is valid for 90 days. The scorer recomputes it every month.
 
 | Signal | Points | Decay |
 |--------|--------|-------|
-| Third-party topic surge (6sense, Demandbase, Bombora) | up to 30 | Half each 14 days |
+| Topic surge from public signals (job posts, news, company blog), or a client's own intent data | up to 30 | Half each 14 days |
 | Visits to the client's pricing, demo or comparison pages | up to 25 | Half each 7 days |
 | Hiring for roles that use the client's product | up to 15 | Half each 30 days |
 | Funding, merger, new executive, new country | up to 15 | Half each 60 days |

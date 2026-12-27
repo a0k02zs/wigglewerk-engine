@@ -11,9 +11,9 @@ The app reads the real engine contracts and pipelines from this repo. It uses **
 | Command deck | See spend, revenue, ROAS and leads for 28 days, what needs you now (overdue and urgent approvals, failed runs, paused clients), and a health tile for each of the 23 services. |
 | Approvals | The approval inbox from `engine/specs/approval-inbox.md`. Filter by your roles, overdue or urgent. Approve, request changes (with a comment) or reject. Bulk-approve items of one kind. |
 | Runs | Every workflow run. A run page shows each step with its type, tool risk, gate and status. You can send a waiting event, mark a task done, or cancel the run. |
-| Services | 1 workspace for each service: its pipelines (read from `services/*/workflows/*.json`), daily KPIs, runs and approvals, and links to the real tools the service uses (Meta Ads Manager, Google Ads, Runway and so on) and to its build pack in this repo. **Start run** starts any pipeline for a client and its markets. |
+| Services | 1 workspace for each service: its pipelines (read from `services/*/workflows/*.json`), daily KPIs, runs and approvals, and links to the real tools the service uses (Meta Ads Manager, Google Ads, Mautic and so on) and to its build pack in this repo. **Start run** starts any pipeline for a client and its markets. |
 | Clients | Overview: markets, services, KPIs and runs. **Strategy**: a custom 90-day plan per client. **Accounts and links**: the client's Meta, Google, LinkedIn, TikTok and HubSpot account IDs, Meta sign-in, and deep links into the client's own accounts. **Pause everything** runs the engine action `client.pause_scheduled` for a crisis. |
-| Video studio (beta) | AI ads with Runway and Higgsfield: brief, script and storyboard, 3 variants (mixed, Runway only, Higgsfield only), client approval, export with AI labels. |
+| Video studio (beta) | AI ads with Wan 2.2 on a self-hosted ComfyUI server: brief, script and storyboard, 3 variants (3 takes), client approval, export with AI labels. |
 | Analytics | Any canonical KPI by day, service, market and client. |
 | Settings | Who you act as, the contract version, the market groups, the tool risk levels and the audit log. |
 
@@ -54,11 +54,13 @@ The plan has objectives with targets, one play per service with its budget, a 90
 
 ## Video studio (beta)
 
-- Flow: brief, then script and storyboard (each shot goes to Higgsfield for people and camera moves, or Runway for product and scene shots; you can change it), then 3 variants, then a `creative` approval with the same gate as `video.job` `approve_final_client` (creative lead and client approver, 2 people), then export.
+- Flow: brief, then script and storyboard (Wan 2.2 makes every shot), then 3 variants (3 takes with different seeds), then a `creative` approval with the same gate as `video.job` `approve_final_client` (creative lead and client approver, 2 people), then export.
 - Checks: written consent before a real person's face or voice (G8 blocks generation without it), claim warning, the AI label for each platform (Meta "AI info", TikTok AI-generated label, YouTube synthetic content disclosure), EU AI Act Art. 50 in EU markets, and each market's paid ad label.
-- Runway: `POST https://api.dev.runwayml.com/v1/image_to_video` (`X-Runway-Version: 2024-11-06`, model `gen4.5` or `RUNWAY_MODEL`), then `GET /v1/tasks/{id}`.
+- Wan 2.2 TI2V 5B (Apache-2.0) on ComfyUI (GPL-3.0): `POST {COMFYUI_URL}/prompt` with the graph in `server/video.ts`, then `GET /history/{id}`. The key frame goes to `POST /upload/image`. The model files are `wan2.2_ti2v_5B_fp16.safetensors`, `umt5_xxl_fp8_e4m3fn_scaled.safetensors` and `wan2.2_vae.safetensors`. The server needs an NVIDIA GPU: 24 GB is the official figure for this model, and 8 GB is possible with ComfyUI offload, but slower. Each clip is 5 seconds or less and has no sound.
+- ComfyUI has no sign-in. Never put it on the internet without a proxy that asks for a sign-in or a token. A person who plays a finished clip opens the ComfyUI address in the browser, so that proxy must let the team in too.
+- Runway and Higgsfield are paid and off. The studio shows them only when their keys are set. Runway: `POST https://api.dev.runwayml.com/v1/image_to_video` (`X-Runway-Version: 2024-11-06`, model `gen4.5` or `RUNWAY_MODEL`), then `GET /v1/tasks/{id}`.
 - Higgsfield: `POST https://api.higgsfield.ai` + `HIGGSFIELD_I2V_PATH` (default `/higgsfield-ai/dop/standard`, check it against your Higgsfield console), then `GET /requests/{id}/status`.
-- Both animate an image, so a live job needs a key frame image URL in the brief. Without a key or a key frame the studio simulates the jobs.
+- The paid engines need a key frame image. Wan 2.2 works from text or from a key frame. Without `COMFYUI_URL` the studio simulates the jobs. No live ComfyUI server has run this code yet; the tests use a fake one.
 - Video never publishes. Social and paid publish the exports.
 
 ## Server settings
@@ -70,8 +72,9 @@ The plan has objectives with targets, one play per service with its budget, a 90
 | `META_APP_ID`, `META_APP_SECRET`, `META_REDIRECT_URI` (or `PUBLIC_BASE_URL`) | Turn on Sign in with Meta. `META_GRAPH_VERSION` defaults to `v23.0`. |
 | `WIGGLEWERK_TOKEN_KEY` | 32 bytes, base64. Encrypts client tokens. Without it the key lives only in memory. |
 | `ANTHROPIC_API_KEY` | Turns on Improve with Claude. `WIGGLEWERK_CLAUDE_MODEL` defaults to `claude-opus-5-5`. |
-| `RUNWAYML_API_SECRET`, `RUNWAY_MODEL` | Live Runway jobs. |
-| `HF_API_KEY_ID`, `HF_API_KEY_SECRET`, `HIGGSFIELD_I2V_PATH` | Live Higgsfield jobs. |
+| `COMFYUI_URL`, `COMFYUI_TOKEN` | Live Wan 2.2 jobs on our own ComfyUI server. The token is optional: the server sends it as `Authorization: Bearer`. |
+| `RUNWAYML_API_SECRET`, `RUNWAY_MODEL` | Paid and optional: Runway jobs. |
+| `HF_API_KEY_ID`, `HF_API_KEY_SECRET`, `HIGGSFIELD_I2V_PATH` | Paid and optional: Higgsfield jobs. |
 
 Put these in the host's secret store (Vercel environment variables or Secret Manager for Cloud Run). Never put them in the UI build.
 
@@ -80,7 +83,7 @@ Put these in the host's secret store (Vercel environment variables or Secret Man
 The app has 1 shared access code. It does not have personal accounts yet.
 
 - **Protected mode** (`WIGGLEWERK_ACCESS_CODE` is set): every `/api` route except `/api/health` and `/api/session` needs a session. The sign-in screen sends the code to `POST /api/session`. The server sets a signed `HttpOnly` cookie (`wigglewerk_session`) that stays valid for 12 hours. After 8 wrong codes a caller must wait 10 minutes.
-- **Open mode** (no `WIGGLEWERK_ACCESS_CODE`): anyone with the URL can use the app. To keep this safe, the server removes `ANTHROPIC_API_KEY`, `META_APP_SECRET`, `RUNWAYML_API_SECRET`, `HF_API_KEY_ID` and `HF_API_KEY_SECRET` from its environment. Every integration then runs simulated. For local work with live keys, set `WIGGLEWERK_ACCESS_CODE` to any text.
+- **Open mode** (no `WIGGLEWERK_ACCESS_CODE`): anyone with the URL can use the app. To keep this safe, the server removes `ANTHROPIC_API_KEY`, `META_APP_SECRET`, `COMFYUI_URL`, `COMFYUI_TOKEN`, `RUNWAYML_API_SECRET`, `HF_API_KEY_ID` and `HF_API_KEY_SECRET` from its environment. Every integration then runs simulated. For local work with live keys, set `WIGGLEWERK_ACCESS_CODE` to any text.
 
 `/api/health` shows the mode in `protected`. The access code proves that a person may open the app. It does not prove who the person is: the user menu still selects a test user. Personal sign-in comes with the engine.
 

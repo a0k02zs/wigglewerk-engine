@@ -11,7 +11,7 @@ video need to the contract. Video does not fork any contract; changes go through
 | Personas, products, offers | `personas`, `products`, `offers` |
 | Approved claims | `approved_claims[]` (`id` is a UUID; scripts carry these IDs as `claim_ids`) |
 | Banned words, disclaimers | `banned_terms[]`, `required_disclaimers[]` (filter `channel = video`) |
-| Brand kit | `visual` (colours, fonts, logo URLs, Canva brand kit, Figma file) |
+| Brand kit | `visual` (colours, fonts, logo URLs, design template and design file links) |
 | Music sources, talent rules, AI avatar and voice clone allowed | `media_rules` |
 | Sensitive topics | `sensitive_topics` |
 | Past winning hooks | `past_results[]` and `/clients/{id}/learnings` filtered by `service = video` |
