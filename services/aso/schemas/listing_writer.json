@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aso/listing_writer@1",
+  "type": "object",
+  "properties": {
+    "store": {
+      "enum": [
+        "apple",
+        "google"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "keyword_field": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "short_description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "full_description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "promotional_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "whats_new": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claims_used": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "keywords_targeted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "store",
+    "locale",
+    "title",
+    "subtitle",
+    "keyword_field",
+    "short_description",
+    "full_description",
+    "promotional_text",
+    "whats_new",
+    "claims_used",
+    "keywords_targeted",
+    "rationale"
+  ],
+  "additionalProperties": false
+}

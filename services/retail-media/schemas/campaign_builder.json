@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retail_media/campaign_builder@1",
+  "type": "object",
+  "properties": {
+    "marketplace": {
+      "enum": [
+        "amazon",
+        "walmart",
+        "noon",
+        "lazada",
+        "shopee",
+        "bol",
+        "zalando",
+        "tesco",
+        "target"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "campaigns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "sponsored_products",
+              "sponsored_brands",
+              "sponsored_display",
+              "retail_dsp"
+            ]
+          },
+          "targeting": {
+            "enum": [
+              "auto",
+              "keyword",
+              "product",
+              "audience"
+            ]
+          },
+          "daily_budget": {
+            "type": "number"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "term": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "match": {
+                  "enum": [
+                    "exact",
+                    "phrase",
+                    "broad"
+                  ]
+                },
+                "bid": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "term",
+                "match",
+                "bid"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "skus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "targeting",
+          "daily_budget",
+          "keywords",
+          "skus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_daily_budget": {
+      "type": "number"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "marketplace",
+    "currency",
+    "campaigns",
+    "total_daily_budget",
+    "assumptions"
+  ],
+  "additionalProperties": false
+}

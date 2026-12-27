@@ -1,0 +1,106 @@
+{
+  "id": "reputation.fake_review",
+  "version": 1,
+  "service": "reputation",
+  "description": "Check suspected fake reviews and, with legal approval, report them to the platform.",
+  "trigger": {
+    "event": "svc.reputation/fake_review.suspected"
+  },
+  "steps": [
+    {
+      "id": "signals",
+      "type": "tool",
+      "name": "Score the fake review signals",
+      "tool": {
+        "name": "reputation",
+        "action": "fake_review.signals",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "orders",
+      "type": "task",
+      "name": "Check the customer records",
+      "task": {
+        "title": "Check if each reviewer matches a real customer or order, and answer yes, no or unknown",
+        "assignee_roles": [
+          "account_lead"
+        ],
+        "due_hours": 48
+      },
+      "needs": [
+        "signals"
+      ]
+    },
+    {
+      "id": "investigate",
+      "type": "agent",
+      "name": "Check the reviews against the platform policy",
+      "agent": {
+        "prompt_ref": "reputation/fake_review_investigator@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "reputation/fake_review_investigator@1"
+      },
+      "needs": [
+        "orders"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: compliance, fact",
+      "check": {
+        "kinds": [
+          "compliance",
+          "fact"
+        ]
+      },
+      "needs": [
+        "investigate"
+      ]
+    },
+    {
+      "id": "approve_report",
+      "type": "gate",
+      "name": "Approve the reports to the platform",
+      "gate": {
+        "approval_kind": "escalation",
+        "required_roles": [
+          "pr_lead",
+          "client_legal"
+        ],
+        "required_count": 2,
+        "sla_hours": 48,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "report",
+      "type": "tool",
+      "name": "Submit the reports to the platform",
+      "tool": {
+        "name": "reviews",
+        "action": "report.submit",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_report"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the reports",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "report"
+      ]
+    }
+  ]
+}

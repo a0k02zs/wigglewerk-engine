@@ -37,7 +37,8 @@
           "paid_usage",
           "whitelisting",
           "music",
-          "stock"
+          "stock",
+          "recording_release"
         ]
       },
       "minItems": 1

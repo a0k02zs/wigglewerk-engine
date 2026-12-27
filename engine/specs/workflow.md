@@ -1,4 +1,4 @@
-# Agent workflow layer — spec v0.1.2
+# Agent workflow layer — spec v0.1.3
 
 The workflow layer runs every service pipeline from the plan. A pipeline is data (`workflow-definition.json`), not hand-written glue. The engine runtime in `engine/runtime` runs it. The runtime is a state machine on Postgres, so it needs no workflow service; Inngest stays an option for the event transport.
 

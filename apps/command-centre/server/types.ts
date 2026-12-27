@@ -4,7 +4,8 @@
 export type ServiceCode =
   | "email" | "campaigns" | "video" | "social" | "search" | "influencer"
   | "content" | "abm" | "crm_ops" | "messaging" | "paid_social" | "analytics"
-  | "brand" | "pr" | "affiliate" | "events" | "cro" | "community";
+  | "brand" | "pr" | "affiliate" | "events" | "cro" | "community"
+  | "aso" | "retail_media" | "podcast" | "reputation" | "localisation";
 
 export type StepType = "agent" | "tool" | "check" | "gate" | "wait" | "branch" | "emit" | "subflow" | "task";
 export type ToolRisk = "read" | "write_internal" | "write_external" | "remove" | "spend" | "send" | "sign" | "pay";

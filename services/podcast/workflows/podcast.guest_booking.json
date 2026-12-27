@@ -1,0 +1,135 @@
+{
+  "id": "podcast.guest_booking",
+  "version": 1,
+  "service": "podcast",
+  "description": "Research guests, approve a shortlist, record them as parties and collect the invite answer and the recording release.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "sources",
+      "type": "tool",
+      "name": "Collect public profiles, talks and past appearances",
+      "tool": {
+        "name": "research",
+        "action": "sources.collect",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "research",
+      "type": "agent",
+      "name": "Find and vet guests",
+      "agent": {
+        "prompt_ref": "podcast/guest_researcher@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/guest_researcher@1"
+      },
+      "needs": [
+        "sources"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance on the invite",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "research"
+      ]
+    },
+    {
+      "id": "approve_shortlist",
+      "type": "gate",
+      "name": "Approve the guest shortlist and the invite",
+      "gate": {
+        "approval_kind": "shortlist",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "research"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "parties",
+      "type": "tool",
+      "name": "Record each guest as a party (kind guest)",
+      "tool": {
+        "name": "engine",
+        "action": "parties.upsert",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve_shortlist"
+      ]
+    },
+    {
+      "id": "drafts",
+      "type": "tool",
+      "name": "Put the invites in the host's mailbox as drafts",
+      "tool": {
+        "name": "mailbox",
+        "action": "drafts.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "parties"
+      ]
+    },
+    {
+      "id": "send",
+      "type": "task",
+      "name": "Send the invites",
+      "task": {
+        "title": "Read, edit and send the invite drafts from your own mailbox, and log each answer",
+        "assignee_roles": [
+          "creative_lead"
+        ],
+        "due_hours": 72
+      },
+      "needs": [
+        "drafts"
+      ]
+    },
+    {
+      "id": "release",
+      "type": "wait",
+      "name": "Wait for the signed recording release",
+      "wait": {
+        "event": "svc.podcast/release.signed",
+        "timeout": "14d"
+      },
+      "needs": [
+        "send"
+      ]
+    },
+    {
+      "id": "grant",
+      "type": "tool",
+      "name": "Record the release as a rights grant (scope recording_release)",
+      "tool": {
+        "name": "engine",
+        "action": "rights.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "release"
+      ]
+    }
+  ]
+}

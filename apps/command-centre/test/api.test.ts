@@ -11,12 +11,12 @@ describe("HTTP API", () => {
   it("serves health with the contract version", async () => {
     const r = await app.request("/api/health");
     expect(r.status).toBe(200);
-    expect((await r.json()).contract_version).toBe("0.1.2");
+    expect((await r.json()).contract_version).toBe("0.1.3");
   });
 
-  it("returns 18 services", async () => {
+  it("returns 23 services", async () => {
     const r = await app.request("/api/services");
-    expect((await r.json()).length).toBe(18);
+    expect((await r.json()).length).toBe(23);
   });
 
   it("returns 403 to a service token on decisions", async () => {

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "localisation/glossary_builder@1",
+  "type": "object",
+  "properties": {
+    "target_locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "register": {
+      "type": "string",
+      "minLength": 1
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "enum": [
+              "keep",
+              "translate",
+              "transliterate"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "rule",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "format_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "avoid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "word",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "style_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "target_locale",
+    "register",
+    "terms",
+    "format_rules",
+    "avoid",
+    "style_notes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,169 @@
+{
+  "$comment": "App store optimisation rules per engine market code. Planning summary, not legal advice. Check the current App Store Review Guidelines and Google Play policy before launch.",
+  "global": {
+    "experiment_min_days": 7,
+    "experiment_min_installs_per_arm": 100,
+    "auto_reply_min_brand_score": 85,
+    "review_reply_sla_hours": 48,
+    "max_listing_submissions_per_month": 2,
+    "competitor_names_in_listing": false,
+    "people_in_screens_need_rights": true
+  },
+  "markets": {
+    "GB": {
+      "group": "UK",
+      "languages": [
+        "en-GB"
+      ],
+      "store_locales": [
+        "en-GB"
+      ],
+      "rtl": false,
+      "age_rating_note": "Apple age rating and Google IARC rating",
+      "tone": "plain, understated",
+      "required_disclosures": [
+        "in-app purchases"
+      ]
+    },
+    "US": {
+      "group": "NA",
+      "languages": [
+        "en-US",
+        "es-US"
+      ],
+      "store_locales": [
+        "en-US",
+        "es-MX"
+      ],
+      "rtl": false,
+      "age_rating_note": "COPPA applies when the app targets children under 13",
+      "tone": "direct, benefit first",
+      "required_disclosures": [
+        "in-app purchases",
+        "subscription terms"
+      ]
+    },
+    "CA": {
+      "inherits": "US",
+      "languages": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "store_locales": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "subdivisions": {
+        "CA-QC": {
+          "languages": [
+            "fr-CA",
+            "en-CA"
+          ],
+          "store_locales": [
+            "fr-CA",
+            "en-CA"
+          ]
+        }
+      }
+    },
+    "SG": {
+      "group": "SG",
+      "languages": [
+        "en-SG",
+        "zh-SG",
+        "ms-SG"
+      ],
+      "store_locales": [
+        "en-GB",
+        "zh-Hans"
+      ],
+      "rtl": false,
+      "age_rating_note": "IMDA content rules",
+      "tone": "clear, practical",
+      "required_disclosures": [
+        "in-app purchases"
+      ]
+    },
+    "AE": {
+      "group": "GCC",
+      "languages": [
+        "ar-AE",
+        "en-AE"
+      ],
+      "store_locales": [
+        "ar-SA",
+        "en-GB"
+      ],
+      "rtl": true,
+      "age_rating_note": "No content against local values; mirror screenshots for Arabic",
+      "tone": "respectful, formal Arabic, Gulf terms",
+      "required_disclosures": [
+        "in-app purchases"
+      ]
+    },
+    "SA": {
+      "inherits": "AE",
+      "languages": [
+        "ar-SA",
+        "en-SA"
+      ]
+    },
+    "QA": {
+      "inherits": "AE"
+    },
+    "KW": {
+      "inherits": "AE"
+    },
+    "BH": {
+      "inherits": "AE"
+    },
+    "OM": {
+      "inherits": "AE"
+    },
+    "EU_DEFAULT": {
+      "group": "EU",
+      "languages": [
+        "en-GB"
+      ],
+      "store_locales": [
+        "en-GB"
+      ],
+      "rtl": false,
+      "age_rating_note": "PEGI through IARC; DSA trader status shown on the listing",
+      "tone": "plain",
+      "required_disclosures": [
+        "in-app purchases",
+        "trader contact details (DSA)"
+      ]
+    },
+    "DE": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "de-DE"
+      ],
+      "store_locales": [
+        "de-DE"
+      ]
+    },
+    "FR": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "fr-FR"
+      ],
+      "store_locales": [
+        "fr-FR"
+      ]
+    },
+    "NL": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "nl-NL",
+        "en-GB"
+      ],
+      "store_locales": [
+        "nl-NL",
+        "en-GB"
+      ]
+    }
+  }
+}

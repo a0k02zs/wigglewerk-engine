@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aso/review_replier@1",
+  "type": "object",
+  "properties": {
+    "class": {
+      "enum": [
+        "positive",
+        "mixed",
+        "negative"
+      ]
+    },
+    "risk": {
+      "enum": [
+        "green",
+        "amber",
+        "red"
+      ]
+    },
+    "risk_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "is_bug_report": {
+      "type": "boolean"
+    },
+    "bug_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reply": {
+      "type": "string",
+      "minLength": 1
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "class",
+    "risk",
+    "risk_reasons",
+    "is_bug_report",
+    "bug_summary",
+    "language",
+    "reply",
+    "themes"
+  ],
+  "additionalProperties": false
+}

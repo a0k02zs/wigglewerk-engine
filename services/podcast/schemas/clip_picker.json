@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "podcast/clip_picker@1",
+  "type": "object",
+  "properties": {
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hook": {
+            "type": "string",
+            "minLength": 1
+          },
+          "platform": {
+            "enum": [
+              "linkedin",
+              "instagram",
+              "tiktok",
+              "youtube",
+              "x"
+            ]
+          },
+          "captions_needed": {
+            "type": "boolean"
+          },
+          "people_shown": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "title",
+          "hook",
+          "platform",
+          "captions_needed",
+          "people_shown"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "clips"
+  ],
+  "additionalProperties": false
+}

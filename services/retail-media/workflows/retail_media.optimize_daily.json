@@ -1,0 +1,147 @@
+{
+  "id": "retail_media.optimize_daily",
+  "version": 1,
+  "service": "retail_media",
+  "description": "Daily: harvest keywords, move bids inside the spend policy, pause losers (G7) and send bigger moves to a person.",
+  "trigger": {
+    "cron": "0 6 * * *"
+  },
+  "steps": [
+    {
+      "id": "pull",
+      "type": "tool",
+      "name": "Pull 1, 7 and 14 day performance and search terms",
+      "tool": {
+        "name": "retail_media",
+        "action": "reports.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "metrics",
+      "type": "emit",
+      "name": "Record the KPIs",
+      "emit": {
+        "event": "engine/metric.recorded"
+      },
+      "needs": [
+        "pull"
+      ]
+    },
+    {
+      "id": "harvest",
+      "type": "agent",
+      "name": "Harvest exact keywords and negatives",
+      "agent": {
+        "prompt_ref": "retail_media/keyword_harvester@1",
+        "model": "claude-haiku-5-5",
+        "reads_brain": true,
+        "output_schema": "retail_media/keyword_harvester@1"
+      },
+      "needs": [
+        "pull"
+      ]
+    },
+    {
+      "id": "decide",
+      "type": "agent",
+      "name": "Propose bid, budget and pause moves",
+      "agent": {
+        "prompt_ref": "retail_media/bid_optimiser@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "retail_media/bid_optimiser@1"
+      },
+      "needs": [
+        "harvest"
+      ]
+    },
+    {
+      "id": "pause",
+      "type": "tool",
+      "name": "Pause entities that break the CPA rule (G7)",
+      "tool": {
+        "name": "retail_media",
+        "action": "entities.pause",
+        "risk": "remove"
+      },
+      "needs": [
+        "decide"
+      ]
+    },
+    {
+      "id": "split",
+      "type": "branch",
+      "name": "Inside or outside the spend policy",
+      "branch": {
+        "cases": [
+          {
+            "if": "steps.decide.output.within_policy == false",
+            "goto": "approve_moves"
+          }
+        ],
+        "else": "apply_small"
+      },
+      "needs": [
+        "decide"
+      ]
+    },
+    {
+      "id": "apply_small",
+      "type": "tool",
+      "name": "Apply bid moves inside spend policy",
+      "tool": {
+        "name": "retail_media",
+        "action": "bids.update",
+        "risk": "spend"
+      },
+      "needs": [
+        "split"
+      ]
+    },
+    {
+      "id": "approve_moves",
+      "type": "gate",
+      "name": "Approve the bigger moves",
+      "gate": {
+        "approval_kind": "budget_change",
+        "required_roles": [
+          "performance_marketer"
+        ],
+        "required_count": 1,
+        "sla_hours": 4,
+        "on_reject": "goto",
+        "on_changes": "decide"
+      },
+      "needs": [
+        "split"
+      ]
+    },
+    {
+      "id": "apply_big",
+      "type": "tool",
+      "name": "Apply the approved moves",
+      "tool": {
+        "name": "retail_media",
+        "action": "bids.update",
+        "risk": "spend"
+      },
+      "needs": [
+        "approve_moves"
+      ]
+    },
+    {
+      "id": "keywords",
+      "type": "tool",
+      "name": "Add harvested keywords and negatives",
+      "tool": {
+        "name": "retail_media",
+        "action": "keywords.update",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "harvest"
+      ]
+    }
+  ]
+}

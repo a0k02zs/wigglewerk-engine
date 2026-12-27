@@ -27,12 +27,12 @@ interface ClientSeed {
 const CLIENTS: ClientSeed[] = [
   {
     name: "Northwind Analytics (test)", model: "B2B", industry: "B2B SaaS", markets: ["GB", "NL", "DE"],
-    services: ["email", "content", "abm", "crm_ops", "search", "paid_social", "analytics", "events", "cro", "pr"],
+    services: ["email", "content", "abm", "crm_ops", "search", "paid_social", "analytics", "events", "cro", "pr", "podcast", "localisation"],
     account_lead: "Alex Morgan", currency: "GBP",
   },
   {
     name: "Lumen Skincare (test)", model: "B2C", industry: "Beauty and skincare", markets: ["SG", "GB"],
-    services: ["social", "influencer", "paid_social", "email", "messaging", "community", "video", "brand", "affiliate"],
+    services: ["social", "influencer", "paid_social", "email", "messaging", "community", "video", "brand", "affiliate", "retail_media", "reputation", "aso"],
     account_lead: "Jia Tan", currency: "SGD",
   },
   {
@@ -42,7 +42,7 @@ const CLIENTS: ClientSeed[] = [
   },
   {
     name: "Dune Hospitality (test)", model: "B2C", industry: "Hotels and resorts", markets: ["AE", "SA"],
-    services: ["campaigns", "social", "messaging", "paid_social", "influencer", "pr", "cro", "brand", "search"],
+    services: ["campaigns", "social", "messaging", "paid_social", "influencer", "pr", "cro", "brand", "search", "reputation", "localisation"],
     account_lead: "Omar Haddad", currency: "AED",
   },
 ];

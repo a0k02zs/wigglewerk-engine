@@ -44,3 +44,7 @@ begin
     );
   end if;
 end $$;
+
+-- Contract 0.1.3: podcast guests are parties (kind 'guest'). Databases made from an older 001_core.sql get the new check here.
+alter table parties drop constraint if exists parties_kind_check;
+alter table parties add constraint parties_kind_check check (kind in ('creator','talent','journalist','partner','affiliate','expert','vendor','guest'));

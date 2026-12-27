@@ -1,0 +1,100 @@
+{
+  "id": "localisation.transcreate",
+  "version": 1,
+  "service": "localisation",
+  "description": "Transcreate headlines, slogans and ads for a market, with options for the client to choose.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "write",
+      "type": "agent",
+      "name": "Write 3 options per line",
+      "agent": {
+        "prompt_ref": "localisation/transcreator@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "localisation/transcreator@1"
+      }
+    },
+    {
+      "id": "culture",
+      "type": "agent",
+      "name": "Cultural and legal check",
+      "agent": {
+        "prompt_ref": "localisation/cultural_reviewer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "localisation/cultural_reviewer@1"
+      },
+      "needs": [
+        "write"
+      ]
+    },
+    {
+      "id": "native",
+      "type": "gate",
+      "name": "Native editor review",
+      "gate": {
+        "approval_kind": "copy",
+        "required_roles": [
+          "native_editor"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "write"
+      },
+      "needs": [
+        "culture"
+      ]
+    },
+    {
+      "id": "choose",
+      "type": "gate",
+      "name": "Client chooses the options",
+      "gate": {
+        "approval_kind": "copy",
+        "required_roles": [
+          "content_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 72,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "native"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "choose"
+      ]
+    },
+    {
+      "id": "save",
+      "type": "tool",
+      "name": "Save the chosen lines",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "check"
+      ]
+    }
+  ]
+}

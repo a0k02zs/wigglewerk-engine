@@ -1,0 +1,21 @@
+name: localisation
+on:
+  pull_request:
+    paths: ["services/localisation/**", "engine/contracts/**"]
+  push:
+    branches: [main]
+    paths: ["services/localisation/**", "engine/contracts/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/localisation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

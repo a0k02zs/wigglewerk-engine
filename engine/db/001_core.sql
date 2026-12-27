@@ -191,11 +191,11 @@ create table consent_events (                        -- append-only audit trail
   at           timestamptz not null default now()
 );
 
--- People who are not customer contacts: creators, talent, journalists, partners, experts.
+-- People who are not customer contacts: creators, talent, journalists, partners, experts, podcast guests.
 create table parties (
   id            uuid primary key default gen_random_uuid(),
   client_id     uuid references clients(id),         -- null = shared Wigglewerk directory
-  kind          text not null check (kind in ('creator','talent','journalist','partner','affiliate','expert','vendor')),
+  kind          text not null check (kind in ('creator','talent','journalist','partner','affiliate','expert','vendor','guest')),
   name          text not null,
   email         text,
   country       text,
@@ -215,7 +215,7 @@ create table rights_grants (
   client_id     uuid not null references clients(id),
   party_id      uuid references parties(id),
   contact_id    uuid references contacts(id),        -- UGC from a customer
-  scope         text[] not null,                     -- likeness, voice_clone, avatar, ugc_reuse, paid_usage, whitelisting
+  scope         text[] not null,                     -- likeness, voice_clone, avatar, ugc_reuse, paid_usage, whitelisting, recording_release
   markets       text[] not null,
   channels      text[],
   starts_at     timestamptz not null,

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retail_media/keyword_harvester@1",
+  "type": "object",
+  "properties": {
+    "add_exact": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_campaign": {
+            "type": "string",
+            "minLength": 1
+          },
+          "orders": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "acos": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "term",
+          "from_campaign",
+          "orders",
+          "acos"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "add_negative": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match": {
+            "enum": [
+              "exact",
+              "phrase"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "term",
+          "match",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "add_exact",
+    "add_negative",
+    "notes"
+  ],
+  "additionalProperties": false
+}

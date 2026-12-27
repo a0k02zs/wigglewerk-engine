@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retail_media/catalogue_auditor@1",
+  "type": "object",
+  "properties": {
+    "marketplace": {
+      "enum": [
+        "amazon",
+        "walmart",
+        "noon",
+        "lazada",
+        "shopee",
+        "bol",
+        "zalando",
+        "tesco",
+        "target"
+      ]
+    },
+    "market": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "minLength": 1
+          },
+          "listing_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "title_long",
+                    "title_weak",
+                    "bullets_missing",
+                    "images_few",
+                    "no_a_plus",
+                    "low_rating",
+                    "out_of_stock",
+                    "suppressed",
+                    "no_buy_box",
+                    "price_gap"
+                  ]
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "suppressed": {
+            "type": "boolean"
+          },
+          "buy_box": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "sku",
+          "listing_id",
+          "title_score",
+          "issues",
+          "suppressed",
+          "buy_box"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "top_fixes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "missing_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "marketplace",
+    "market",
+    "items",
+    "top_fixes",
+    "missing_inputs"
+  ],
+  "additionalProperties": false
+}

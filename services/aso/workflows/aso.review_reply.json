@@ -1,0 +1,146 @@
+{
+  "id": "aso.review_reply",
+  "version": 1,
+  "service": "aso",
+  "description": "Draft a reply to each new app store review. Bugs go to the product team. Red risk goes to a person.",
+  "trigger": {
+    "event": "svc.aso/review.received"
+  },
+  "steps": [
+    {
+      "id": "draft",
+      "type": "agent",
+      "name": "Classify the review and draft a reply",
+      "agent": {
+        "prompt_ref": "aso/review_replier@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/review_replier@1"
+      }
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "draft"
+      ]
+    },
+    {
+      "id": "route",
+      "type": "branch",
+      "name": "Route by class, risk and trial",
+      "branch": {
+        "cases": [
+          {
+            "if": "steps.draft.output.risk == 'red'",
+            "goto": "escalate"
+          },
+          {
+            "if": "steps.draft.output.class == 'negative' || steps.draft.output.risk == 'amber'",
+            "goto": "approve_reply"
+          },
+          {
+            "if": "client.auto_reply_trial_passed && steps.check.brand_score >= 85",
+            "goto": "post"
+          }
+        ],
+        "else": "approve_reply"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "escalate",
+      "type": "emit",
+      "name": "Raise an escalation with the draft attached",
+      "emit": {
+        "event": "engine/escalation.raised"
+      },
+      "needs": [
+        "route"
+      ]
+    },
+    {
+      "id": "handle_escalation",
+      "type": "gate",
+      "name": "G4 Red risk review: a person replies",
+      "gate": {
+        "approval_kind": "escalation",
+        "required_roles": [
+          "account_lead"
+        ],
+        "required_count": 1,
+        "sla_hours": 4,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "escalate"
+      ]
+    },
+    {
+      "id": "approve_reply",
+      "type": "gate",
+      "name": "Approve the reply",
+      "gate": {
+        "approval_kind": "copy",
+        "required_roles": [
+          "seo_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 24,
+        "on_reject": "fail",
+        "on_changes": "draft"
+      },
+      "needs": [
+        "route"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "tool",
+      "name": "Post the reply in the store",
+      "tool": {
+        "name": "app_store",
+        "action": "reviews.reply",
+        "risk": "write_external"
+      },
+      "needs": [
+        "route",
+        "approve_reply",
+        "handle_escalation"
+      ]
+    },
+    {
+      "id": "bug",
+      "type": "emit",
+      "name": "Send bug reports to the product team",
+      "emit": {
+        "event": "svc.aso/bug.reported"
+      },
+      "needs": [
+        "draft"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the reply",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "post"
+      ]
+    }
+  ]
+}

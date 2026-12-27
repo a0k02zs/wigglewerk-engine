@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retail_media/listing_writer@1",
+  "type": "object",
+  "properties": {
+    "marketplace": {
+      "enum": [
+        "amazon",
+        "walmart",
+        "noon",
+        "lazada",
+        "shopee",
+        "bol",
+        "zalando",
+        "tesco",
+        "target"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sku": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bullets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend_terms": {
+      "type": "string"
+    },
+    "a_plus_modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "type",
+          "headline",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "claims_used": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "marketplace",
+    "locale",
+    "sku",
+    "title",
+    "bullets",
+    "description",
+    "backend_terms",
+    "a_plus_modules",
+    "claims_used",
+    "rationale"
+  ],
+  "additionalProperties": false
+}

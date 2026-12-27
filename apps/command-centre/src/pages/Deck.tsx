@@ -12,7 +12,7 @@ export function DeckPage() {
   const active = data.runs.running + data.runs.waiting_approval + data.runs.waiting_event;
   return (
     <>
-      <PageHead title="Command deck" sub="All clients and all 18 services, last 28 days. Money in GBP." />
+      <PageHead title="Command deck" sub="All clients and all 23 services, last 28 days. Money in GBP." />
       <div className="stats">
         <Stat label="Spend" value={gbp(t.spend)} delta={pctChange(t.spend, p.spend)} />
         <Stat label="Revenue" value={gbp(t.revenue)} delta={pctChange(t.revenue, p.revenue)} />

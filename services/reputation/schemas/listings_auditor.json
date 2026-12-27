@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reputation/listings_auditor@1",
+  "type": "object",
+  "properties": {
+    "mismatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shown": {
+            "type": "string",
+            "minLength": 1
+          },
+          "true_value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "platform",
+          "location_id",
+          "field",
+          "shown",
+          "true_value",
+          "severity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ai_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assistant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wrong_fact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "true_fact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "likely_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "assistant",
+          "wrong_fact",
+          "true_fact",
+          "likely_source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fixes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "mismatches",
+    "ai_facts",
+    "fixes"
+  ],
+  "additionalProperties": false
+}

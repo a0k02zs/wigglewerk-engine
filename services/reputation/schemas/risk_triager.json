@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reputation/risk_triager@1",
+  "type": "object",
+  "properties": {
+    "what_happened": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "severity": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "holding_statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notify_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "questions_for_client": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "what_happened",
+    "unknowns",
+    "severity",
+    "holding_statement",
+    "notify_roles",
+    "questions_for_client"
+  ],
+  "additionalProperties": false
+}

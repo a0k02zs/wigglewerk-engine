@@ -1,0 +1,117 @@
+{
+  "id": "reputation.listings_sync",
+  "version": 1,
+  "service": "reputation",
+  "description": "Weekly: find wrong business facts on listings and AI answers, approve the fixes and push them.",
+  "trigger": {
+    "cron": "0 6 * * 1"
+  },
+  "steps": [
+    {
+      "id": "listings",
+      "type": "tool",
+      "name": "Read all listings",
+      "tool": {
+        "name": "listings",
+        "action": "listings.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "ai",
+      "type": "tool",
+      "name": "Ask AI assistants the common brand questions",
+      "tool": {
+        "name": "research",
+        "action": "ai_answers.collect",
+        "risk": "read"
+      },
+      "needs": [
+        "listings"
+      ]
+    },
+    {
+      "id": "audit",
+      "type": "agent",
+      "name": "Compare listings and AI answers with the brain",
+      "agent": {
+        "prompt_ref": "reputation/listings_auditor@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "reputation/listings_auditor@1"
+      },
+      "needs": [
+        "ai"
+      ]
+    },
+    {
+      "id": "nap",
+      "type": "tool",
+      "name": "Run the NAP rule check",
+      "tool": {
+        "name": "reputation",
+        "action": "nap.check",
+        "risk": "read"
+      },
+      "needs": [
+        "audit"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: fact, compliance",
+      "check": {
+        "kinds": [
+          "fact",
+          "compliance"
+        ]
+      },
+      "needs": [
+        "nap"
+      ]
+    },
+    {
+      "id": "approve_fixes",
+      "type": "gate",
+      "name": "Approve the listing fixes",
+      "gate": {
+        "approval_kind": "data_change",
+        "required_roles": [
+          "pr_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 72,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "push",
+      "type": "tool",
+      "name": "Push the fixes to the listing platforms",
+      "tool": {
+        "name": "listings",
+        "action": "listings.update",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_fixes"
+      ]
+    },
+    {
+      "id": "ai_fix",
+      "type": "emit",
+      "name": "Send wrong AI facts to the search service (GEO)",
+      "emit": {
+        "event": "svc.search/geo_fact.wrong"
+      },
+      "needs": [
+        "push"
+      ]
+    }
+  ]
+}

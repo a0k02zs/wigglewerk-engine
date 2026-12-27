@@ -1,0 +1,229 @@
+{
+  "id": "podcast.episode",
+  "version": 1,
+  "service": "podcast",
+  "description": "Produce 1 episode: prepare, record, edit, check the release, write the show notes, approve and publish. Then start the clips.",
+  "trigger": {
+    "event": "svc.podcast/episode.planned"
+  },
+  "steps": [
+    {
+      "id": "prep",
+      "type": "agent",
+      "name": "Write the outline, questions, intro and outro",
+      "agent": {
+        "prompt_ref": "podcast/episode_producer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/episode_producer@1"
+      }
+    },
+    {
+      "id": "check_prep",
+      "type": "check",
+      "name": "Checks: fact, brand",
+      "check": {
+        "kinds": [
+          "fact",
+          "brand"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "prep"
+      ]
+    },
+    {
+      "id": "approve_script",
+      "type": "gate",
+      "name": "Approve the run sheet and the host script",
+      "gate": {
+        "approval_kind": "script",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "prep"
+      },
+      "needs": [
+        "check_prep"
+      ]
+    },
+    {
+      "id": "recording",
+      "type": "task",
+      "name": "Record the episode",
+      "task": {
+        "title": "Record the episode with the guest (Riverside or in the studio) and upload the raw tracks",
+        "assignee_roles": [
+          "creative_lead"
+        ],
+        "due_hours": 336
+      },
+      "needs": [
+        "approve_script"
+      ]
+    },
+    {
+      "id": "edit",
+      "type": "tool",
+      "name": "Edit, level to -16 LUFS and transcribe",
+      "tool": {
+        "name": "podcast",
+        "action": "audio.edit",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "recording"
+      ]
+    },
+    {
+      "id": "rights",
+      "type": "tool",
+      "name": "Check the recording release of every speaker (G8)",
+      "tool": {
+        "name": "engine",
+        "action": "rights.check",
+        "risk": "read"
+      },
+      "needs": [
+        "edit"
+      ]
+    },
+    {
+      "id": "route_release",
+      "type": "branch",
+      "name": "Every speaker has a release?",
+      "branch": {
+        "cases": [
+          {
+            "if": "steps.rights.output.missing.size() > 0",
+            "goto": "collect_release"
+          }
+        ],
+        "else": "notes"
+      },
+      "needs": [
+        "rights"
+      ]
+    },
+    {
+      "id": "collect_release",
+      "type": "task",
+      "name": "Collect the missing releases",
+      "task": {
+        "title": "Get a signed recording release from each speaker who has none, and record it as a rights grant",
+        "assignee_roles": [
+          "creative_lead"
+        ],
+        "due_hours": 72
+      },
+      "needs": [
+        "route_release"
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "agent",
+      "name": "Write the show notes and the launch posts",
+      "agent": {
+        "prompt_ref": "podcast/show_notes_writer@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/show_notes_writer@1"
+      },
+      "needs": [
+        "route_release",
+        "collect_release"
+      ]
+    },
+    {
+      "id": "audio_check",
+      "type": "tool",
+      "name": "Check loudness, peaks and length",
+      "tool": {
+        "name": "podcast",
+        "action": "audio.check",
+        "risk": "read"
+      },
+      "needs": [
+        "notes"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance, fact, links",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance",
+          "fact",
+          "links"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "audio_check"
+      ]
+    },
+    {
+      "id": "approve_episode",
+      "type": "gate",
+      "name": "Approve the final episode and the show notes",
+      "gate": {
+        "approval_kind": "content",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "notes"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "publish",
+      "type": "tool",
+      "name": "Publish the episode to the feed and YouTube",
+      "tool": {
+        "name": "podcast",
+        "action": "episode.publish",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_episode"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the publish",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "publish"
+      ]
+    },
+    {
+      "id": "clips",
+      "type": "subflow",
+      "name": "Make the social clips",
+      "subflow": {
+        "workflow_id": "podcast.clips"
+      },
+      "timeout": "7d",
+      "needs": [
+        "publish"
+      ]
+    }
+  ]
+}

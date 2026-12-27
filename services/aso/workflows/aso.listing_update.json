@@ -1,0 +1,239 @@
+{
+  "id": "aso.listing_update",
+  "version": 1,
+  "service": "aso",
+  "description": "Write new listing text and a screenshot brief, get approval, submit to the store and wait for store review.",
+  "trigger": {
+    "event": "svc.aso/listing.requested"
+  },
+  "steps": [
+    {
+      "id": "keyword_data",
+      "type": "tool",
+      "name": "Pull fresh keyword data",
+      "tool": {
+        "name": "app_store",
+        "action": "keywords.research",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "research",
+      "type": "agent",
+      "name": "Score and group the keywords",
+      "agent": {
+        "prompt_ref": "aso/keyword_researcher@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/keyword_researcher@1"
+      },
+      "needs": [
+        "keyword_data"
+      ]
+    },
+    {
+      "id": "write",
+      "type": "agent",
+      "name": "Write the listing text",
+      "agent": {
+        "prompt_ref": "aso/listing_writer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/listing_writer@1"
+      },
+      "needs": [
+        "research"
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "tool",
+      "name": "Check the store character limits and keyword field waste",
+      "tool": {
+        "name": "aso",
+        "action": "listing.check_limits",
+        "risk": "read"
+      },
+      "needs": [
+        "write"
+      ]
+    },
+    {
+      "id": "brief",
+      "type": "agent",
+      "name": "Write the screenshot and preview video brief",
+      "agent": {
+        "prompt_ref": "aso/creative_briefer@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/creative_briefer@1"
+      },
+      "needs": [
+        "write"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance, fact",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance",
+          "fact"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "limits",
+        "brief"
+      ]
+    },
+    {
+      "id": "approve_copy",
+      "type": "gate",
+      "name": "Approve the listing text",
+      "gate": {
+        "approval_kind": "copy",
+        "required_roles": [
+          "seo_lead",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "write"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "design",
+      "type": "task",
+      "name": "Design the screenshots",
+      "task": {
+        "title": "Design the screenshots and the preview video from the brief, and upload them as artifacts",
+        "assignee_roles": [
+          "creative_lead"
+        ],
+        "due_hours": 120
+      },
+      "needs": [
+        "approve_copy"
+      ]
+    },
+    {
+      "id": "rights",
+      "type": "tool",
+      "name": "Check rights for every person shown (G8)",
+      "tool": {
+        "name": "engine",
+        "action": "rights.check",
+        "risk": "read"
+      },
+      "needs": [
+        "design"
+      ]
+    },
+    {
+      "id": "check_creative",
+      "type": "check",
+      "name": "Checks: brand, compliance on the designs",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "rights"
+      ]
+    },
+    {
+      "id": "approve_creative",
+      "type": "gate",
+      "name": "Approve the screenshots",
+      "gate": {
+        "approval_kind": "creative",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "brief"
+      },
+      "needs": [
+        "check_creative"
+      ]
+    },
+    {
+      "id": "submit",
+      "type": "tool",
+      "name": "Submit the listing for store review",
+      "tool": {
+        "name": "app_store",
+        "action": "listing.submit",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_creative"
+      ]
+    },
+    {
+      "id": "store_review",
+      "type": "wait",
+      "name": "Wait for the store review result",
+      "wait": {
+        "event": "svc.aso/listing.reviewed",
+        "timeout": "7d",
+        "match": "event.data.submission_id == steps.submit.output.submission_id"
+      },
+      "needs": [
+        "submit"
+      ]
+    },
+    {
+      "id": "result",
+      "type": "branch",
+      "name": "Accepted or rejected by the store",
+      "branch": {
+        "cases": [
+          {
+            "if": "steps.store_review.timed_out || steps.store_review.output.status != 'approved'",
+            "goto": "rejected"
+          }
+        ],
+        "else": "record"
+      },
+      "needs": [
+        "store_review"
+      ]
+    },
+    {
+      "id": "rejected",
+      "type": "emit",
+      "name": "Raise the store rejection to the team",
+      "emit": {
+        "event": "engine/escalation.raised"
+      },
+      "needs": [
+        "result"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the live listing",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "result"
+      ]
+    }
+  ]
+}

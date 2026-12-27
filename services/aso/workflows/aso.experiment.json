@@ -1,0 +1,167 @@
+{
+  "id": "aso.experiment",
+  "version": 1,
+  "service": "aso",
+  "description": "Design and run 1 store listing experiment, then apply the winner after a person approves it.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "history",
+      "type": "tool",
+      "name": "Read past tests and traffic",
+      "tool": {
+        "name": "app_store",
+        "action": "experiments.list",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "design",
+      "type": "agent",
+      "name": "Design the experiment",
+      "agent": {
+        "prompt_ref": "aso/experiment_designer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/experiment_designer@1"
+      },
+      "needs": [
+        "history"
+      ]
+    },
+    {
+      "id": "approve_plan",
+      "type": "gate",
+      "name": "Approve the test plan",
+      "gate": {
+        "approval_kind": "plan",
+        "required_roles": [
+          "seo_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "design"
+      },
+      "needs": [
+        "design"
+      ]
+    },
+    {
+      "id": "assets",
+      "type": "task",
+      "name": "Make the variant assets",
+      "task": {
+        "title": "Make the variant assets from the test plan and upload them as artifacts",
+        "assignee_roles": [
+          "creative_lead"
+        ],
+        "due_hours": 96
+      },
+      "needs": [
+        "approve_plan"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance on the variants",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "assets"
+      ]
+    },
+    {
+      "id": "start",
+      "type": "tool",
+      "name": "Start the experiment in the store",
+      "tool": {
+        "name": "app_store",
+        "action": "experiments.start",
+        "risk": "write_external"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "ended",
+      "type": "wait",
+      "name": "Wait until the test reaches its minimum days",
+      "wait": {
+        "event": "svc.aso/experiment.ended",
+        "timeout": "45d",
+        "match": "event.data.experiment_id == steps.start.output.experiment_id"
+      },
+      "needs": [
+        "start"
+      ]
+    },
+    {
+      "id": "verdict",
+      "type": "tool",
+      "name": "Compute the result (2-proportion test, 95%)",
+      "tool": {
+        "name": "aso",
+        "action": "experiment.verdict",
+        "risk": "read"
+      },
+      "needs": [
+        "ended"
+      ]
+    },
+    {
+      "id": "approve_winner",
+      "type": "gate",
+      "name": "Approve the winner",
+      "gate": {
+        "approval_kind": "test_winner",
+        "required_roles": [
+          "seo_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "verdict"
+      ]
+    },
+    {
+      "id": "apply",
+      "type": "tool",
+      "name": "Apply the winning variant",
+      "tool": {
+        "name": "app_store",
+        "action": "experiments.apply",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_winner"
+      ]
+    },
+    {
+      "id": "learn",
+      "type": "tool",
+      "name": "Write the result to the brain",
+      "tool": {
+        "name": "engine",
+        "action": "learnings.write",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "apply"
+      ]
+    }
+  ]
+}

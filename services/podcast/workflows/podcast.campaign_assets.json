@@ -1,0 +1,81 @@
+{
+  "id": "podcast.campaign_assets",
+  "version": 1,
+  "service": "podcast",
+  "description": "Campaign child run: write host-read ad scripts for a campaign, approve them and finish with the artifact_ids.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "write",
+      "type": "agent",
+      "name": "Write the host-read scripts",
+      "agent": {
+        "prompt_ref": "podcast/ad_read_writer@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/ad_read_writer@1"
+      }
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance, fact",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance",
+          "fact"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "write"
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "gate",
+      "name": "Approve the ad reads",
+      "gate": {
+        "approval_kind": "script",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "write"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "register",
+      "type": "tool",
+      "name": "Register the scripts with the campaign id",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve"
+      ]
+    },
+    {
+      "id": "finish",
+      "type": "emit",
+      "name": "Report the artifact_ids to campaigns",
+      "emit": {
+        "event": "svc.podcast/campaign_assets.ready"
+      },
+      "needs": [
+        "register"
+      ]
+    }
+  ]
+}

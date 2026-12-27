@@ -1,0 +1,92 @@
+{
+  "id": "retail_media.onboard",
+  "version": 1,
+  "service": "retail_media",
+  "description": "Connect the marketplace accounts, audit the catalogue and agree the plan.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "catalogue",
+      "type": "tool",
+      "name": "Read the catalogue, stock and buy box",
+      "tool": {
+        "name": "retail_media",
+        "action": "catalog.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "ads",
+      "type": "tool",
+      "name": "Read the current ad account structure and last 60 days",
+      "tool": {
+        "name": "retail_media",
+        "action": "reports.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "audit",
+      "type": "agent",
+      "name": "Audit the catalogue",
+      "agent": {
+        "prompt_ref": "retail_media/catalogue_auditor@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "retail_media/catalogue_auditor@1"
+      },
+      "needs": [
+        "catalogue",
+        "ads"
+      ]
+    },
+    {
+      "id": "report",
+      "type": "agent",
+      "name": "Write the audit and the 90-day plan",
+      "agent": {
+        "prompt_ref": "retail_media/reporter@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "retail_media/reporter@1"
+      },
+      "needs": [
+        "audit"
+      ]
+    },
+    {
+      "id": "approve_plan",
+      "type": "gate",
+      "name": "Approve the retail media plan",
+      "gate": {
+        "approval_kind": "plan",
+        "required_roles": [
+          "performance_marketer",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 72,
+        "on_reject": "fail",
+        "on_changes": "audit"
+      },
+      "needs": [
+        "report"
+      ]
+    },
+    {
+      "id": "learn",
+      "type": "tool",
+      "name": "Write the catalogue findings to the brain",
+      "tool": {
+        "name": "engine",
+        "action": "learnings.write",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve_plan"
+      ]
+    }
+  ]
+}
