@@ -11,7 +11,7 @@ import { clientLinks, serviceLinks } from "./links.js";
 import { ApiError, type Store } from "./store.js";
 import { buildStrategy, seedBrain, type ClientBrain, type Strategy, type StrategyImprover } from "./strategy.js";
 import type { ApprovalItem, ServiceCode, User } from "./types.js";
-import { Engines, PLATFORM_LABELS, poster, runChecks, storyboard, validateBrief, type EngineId, type Shot, type Variant, type VideoProject } from "./video.js";
+import { clipSeconds, ENGINE_NAMES, Engines, PLATFORM_LABELS, poster, runChecks, storyboard, validateBrief, type EngineId, type Job, type Shot, type Variant, type VideoProject } from "./video.js";
 
 export type Env = Record<string, string | undefined>;
 
@@ -191,7 +191,7 @@ export class Workspace {
     for (const s of shots as Array<Partial<Shot>>) {
       const cur = v.shots.find((x) => x.id === s.id);
       if (!cur) continue;
-      if (s.engine === "runway" || s.engine === "higgsfield") cur.engine = s.engine;
+      if (s.engine === "wan" || (s.engine && this.engines.paidLive().includes(s.engine))) cur.engine = s.engine;
       if (typeof s.visual === "string" && s.visual.trim()) cur.visual = s.visual.trim().slice(0, 300);
       if (typeof s.on_screen_text === "string") cur.on_screen_text = s.on_screen_text.trim().slice(0, 80);
       if (typeof s.prompt === "string" && s.prompt.trim()) cur.prompt = s.prompt.trim().slice(0, 1000);
@@ -208,22 +208,27 @@ export class Workspace {
     v.checks = runChecks(v.brief);
     if (v.checks.outcome === "block") throw new ApiError(422, v.checks.findings.filter((f) => f.severity === "block").map((f) => f.message).join(" "));
     const mixes: Array<{ mix: EngineId | "mixed"; label: string; hue: number }> = [
-      { mix: "mixed", label: "A · Mixed (storyboard picks)", hue: 222 },
-      { mix: "runway", label: "B · Runway only", hue: 160 },
-      { mix: "higgsfield", label: "C · Higgsfield only", hue: 290 },
+      { mix: "mixed", label: "A · Take 1 (storyboard picks)", hue: 222 },
+      { mix: "wan", label: "B · Take 2 (Wan 2.2)", hue: 160 },
+      { mix: "wan", label: "C · Take 3 (Wan 2.2)", hue: 290 },
     ];
+    // Paid engines add a variant only when their server keys are set.
+    const paid = this.engines.paidLive();
+    paid.forEach((id, i) => mixes.push({ mix: id, label: `${"DE"[i]} · ${ENGINE_NAMES[id]} only`, hue: 30 + i * 40 }));
     v.variants = [];
-    for (const m of mixes) {
-      const jobs = [];
+    for (const [take, m] of mixes.entries()) {
+      const jobs: Job[] = [];
       for (const s of v.shots) {
-        const engine = m.mix === "mixed" ? s.engine : m.mix;
-        jobs.push(await this.engines.submit(engine, s, v.brief, `sim-${this.store.uuid().slice(0, 8)}`));
+        const pick = m.mix === "mixed" ? s.engine : m.mix;
+        // A shot saved with a paid engine that is now off runs on the free engine.
+        const engine: EngineId = paid.includes(pick) ? pick : "wan";
+        jobs.push(await this.engines.submit(engine, s, v.brief, `sim-${this.store.uuid().slice(0, 8)}`, (take + 1) * 1000 + s.n));
       }
       const simulated = jobs.every((j) => j.mode === "simulated");
       v.variants.push({
         id: this.store.uuid(), label: m.label, mix: m.mix, status: jobs.some((j) => j.status === "failed") ? "failed" : "generating", jobs,
         poster: poster(m.label.split(" · ")[1], v.brief.aspect, v.script?.hook ?? v.brief.product, m.hue),
-        gen_seconds: Math.round(v.shots.reduce((a, s) => a + (s.seconds > 5 ? 10 : 5), 0)),
+        gen_seconds: Math.round(v.shots.reduce((a, s, i) => a + clipSeconds(jobs[i].engine, s.seconds), 0)),
         preview_score: simulated ? 74 + ((m.hue * 7 + v.shots.length * 3) % 21) : null, selected: false,
       });
     }
@@ -265,7 +270,7 @@ export class Workspace {
     const item = this.store.openStandaloneApproval({
       client_id: v.client_id, service: "video" as ServiceCode, kind: "creative",
       title: `Creative: AI ad "${v.brief.title}" (${pick.label.split(" · ")[1]})`,
-      summary: `${v.brief.duration_s}s ${v.brief.aspect} for ${v.brief.platforms.length} platforms in ${v.brief.markets.join(", ")}. AI-generated with ${pick.mix === "mixed" ? "Runway and Higgsfield" : pick.mix === "runway" ? "Runway" : "Higgsfield"}. AI label on every platform.`,
+      summary: `${v.brief.duration_s}s ${v.brief.aspect} for ${v.brief.platforms.length} platforms in ${v.brief.markets.join(", ")}. AI-generated with ${[...new Set(pick.jobs.map((j) => ENGINE_NAMES[j.engine]))].join(" and ")}. AI label on every platform.`,
       payload: { video_project_id: v.id, variant: pick.label, hook: v.script?.hook, ai_labels: v.checks.ai_labels.map((l) => `${l.platform}: ${l.label}`) },
       // Same gate as video.job approve_final_client.
       required_roles: ["creative_lead", "client_approver"], required_count: 2, sla_hours: 48,

@@ -123,14 +123,17 @@ Sender registration is the slowest step. Start it on day 1.
 
 ## 8. Provider stack
 
+Software is free or self-hosted (`engine/specs/free-tools.md`). Carriers and Meta still charge for SMS and for WhatsApp templates. No tool removes that cost, so use push, email and WhatsApp replies first.
+
 | Need | Default | Alternatives | Note |
 |---|---|---|---|
-| SMS and WhatsApp API | Twilio | Infobip (strong in GCC), MessageBird (Bird), Vonage | Use 1 provider per client where possible, so opt-outs stay in 1 place |
+| WhatsApp API | Meta WhatsApp Cloud API, direct | The WhatsApp Business app, by hand | Meta charges for each delivered template. The first 1,000 service messages each month are free for each number |
+| SMS | The client's own aggregator account | Twilio, Infobip (strong in GCC), Vonage | Paid for each message. Use 1 provider per client where possible, so opt-outs stay in 1 place |
 | GCC SMS | Local aggregator through Infobip or Unifonic | Twilio | GCC sender IDs need local registration. A local aggregator is often faster |
-| Push and in-app | OneSignal (SMB) | Braze (enterprise), Firebase Cloud Messaging direct | Braze also does SMS and WhatsApp for enterprise clients |
-| E-commerce SMS (US) | Klaviyo SMS or Attentive | Postscript (Shopify) | Use when the client already runs Klaviyo for email |
-| Chat inbox for people | Twilio Flex, Respond.io or Zendesk | Intercom | Must show the full chat and the AI summary |
-| Short links | Branded domain on the provider | Bitly with a custom domain | Track clicks per message |
+| Push and in-app | Firebase Cloud Messaging | ntfy, self-hosted | Neither one has a fee for each message |
+| E-commerce SMS (US) | The client's own account | Klaviyo SMS, Attentive, Postscript (Shopify) | Use one only when the client already pays for it |
+| Chat inbox for people | Chatwoot, self-hosted | The client's own help desk | Must show the full chat and the AI summary |
+| Short links | YOURLS, self-hosted, on a branded domain | Branded domain on the provider | Track clicks per message |
 
 ## 9. Rollout by market
 

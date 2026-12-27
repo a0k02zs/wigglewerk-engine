@@ -1,5 +1,7 @@
 # CRM setup spec: HubSpot and Salesforce
 
+This spec is for clients that already have HubSpot or Salesforce. The free default for a new CRM is Twenty (see section 3 of `01-playbook.md`): make the same fields and stages there.
+
 Version 1 · 21 Oct 2026. Field list: `crm-fields.csv` (about 55 fields, with HubSpot and Salesforce API names).
 
 Platform features and limits change. Check the current HubSpot and Salesforce documentation and the client's licence tier before each build. This spec does not replace that check.
@@ -25,7 +27,7 @@ Platform features and limits change. Check the current HubSpot and Salesforce do
 | Routing | Workflows with "rotate record to owner" by team, or the Leads routing tool. Teams: UK, SG, NA, NA-QC, GCC, EU, Enterprise. |
 | Workflows | Build W1 to W10 as HubSpot workflows where native. Use webhook actions to call the orchestrator for agent steps. |
 | Subscription types | Create subscription types: Newsletter, Product updates, Events, Offers (B2C), Sales follow-up (1:1). Map each to the consent fields. |
-| Integrations | Native: Salesforce (if dual CRM), LinkedIn Ads, Meta Ads, Google Ads, Slack, Zoom or Webex. Through orchestrator: Klaviyo, Twilio, WhatsApp, Clay. |
+| Integrations | Native: Salesforce (if dual CRM), LinkedIn Ads, Meta Ads, Google Ads, Slack, Zoom or Webex. Through orchestrator: email platform, SMS, WhatsApp, enrichment. |
 | Data residency | HubSpot has EU and US data centres. Put EU clients in the EU data centre. Check the current list of data centres for other regions. |
 
 ## 3. Salesforce

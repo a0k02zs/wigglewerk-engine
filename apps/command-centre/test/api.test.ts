@@ -156,7 +156,7 @@ describe("access gate", () => {
 
   it("removes the live keys from the environment while the app is open", async () => {
     const { runtimeEnv } = await boot();
-    const env = { ANTHROPIC_API_KEY: "k", META_APP_SECRET: "s", RUNWAYML_API_SECRET: "r", HF_API_KEY_ID: "i", HF_API_KEY_SECRET: "h", META_APP_ID: "1", PORT: "1" };
+    const env = { ANTHROPIC_API_KEY: "k", META_APP_SECRET: "s", COMFYUI_URL: "https://gpu.example.com", COMFYUI_TOKEN: "c", RUNWAYML_API_SECRET: "r", HF_API_KEY_ID: "i", HF_API_KEY_SECRET: "h", META_APP_ID: "1", PORT: "1" };
     expect(runtimeEnv(env)).toEqual({ META_APP_ID: "1", PORT: "1" });
     expect(runtimeEnv({ ...env, WIGGLEWERK_ACCESS_CODE: "x" })).toEqual({ ...env, WIGGLEWERK_ACCESS_CODE: "x" });
   });

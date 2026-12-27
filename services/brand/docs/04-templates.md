@@ -122,7 +122,7 @@ Tone sliders (1 to 5) per situation: formal–casual · serious–playful · exp
 - [ ] SVG, PDF, PNG at 3 sizes; HEX, RGB, CMYK, Pantone
 - [ ] Font licences for web, desktop and app in all markets
 - [ ] Human designer is the author of the final logo; design files kept
-- [ ] Figma library published; Canva brand kit set up
+- [ ] Penpot library published; brand templates set up
 - [ ] Templates for social, email, ads, slides, documents, video
 
 ## 11. Brain go-live checklist

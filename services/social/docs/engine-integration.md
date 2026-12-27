@@ -39,8 +39,8 @@ Requested as optional fields (minor version), or stored as `learnings` until the
 
 | Tool name in workflows | Suggested product | Actions |
 |------------------------|-------------------|---------|
-| `social_publisher` | Sprout Social, Hootsuite or Later (plan) | `post.schedule`, `post.publish_now`, `queue.pause` |
-| `social_inbox` | Same tool's inbox, or platform APIs | `accounts.verify_access`, `items.fetch_new`, `item.hide`, `reply.send` |
-| `listening` | Brandwatch (plan) or Sprout listening | `signals.fetch` |
-| `canva` | Canva brand templates (plan) | `template.fill_and_export` |
+| `social_publisher` | Postiz, self-hosted, or the platforms' own schedulers | `post.schedule`, `post.publish_now`, `queue.pause` |
+| `social_inbox` | Platform APIs | `accounts.verify_access`, `items.fetch_new`, `item.hide`, `reply.send` |
+| `listening` | SearXNG, RSSHub and changedetection.io, self-hosted | `signals.fetch` |
+| `canva` | Penpot brand templates, self-hosted. The tool keeps its name `canva` | `template.fill_and_export` |
 | `engine` | Engine API | `context.gather`, `artifacts.create`, `learnings.create`, `metrics.query` |

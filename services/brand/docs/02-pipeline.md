@@ -23,10 +23,10 @@ Legend: 🤖 agent step · 🔧 tool step · ✅ automatic check · 🚦 GATE (p
 | 9 | 🚦 **Name and tagline legal screen** | GATE `claim` | `client_legal` (or Wigglewerk lawyer) after the `name-screener` agent | Name and tagline cleared for search, or rejected | C (B if new tagline) |
 | 10 | Visual territories | 🤖 | `moodboard-director` agent makes 3 mood boards | 3 visual territories with colour, type and image direction | B C |
 | 11 | 🚦 **Territory choice** | GATE `creative` | Creative lead, then client | 1 territory to design | B C |
-| 12 | Identity design | 👤✅ | Designer makes the identity in Figma. `design-qa` agent checks contrast, sizes, files | Logo set, colour, type, imagery, icons, grid; QA report | B C |
+| 12 | Identity design | 👤✅ | Designer makes the identity in Penpot. `design-qa` agent checks contrast, sizes, files | Logo set, colour, type, imagery, icons, grid; QA report | B C |
 | 13 | Market adaptation | 🤖👤 | `market-adapter` agent; `native_editor` per language | Arabic and Quebec French versions; culture check report | C (B when the client sells in the GCC or Quebec) |
 | 14 | 🚦 **Approve identity** | GATE `design` | `client_approver` and `client_executive` (2 approvals) | Approved identity | B C |
-| 15 | Guidelines and templates | 🤖👤 | `guidelines-writer` agent drafts; designer builds Figma library and Canva kit | Guidelines (web page and PDF), template library | A B C |
+| 15 | Guidelines and templates | 🤖👤 | `guidelines-writer` agent drafts; designer builds the Penpot library and templates | Guidelines (web page and PDF), template library | A B C |
 | 16 | Brain compile and test | 🤖✅ | `brain-compiler` agent; `brand-scorer` calibration on 40 samples | Draft brand profile (status `draft`), claims, banned terms, chunks; test report | A B C |
 | 17 | 🚦 **Brain go-live** | GATE `design` | `account_lead` and `client_approver` (2 approvals) | Brand profile status `approved`. Other services may now start | A B C |
 | 18 | Monitor | 🤖 loop | `brand-scorer` on every asset; `brand-health-reporter` monthly | Brand score per asset, drift alerts, monthly brand health note | A B C |

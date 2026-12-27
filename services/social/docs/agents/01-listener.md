@@ -5,7 +5,7 @@
 **Purpose.** Watch trends, brand mentions and competitor posts. Classify each signal. Write a short daily brief for the planner and the social lead. Send urgent mentions to the community workflow at once.
 
 **Inputs.**
-- Mentions and keyword hits from the listening tool (Brandwatch, Sprout Social or the platform APIs), last 24 hours, per market.
+- Mentions and keyword hits from the listening tool (self-hosted SearXNG, RSSHub and changedetection.io, or the platform APIs), last 24 hours, per market.
 - Competitor posts from the 3 named competitors in the client brain, last 24 hours.
 - Trend feeds: TikTok Creative Center, platform trend lists, Google Trends per market.
 - Client brain: pillars, banned topics, competitors, product list.

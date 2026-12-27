@@ -93,7 +93,7 @@ export function ServicePage() {
               </a>
             ))}
           </div>
-          {s.code === "video" && <p className="small"><Link to="/video">Make an AI ad in Video studio (beta)</Link> with Runway and Higgsfield.</p>}
+          {s.code === "video" && <p className="small"><Link to="/video">Make an AI ad in Video studio (beta)</Link> with Wan 2.2, a free self-hosted video model.</p>}
           <p className="small muted">To open a client's own ad accounts, save the client's account IDs under Clients, Accounts and links.</p>
         </Card>
       )}

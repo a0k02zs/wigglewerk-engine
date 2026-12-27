@@ -75,7 +75,7 @@ An agent can stop a running test alone when SRM or a guardrail fails. Stopping r
 |---|---|---|
 | Tracking check | Tracking plan (Service 12), GA4 or warehouse event counts | Tracking status per funnel step |
 | Funnel audit | Funnel data per market and device, Core Web Vitals | Drop-off map, top 10 problem steps |
-| Research | Heatmaps, recordings (Clarity or Hotjar), survey answers, reviews, sales notes | Evidence list with source links |
+| Research | Heatmaps, recordings (Microsoft Clarity), survey answers, reviews, sales notes | Evidence list with source links |
 | Hypotheses | Evidence list, client brain (past tests, personas, claims) | Hypothesis cards, scored backlog |
 | Test design | Hypothesis card, traffic and baseline rate | Test plan with sample size and run time |
 | Variant build | Test plan, brand templates, client brain | Variant in the test tool, preview links |

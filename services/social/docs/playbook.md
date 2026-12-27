@@ -92,7 +92,7 @@ The planner leaves 10% of slots as "reactive" by default (`reactive_share`), to 
 | 1–3 | Listener runs a 90-day audit: own accounts, 3 named competitors, mentions, top posts | Agent |
 | 3–5 | Planner proposes pillars, platform roles, cadence and a voice sample of 10 posts | Agent |
 | 6 | Workshop with the client: approve pillars, voice samples, reply rules, escalation contacts | Social lead |
-| 7–8 | Load brand templates (Canva), the reply library and the banned-topic list into the client brain | Social lead |
+| 7–8 | Load brand templates (Penpot), the reply library and the banned-topic list into the client brain | Social lead |
 | 9–10 | First calendar through Gate A. First 2 weeks: every post goes through Gate B (trust period) | Agent + client |
 | After 30 days | If the client accepts more than 90% of posts unchanged, move the client to autonomy level 2 (`approvals-and-kpis.md`) | Social lead |
 

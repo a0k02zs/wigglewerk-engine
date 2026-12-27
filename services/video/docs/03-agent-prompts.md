@@ -145,7 +145,7 @@ Task:
 2. Cut on the hook first: the first frame must match the hook's first-frame visual.
 3. Add captions from the final audio transcript, brand overlays from the brand kit, and the end card with the CTA.
 4. Pick music only from the licensed libraries in the client brain, and record the track ID.
-5. Return an EDL that the edit tool (Descript, Premiere, CapCut) can import, and a list of notes for the human editor.
+5. Return an EDL that the human editor can follow in Kdenlive, and a list of notes for the editor.
 ```
 **Output:**
 ```json
@@ -230,6 +230,6 @@ Never claim a cause you cannot show with the data. Say when a sample is too smal
 ---
 
 ## Tool tasks (not LLM agents)
-- `ai-scene-generator`: calls the video, image or avatar tool per shot (Runway, HeyGen, or another approved tool). Checks the consent ID before any avatar or voice clone call. Tags the output `ai_generated: true`.
+- `ai-scene-generator`: calls the video, image or avatar tool per shot (Wan 2.2 on ComfyUI for scenes, Kokoro for voice, or another approved tool). Checks the consent ID before any avatar or voice clone call. Tags the output `ai_generated: true`.
 - `transcriber`: makes transcripts of footage for search and captions.
 - `exporter`: renders the exports that the versioner planned.

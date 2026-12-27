@@ -1,17 +1,18 @@
-// Video studio (beta): AI ads made with Runway and Higgsfield.
-// Flow: brief -> script and storyboard -> variants (one per engine mix) -> creative approval -> export.
+// Video studio (beta): AI ads made with Wan 2.2 on a self-hosted ComfyUI server.
+// Runway and Higgsfield are paid. They stay off, and the studio offers them only when their server keys are set.
+// Flow: brief -> script and storyboard -> variants (3 takes, plus 1 per paid engine that is on) -> creative approval -> export.
 // Rules from services/video/docs/05-market-rules.md and engine/specs/compliance-rules.json:
 // - consent before likeness (G8): no real person's face or voice without written consent;
 // - every AI ad carries an AI label (Meta "AI info", TikTok AI-generated label, YouTube synthetic
 //   content disclosure, EU AI Act Art. 50 in EU markets);
 // - the client approves the final ad (video.job approve_final_client: creative_lead + client_approver, 2 people);
 // - video never publishes: social and paid publish the exports.
-// API keys stay on the server. Without keys, or without a key frame image, the studio simulates the jobs.
+// Server addresses and API keys stay on the server. Without an engine the studio simulates the jobs.
 import { complianceFor, marketGroupOf } from "./catalog.js";
 import type { Fetch } from "./connections.js";
 import { ApiError } from "./store.js";
 
-export type EngineId = "runway" | "higgsfield";
+export type EngineId = "wan" | "runway" | "higgsfield";
 export type Platform = "meta_reels" | "tiktok" | "youtube_shorts" | "meta_feed";
 export type Aspect = "9:16" | "1:1" | "16:9";
 
@@ -98,20 +99,70 @@ export const PLATFORM_LABELS: Record<Platform, { name: string; ai_label: string 
 
 // ---------- engines ----------
 
+export const ENGINE_NAMES: Record<EngineId, string> = { wan: "Wan 2.2", runway: "Runway", higgsfield: "Higgsfield" };
+
 export interface EngineStatus {
   id: EngineId;
   name: string;
+  /** true for a paid service. The studio offers it only when it is live. */
+  paid: boolean;
   live: boolean;
   note: string;
 }
 
 export interface EngineEnv {
+  COMFYUI_URL?: string;
+  COMFYUI_TOKEN?: string;
   RUNWAYML_API_SECRET?: string;
   RUNWAY_MODEL?: string;
   HF_API_KEY_ID?: string;
   HF_API_KEY_SECRET?: string;
   HIGGSFIELD_I2V_PATH?: string;
 }
+
+const WAN_SIZE: Record<Aspect, [number, number]> = { "9:16": [704, 1280], "1:1": [960, 960], "16:9": [1280, 704] };
+const WAN_FPS = 24;
+const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+const WAN_NEGATIVE = "overexposed, static, blurred details, subtitles, text, watermark, logo, still picture, low quality, JPEG artefacts, deformed hands, extra fingers, deformed face, fused limbs, cluttered background";
+
+/** Seconds of video one job makes. Wan makes up to 5 s per clip; the paid engines make 5 s or 10 s. */
+export function clipSeconds(engine: EngineId, seconds: number): number {
+  return engine === "wan" ? Math.min(5, Math.max(1, Math.round(seconds))) : seconds > 5 ? 10 : 5;
+}
+
+/** The ComfyUI graph for Wan 2.2 TI2V 5B (Apache-2.0), from the official ComfyUI template. */
+export function wanGraph(prompt: string, aspect: Aspect, seconds: number, seed: number, image: string | null): Record<string, unknown> {
+  const [width, height] = WAN_SIZE[aspect];
+  return {
+    "37": { class_type: "UNETLoader", inputs: { unet_name: "wan2.2_ti2v_5B_fp16.safetensors", weight_dtype: "default" } },
+    "38": { class_type: "CLIPLoader", inputs: { clip_name: "umt5_xxl_fp8_e4m3fn_scaled.safetensors", type: "wan", device: "default" } },
+    "39": { class_type: "VAELoader", inputs: { vae_name: "wan2.2_vae.safetensors" } },
+    "48": { class_type: "ModelSamplingSD3", inputs: { model: ["37", 0], shift: 8 } },
+    "6": { class_type: "CLIPTextEncode", inputs: { clip: ["38", 0], text: prompt } },
+    "7": { class_type: "CLIPTextEncode", inputs: { clip: ["38", 0], text: WAN_NEGATIVE } },
+    ...(image ? { "56": { class_type: "LoadImage", inputs: { image } } } : {}),
+    // The frame count must be a multiple of 4, plus 1.
+    "55": { class_type: "Wan22ImageToVideoLatent", inputs: { vae: ["39", 0], width, height, length: clipSeconds("wan", seconds) * WAN_FPS + 1, batch_size: 1, ...(image ? { start_image: ["56", 0] } : {}) } },
+    "3": { class_type: "KSampler", inputs: { model: ["48", 0], positive: ["6", 0], negative: ["7", 0], latent_image: ["55", 0], seed, steps: 20, cfg: 5, sampler_name: "uni_pc", scheduler: "simple", denoise: 1 } },
+    "8": { class_type: "VAEDecode", inputs: { samples: ["3", 0], vae: ["39", 0] } },
+    "57": { class_type: "CreateVideo", inputs: { images: ["8", 0], fps: WAN_FPS } },
+    "58": { class_type: "SaveVideo", inputs: { video: ["57", 0], filename_prefix: "wigglewerk/ad", format: "auto", codec: "auto" } },
+  };
+}
+
+/** The server downloads the key frame itself, so it refuses addresses that can point inside a private network. */
+export function publicImageUrl(raw: string): URL {
+  const u = new URL(raw);
+  const host = u.hostname.toLowerCase();
+  const isIp = /^[\d.]+$/.test(host) || host.includes(":");
+  if (u.protocol !== "https:" || u.port || u.username || isIp || !host.includes(".") || /\.(local|internal|localhost|lan|home|corp)\.?$/.test(host)) {
+    throw new Error("The key frame must be on a public https website.");
+  }
+  return u;
+}
+
+interface ComfyFile { filename?: string; subfolder?: string; type?: string }
+interface ComfyHistory { status?: { status_str?: string }; outputs?: Record<string, Record<string, unknown>> }
 
 const RUNWAY_RATIO: Record<Aspect, string> = { "9:16": "720:1280", "1:1": "960:960", "16:9": "1280:720" };
 
@@ -120,8 +171,9 @@ export class Engines {
 
   status(): EngineStatus[] {
     return [
-      { id: "runway", name: "Runway", live: Boolean(this.env.RUNWAYML_API_SECRET), note: this.env.RUNWAYML_API_SECRET ? `Live: ${this.env.RUNWAY_MODEL || "gen4.5"} image to video` : "Simulated: set RUNWAYML_API_SECRET on the server" },
-      { id: "higgsfield", name: "Higgsfield", live: Boolean(this.env.HF_API_KEY_ID && this.env.HF_API_KEY_SECRET), note: this.env.HF_API_KEY_ID ? "Live: image to video" : "Simulated: set HF_API_KEY_ID and HF_API_KEY_SECRET on the server" },
+      { id: "wan", name: "Wan 2.2 (self-hosted)", paid: false, live: Boolean(this.env.COMFYUI_URL), note: this.env.COMFYUI_URL ? "Live: text or image to video on our ComfyUI server" : "Simulated: set COMFYUI_URL on the server" },
+      { id: "runway", name: "Runway", paid: true, live: Boolean(this.env.RUNWAYML_API_SECRET), note: this.env.RUNWAYML_API_SECRET ? `Live: ${this.env.RUNWAY_MODEL || "gen4.5"} image to video` : "Simulated: set RUNWAYML_API_SECRET on the server" },
+      { id: "higgsfield", name: "Higgsfield", paid: true, live: Boolean(this.env.HF_API_KEY_ID && this.env.HF_API_KEY_SECRET), note: this.env.HF_API_KEY_ID ? "Live: image to video" : "Simulated: set HF_API_KEY_ID and HF_API_KEY_SECRET on the server" },
     ];
   }
 
@@ -129,11 +181,62 @@ export class Engines {
     return this.status().find((e) => e.id === id)!.live;
   }
 
-  /** Starts one shot. Live only with a server key and a key frame image (both engines animate an image). */
-  async submit(engine: EngineId, shot: Shot, brief: VideoBrief, simId: string): Promise<Job> {
+  /** The paid engines that have a key. With none, every job runs on the free engine. */
+  paidLive(): EngineId[] {
+    return this.status().filter((e) => e.paid && e.live).map((e) => e.id);
+  }
+
+  /** ComfyUI has no sign-in of its own, so it must sit behind a proxy. COMFYUI_TOKEN goes to that proxy. */
+  private comfy(path: string, init: RequestInit = {}): Promise<Response> {
+    const auth: Record<string, string> = this.env.COMFYUI_TOKEN ? { Authorization: `Bearer ${this.env.COMFYUI_TOKEN}` } : {};
+    return this.fetcher(`${this.env.COMFYUI_URL!.replace(/\/+$/, "")}${path}`, { ...init, headers: { ...(init.headers as Record<string, string>), ...auth } });
+  }
+
+  private keyFrames = new Map<string, Promise<string>>();
+
+  /** One upload serves all the shots of a project. A failed upload is not kept, so the next job tries again. */
+  private keyFrame(url: string, name: string): Promise<string> {
+    let up = this.keyFrames.get(url);
+    if (!up) {
+      up = this.uploadKeyFrame(url, name);
+      this.keyFrames.set(url, up);
+      up.catch(() => this.keyFrames.delete(url));
+    }
+    return up;
+  }
+
+  /** Copies the key frame to the ComfyUI input folder and returns its name there. */
+  private async uploadKeyFrame(url: string, name: string): Promise<string> {
+    const res = await this.fetcher(publicImageUrl(url).href, { redirect: "error" });
+    const type = res.headers.get("content-type") ?? "";
+    if (!res.ok || !/^image\/(png|jpeg|webp)\b/.test(type)) throw new Error("The key frame is not a PNG, JPEG or WebP image.");
+    if (Number(res.headers.get("content-length") ?? 0) > MAX_IMAGE_BYTES) throw new Error("The key frame is larger than 20 MB.");
+    const blob = await res.blob();
+    if (blob.size > MAX_IMAGE_BYTES) throw new Error("The key frame is larger than 20 MB.");
+    const form = new FormData();
+    form.append("image", blob, `${name}.${type.includes("png") ? "png" : type.includes("webp") ? "webp" : "jpg"}`);
+    const up = await this.comfy("/upload/image", { method: "POST", body: form });
+    const saved = (await up.json().catch(() => ({}))) as { name?: string; subfolder?: string };
+    if (!up.ok || !saved.name) throw new Error(`ComfyUI upload HTTP ${up.status}`);
+    return saved.subfolder ? `${saved.subfolder}/${saved.name}` : saved.name;
+  }
+
+  /** Starts one shot. Wan works from text or a key frame. The paid engines need a key and a key frame. */
+  async submit(engine: EngineId, shot: Shot, brief: VideoBrief, simId: string, seed = 1): Promise<Job> {
     const base = { shot_id: shot.id, engine, output_url: null, error: null, polls: 0 };
-    if (!this.isLive(engine) || !brief.key_frame_url) return { ...base, mode: "simulated", job_id: simId, status: "queued" };
+    if (!this.isLive(engine) || (engine !== "wan" && !brief.key_frame_url)) return { ...base, mode: "simulated", job_id: simId, status: "queued" };
     try {
+      if (engine === "wan") {
+        const image = brief.key_frame_url ? await this.keyFrame(brief.key_frame_url, simId) : null;
+        const res = await this.comfy("/prompt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: wanGraph(shot.prompt.slice(0, 1000), brief.aspect, shot.seconds, seed, image) }),
+        });
+        const body = (await res.json().catch(() => ({}))) as { prompt_id?: string; error?: { message?: string } };
+        if (!res.ok || !body.prompt_id) throw new Error(`ComfyUI: ${body.error?.message ?? `HTTP ${res.status}`}`);
+        return { ...base, mode: "live", job_id: body.prompt_id, status: "queued" };
+      }
       if (engine === "runway") {
         const res = await this.fetcher("https://api.dev.runwayml.com/v1/image_to_video", {
           method: "POST",
@@ -166,6 +269,20 @@ export class Engines {
       return;
     }
     try {
+      if (job.engine === "wan") {
+        const res = await this.comfy(`/history/${encodeURIComponent(job.job_id)}`);
+        if (!res.ok) throw new Error(`ComfyUI HTTP ${res.status}`);
+        const h = ((await res.json()) as Record<string, ComfyHistory>)[job.job_id];
+        job.error = null;
+        if (!h) return void (job.status = "running");
+        const file = Object.values(h.outputs ?? {}).flatMap((o) => Object.values(o)).flat().find((f): f is ComfyFile => /\.(mp4|webm|mov|mkv)$/i.test((f as ComfyFile | null)?.filename ?? ""));
+        if (h.status?.status_str === "error" || !file) (job.status = "failed"), (job.error = "ComfyUI could not make this shot. See the ComfyUI log.");
+        else {
+          job.status = "succeeded";
+          job.output_url = `${this.env.COMFYUI_URL!.replace(/\/+$/, "")}/view?${new URLSearchParams({ filename: file.filename!, subfolder: file.subfolder ?? "", type: file.type ?? "output" })}`;
+        }
+        return;
+      }
       if (job.engine === "runway") {
         const res = await this.fetcher(`https://api.dev.runwayml.com/v1/tasks/${encodeURIComponent(job.job_id)}`, {
           headers: { Authorization: `Bearer ${this.env.RUNWAYML_API_SECRET}`, "X-Runway-Version": "2024-11-06" },
@@ -218,8 +335,6 @@ export function validateBrief(raw: Record<string, unknown>, clientMarkets: strin
   };
 }
 
-const PEOPLE = /(person|people|woman|man|model|creator|guest|team|face|hands?|customer|family)/i;
-
 export function storyboard(b: VideoBrief, tone: string): { script: VideoProject["script"]; shots: Shot[] } {
   const hook = b.objective === "awareness" ? `Meet ${b.product}.` : b.objective === "consideration" ? `Why ${b.audience.split(/[,.]/)[0].toLowerCase()} switch to ${b.product}.` : `${b.offer || b.product}: ${b.cta.toLowerCase()} today.`;
   const beats: Array<[string, string, string]> = [
@@ -232,10 +347,9 @@ export function storyboard(b: VideoBrief, tone: string): { script: VideoProject[
     beats.splice(2, 0, [`Before and after moment with ${b.product}`, "match cut", "Before. After."], [`Social proof: reviews and ratings on screen next to ${b.product}`, "slow pan", "Loved by customers"]);
   }
   const each = Math.round((b.duration_s / beats.length) * 10) / 10;
-  const shots = beats.map(([visual, camera, text], i) => {
-    const engine: EngineId = PEOPLE.test(visual) || /follow|orbit|match cut/.test(camera) ? "higgsfield" : "runway";
+  const shots = beats.map(([visual, camera, text], i): Shot => {
     return {
-      id: `s${i + 1}`, n: i + 1, seconds: each, visual, camera, on_screen_text: text, engine,
+      id: `s${i + 1}`, n: i + 1, seconds: each, visual, camera, on_screen_text: text, engine: "wan",
       prompt: `${visual}. Camera: ${camera}. ${b.aspect} vertical-safe framing, ${b.style}. Tone: ${tone || "on brand"}. No text in the image, no logos other than the product, no real person's likeness.`,
     };
   });

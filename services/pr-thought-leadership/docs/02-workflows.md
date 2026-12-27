@@ -71,13 +71,13 @@ An `opt_out` reply sets `do_not_pitch` on the party at once, for every client.
 
 | Tool | Action | Risk |
 |---|---|---|
-| Muck Rack (or Cision) | `journalists.search`, `articles.recent` | read |
-| Meltwater | `trends.search`, `mentions.search` | read |
+| Own journalist list (from public bylines) and SearXNG | `journalists.search`, `articles.recent` | read |
+| SearXNG and RSSHub, self-hosted | `trends.search`, `mentions.search` | read |
 | Qwoted, ResponseSource, Featured | `requests.list` | read |
 | Gmail or Outlook | `drafts.create` | write_internal |
 | Transcription (Whisper or similar) | `audio.transcribe` | read |
 | LinkedIn API | `posts.schedule_member` | write_external |
-| Business Wire (or PR Newswire, GlobeNewswire) | `release.schedule` | write_external |
+| Client newsroom. A paid wire (Business Wire, PR Newswire, GlobeNewswire) only when a listed client must use one | `release.schedule` | write_external |
 | Client CMS | `page.publish` (newsroom) | write_external |
 | Engine | `parties.upsert`, `service.search.citation_targets`, `client.pause_scheduled`, `metrics.query` | read or write_internal |
 

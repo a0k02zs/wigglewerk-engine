@@ -145,7 +145,7 @@ Minimum 40 test leads. Use test email addresses on a client-owned test domain. N
 | 12 | Singapore SMS | SG phone, SMS consent | DNC check before first SMS |
 | 13 | Saudi B2B | SA, Sunday 10:00 | Working hours = yes, GCC queue |
 | 14 | UAE B2B | AE, Sunday 10:00 | Working hours = no (UAE weekend) |
-| 15 | Unsubscribe in Klaviyo | Unsub event | CRM opted out < 5 min, removed from ad audience next sync |
+| 15 | Unsubscribe in the email platform | Unsub event | CRM opted out < 5 min, removed from ad audience next sync |
 | 16 | Hard bounce | Bounce event | `invalid_email`, engagement = 0 |
 | 17 | Score decay | Engagement 40, 30 days no action | Engagement 30 |
 | 18 | Sales rejects "bad timing" | Reject | Stage nurture, N5, review date +90 |

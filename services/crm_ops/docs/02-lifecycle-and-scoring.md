@@ -58,7 +58,7 @@ The score has 2 parts. **Fit** shows if the company and person match the ideal c
 | | Individual contributor | +2 |
 | Job function | Buyer function (from the client ICP) | +8 |
 | Country | In one of the 5 Wigglewerk markets and a client sales region | +5 |
-| Tech stack | Uses an ICP technology (from Clay, Apollo or BuiltWith data) | +2 |
+| Tech stack | Uses an ICP technology (from the enrichment tool or the company website) | +2 |
 | **Negative** | Personal email domain (gmail.com, outlook.com and so on) for B2B | −10 |
 | | Student, job seeker or competitor domain | Set to `disqualified` |
 
@@ -114,7 +114,7 @@ Each customer gets a score of 1 to 5 for each of recency (R), frequency (F) and 
 
 ### 4.2 Propensity score (optional, Growth package)
 
-A model predicts the chance of a purchase in the next 30 days. Inputs: RFM, browse events, cart events, email clicks, discount use. Start with the built-in model of the platform (Klaviyo predictive analytics or HubSpot predictive scoring). Build a custom model only after 12 months of order data.
+A model predicts the chance of a purchase in the next 30 days. Inputs: RFM, browse events, cart events, email clicks, discount use. Start with the RFM segments in this section, or with the built-in model of a platform that the client already has. Build a custom model only after 12 months of order data.
 
 ## 5. Routing and SLAs (B2B)
 

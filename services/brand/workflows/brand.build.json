@@ -325,7 +325,7 @@
     {
       "id": "identity_design",
       "type": "wait",
-      "name": "Designer delivers identity files in Figma",
+      "name": "Designer delivers identity files in Penpot",
       "needs": [
         "approve_territory"
       ],
@@ -383,7 +383,7 @@
     {
       "id": "guidelines",
       "type": "agent",
-      "name": "Write guidelines; designer builds Figma library and Canva kit",
+      "name": "Write guidelines; designer builds the Penpot library and templates",
       "needs": [
         "approve_identity",
         "route_design"

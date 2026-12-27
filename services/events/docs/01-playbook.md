@@ -38,7 +38,7 @@ Wigglewerk sets the price per package. The client pays platform licences, booth 
 | Promotion | Email to the opted-in base, LinkedIn organic and ads, ABM invites, partner co-promotion, sales personal invites | Instagram, TikTok and YouTube live, creators (through Service 6), email and WhatsApp to opted-in customers |
 | Success measure | SQLs, meetings booked, pipeline value, influenced revenue | Live sales, conversion rate, revenue per attendee, new subscribers |
 | Follow-up | Sales brief for hot accounts, nurture for the rest | Offer valid for 48 hours, cart reminder, replay link |
-| Main platforms | Zoom Webinars, Livestorm, ON24, Goldcast | YouTube Live, Instagram Live, TikTok LIVE, Livestorm |
+| Main platforms | Jitsi Meet or BigBlueButton (self-hosted), YouTube Live | YouTube Live, Instagram Live, TikTok LIVE |
 
 ## 5. Our model: 5 rules
 

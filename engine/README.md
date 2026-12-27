@@ -21,13 +21,13 @@ The engine has 6 parts. Every service uses all 6.
 
 ## 2. Reference stack
 
-The plan names these tools. The contracts do not depend on them, so a part can change later.
+The contracts do not depend on these tools, so a part can change later. Boss decided on 2026-12-28 that all 23 services use free or self-hosted tools: see `specs/free-tools.md` for the full list and for the costs that stay.
 
-- Database: Postgres 16 (Supabase), with `pgvector` for brand-store retrieval and row-level security per client.
-- Workflow engine: `engine/runtime` (TypeScript, Postgres). It replaces the Inngest plan: runs, gates, waits and retries are rows in Postgres, and 1 engine process moves them forward. n8n or Zapier only for simple integrations.
+- Database: Postgres 16 (self-hosted, or the free Supabase plan), with `pgvector` for brand-store retrieval and row-level security per client.
+- Workflow engine: `engine/runtime` (TypeScript, Postgres). It replaces the Inngest plan: runs, gates, waits and retries are rows in Postgres, and 1 engine process moves them forward. Activepieces (self-hosted, MIT) only for simple integrations.
 - Agents: Claude API. Default model: `claude-opus-5-5` for strategy and writing, `claude-haiku-5-5` for classification and checks.
-- Approval inbox: web portal plus Slack notifications.
-- Warehouse and dashboards: BigQuery, dbt, Looker Studio. GA4 and ad platform APIs as sources.
+- Approval inbox: web portal plus notifications (ntfy or email).
+- Warehouse and dashboards: BigQuery (inside its free tier), dbt Core, Looker Studio. GA4 and ad platform APIs as sources.
 - Language: TypeScript for engine and service code.
 
 ## 3. Files
@@ -46,6 +46,7 @@ engine/
   specs/approval-inbox.md           approval kinds, roles, SLAs, skip rules
   specs/compliance.md               how the compliance gate decides
   specs/compliance-rules.json       country rules as data
+  specs/free-tools.md               free and self-hosted tools for all 23 services
   specs/analytics.md                KPI dictionary, UTM standard, attribution
   specs/service-integration.md      checklist for each service thread
 ```

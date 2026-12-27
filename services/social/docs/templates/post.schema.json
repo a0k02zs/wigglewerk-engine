@@ -29,7 +29,7 @@
         "cta": {"type": "string"},
         "link": {"type": ["string", "null"], "format": "uri"},
         "alt_text": {"type": "string", "maxLength": 250},
-        "visual": {"type": "object", "description": "Canva template id and field values, or carousel slides"},
+        "visual": {"type": "object", "description": "Brand template id and field values, or carousel slides"},
         "video_brief": {"type": ["object", "null"]},
         "claims_used": {"type": "array", "items": {"type": "object", "required": ["text", "claim_id"], "properties": {"text": {"type": "string"}, "claim_id": {"type": "string"}}}},
         "new_claims": {"type": "array", "items": {"type": "string"}},

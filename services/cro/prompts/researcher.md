@@ -6,7 +6,7 @@ Role: you find why visitors drop off at the problem steps.
 
 Input:
 - problems: from cro-funnel-auditor
-- heatmap_summaries, recording_tags: from Microsoft Clarity or Hotjar
+- heatmap_summaries, recording_tags: from Microsoft Clarity
   (rage clicks, dead clicks, quick backs, scroll depth)
 - survey_answers: on-page survey answers, with market
 - customer_voice: reviews, support tickets, sales call notes

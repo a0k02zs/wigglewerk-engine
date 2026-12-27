@@ -47,7 +47,7 @@ Prices are set by the head of growth. These are scope packages, not prices.
 | Best ask moment | After delivery or first use (see §6) | After onboarding success, a renewal, or a high support score |
 | UGC type | Unboxing, try-on, before and after, short video | Case study, quote, logo use, webinar talk, LinkedIn post |
 | Rights signer | The person | The person **and** the company (logo and name need company approval) |
-| Community | Discord, Circle, Facebook Groups, WhatsApp Communities, Telegram (SG) | Slack or Circle, LinkedIn Group, customer advisory board |
+| Community | Discord, Discourse, Facebook Groups, WhatsApp Communities, Telegram (SG) | Discourse, LinkedIn Group, customer advisory board |
 | Main KPI | Review count and rating, UGC in ads | Reviews on G2-type sites, referenceable customers, product feedback, retention |
 
 ## 5. Lifecycle (8 stages, 6 gates)
@@ -107,7 +107,7 @@ Any payment for UGC rights is a contract and a payout. A person approves both (p
 
 ## 9. Community programme
 
-**Platform choice:** B2B: Slack or Circle. B2C: Discord (gaming, tech, young audience), Circle (courses, premium), WhatsApp Communities (GCC, SG), Facebook Groups (SG, older audiences). Pick 1 platform. Do not split a small community.
+**Platform choice:** B2B: Discourse, self-hosted. B2C: Discord (gaming, tech, young audience), Discourse (courses, premium), WhatsApp Communities (GCC, SG), Facebook Groups (SG, older audiences). Pick 1 platform. Do not split a small community.
 
 **Weekly rhythm (default):**
 

@@ -22,18 +22,18 @@ B2B clients use the full lead model (lead, MQL, SQL, opportunity). B2C clients u
 
 ## 3. Platform choice
 
-Use this rule. Do not let the agent choose the platform alone. The ops lead confirms it at gate G1.
+Use this rule. The default is free and self-hosted (`engine/specs/free-tools.md`). Keep a platform that the client already pays for. Do not let the agent choose the platform alone. The ops lead confirms it at gate G1.
 
 | Client situation | Recommended platform |
 |---|---|
-| B2B, under 50 sales users, no CRM or a small CRM | HubSpot (Marketing Hub Pro + Sales Hub Pro) |
-| B2B, over 50 sales users, complex territories or CPQ | Salesforce Sales Cloud + Account Engagement (Pardot) or HubSpot connector |
-| B2B already on Salesforce | Keep Salesforce. Add Account Engagement or Marketo for automation |
-| B2C e-commerce | Klaviyo for messages, HubSpot or the store platform as the record of customers |
-| B2C with stores, bookings or memberships | HubSpot or Salesforce, plus Braze or Klaviyo for messages |
+| B2B, under 50 sales users, no CRM or a small CRM | Twenty for the CRM and Mautic for the workflows, both self-hosted. HubSpot free is an option for 2 users or fewer |
+| B2B, over 50 sales users, complex territories or CPQ | Keep the client's own CRM. Without one, test Twenty first: it has no CPQ. Tell the client if a paid CRM is necessary |
+| B2B already on Salesforce | Keep Salesforce. Add Mautic for automation |
+| B2C e-commerce | Mautic for messages, the store platform as the record of customers |
+| B2C with stores, bookings or memberships | Twenty, plus Mautic for messages |
 | Data must stay in Saudi Arabia | Choose a platform and region that meets the Saudi PDPL transfer rules. Ask local counsel first (see `08-market-rules.md`) |
 
-Integration tools: n8n or Zapier for simple syncs. Clay for enrichment. Segment as the event pipe when the shared engine CDP uses it.
+Integration tools: Activepieces (self-hosted) for simple syncs. Public company registers and SpiderFoot (self-hosted) for enrichment. The engine event API is the event pipe.
 
 ## 4. The pipeline (7 stages)
 

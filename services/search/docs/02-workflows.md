@@ -1,6 +1,6 @@
 # Service 5: SEO, SEM and GEO — Automation workflow specs
 
-The orchestrator from the shared engine (plan: Inngest, with n8n or Zapier for app glue, and the Claude API for agents) runs these workflows. Each step names its trigger, the agent or tool, the input, the output and the engine call. The machine-readable form is `workflows.yaml`.
+The orchestrator from the shared engine (`engine/runtime`, with self-hosted Activepieces for app glue, and the Claude API for agents) runs these workflows. Each step names its trigger, the agent or tool, the input, the output and the engine call. The machine-readable form is `workflows.yaml`.
 
 Legend: **[A]** automatic step. **[G]** human approval gate (the workflow stops and waits in the approval inbox).
 
@@ -16,9 +16,9 @@ Trigger: `svc.search/client.onboarded` (sent by the portal when the client buys 
 |---|---|---|---|---|
 | 1 | A | Check access to GSC, Bing Webmaster Tools, GA4, Google Ads, Microsoft Ads, CMS, Merchant Center. List what is missing. | `access-checker` (API calls) | Access checklist. Missing items go to the client as tasks. |
 | 2 | A | Load the client brain: brand voice, products, personas, approved claims, banned words, competitors, markets. | engine `brain.get` | Context pack |
-| 3 | A | Technical crawl (up to 50,000 URLs on Growth). | Screaming Frog CLI or Sitebulb; PageSpeed Insights API; CrUX API | `crawl.json` |
+| 3 | A | Technical crawl (up to 50,000 URLs on Growth). | LibreCrawl, self-hosted; PageSpeed Insights API; CrUX API | `crawl.json` |
 | 4 | A | Write the technical audit. | **A1 Technical auditor** | Audit report (template T1) |
-| 5 | A | Pull GSC and Bing queries (16 months), backlink data, competitor gaps. | GSC API, Bing WMT API, Ahrefs or Semrush API | Raw keyword data |
+| 5 | A | Pull GSC and Bing queries (16 months), backlink data, competitor gaps. | GSC API, Bing WMT API (backlinks, competitors and keyword research are free there) | Raw keyword data |
 | 6 | A | Build keyword and question clusters for each market. | **A2 Keyword and question researcher** | Cluster sheet (T2) |
 | 7 | A | Build the GEO prompt set and run the baseline (3 runs on each engine). | **A3 GEO prompt designer** + GEO tracker | Prompt set (T7), baseline citation share |
 | 8 | A | Audit the SEM accounts (if they exist). | **A8 SEM auditor** | SEM audit |
@@ -75,7 +75,7 @@ Trigger: cron, Wednesday 03:00 UTC.
 
 | # | Type | Step | Agent / tool | Output |
 |---|---|---|---|---|
-| 1 | A | Run each tracked prompt on each engine in each market and language. Run 3 times, because answers vary. | AI visibility tracker (for example Profound, Peec AI, Otterly or Semrush AI toolkit) or our own runner on the engines' APIs with web search on | Raw answers |
+| 1 | A | Run each tracked prompt on each engine in each market and language. Run 3 times, because answers vary. | Our own runner (the engines' APIs charge for each call), or a person who checks the engines by hand for a small prompt set | Raw answers |
 | 2 | A | Parse: is the client named? Is a client URL cited? Which position? Which competitors? Which sources are cited? Sentiment. | **A9 GEO analyst** | Rows in `geo_observations` |
 | 3 | A | Compute citation share, mention share, average position, share of voice vs. competitors. | SQL in the warehouse | Metrics |
 | 4 | A | Find the sources that AI engines cite for prompts where the client is missing. Send them to PR (Service 14) and community (Service 18) as targets. | **A9** | Source gap list |

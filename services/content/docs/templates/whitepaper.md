@@ -1,7 +1,7 @@
 # Whitepaper or report — template
 
 Length: 2,500–5,000 words, 8–15 designed pages. Job: show expert insight or original data and capture B2B leads.
-Design: Canva brand template from the client brain. Output: PDF plus an ungated landing page summary.
+Design: Brand template (Penpot) from the client brain. Output: PDF plus an ungated landing page summary.
 
 ---
 

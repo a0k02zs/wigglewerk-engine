@@ -52,7 +52,7 @@ Every merge is logged with both record ids and the field values before the merge
 
 | Step | Type | Action |
 |---|---|---|
-| 1 | Agent | Call the enrichment tool (Clay, Apollo or ZoomInfo) with email and domain. |
+| 1 | Agent | Call the enrichment tool (public registers, company website, SpiderFoot) with the company domain. |
 | 2 | Agent | Fill only empty fields. Never overwrite a value that the person typed. |
 | 3 | Agent | Write `enrichment_source` and `enriched_at`. |
 | 4 | Rule | EU and UK: enrichment of a personal profile needs a legitimate interest assessment on file for the client (field `lia_on_file = true` on the client config). If it is false, enrich company fields only. |
@@ -151,7 +151,7 @@ Cart, browse and post-purchase flows belong to the Email marketing service (1). 
 |---|---|---|
 | 1 | Native | A change made in the CRM (for example a rep marks "do not contact") goes to the engine with `PUT .../consents`. A change made anywhere else reaches the engine first. |
 | 2 | Event | The engine sends `engine/consent.changed`. `crm_ops.consent_sync` mirrors it into the CRM within 5 minutes. The most strict value wins. |
-| 3 | Native | Suppress the contact in connected tools (Klaviyo, Braze, Twilio, ad audiences) with risk `remove`. |
+| 3 | Native | Suppress the contact in connected tools (email platform, push, SMS, ad audiences) with risk `remove`. |
 | 4 | Gate | A DSR (access, delete, correct) opens a `data_change` approval for `client_legal`. The agent prepares the data export or the delete list. A person approves. Erasure uses `DELETE /clients/{id}/contacts/{contact_id}`, which sends `engine/contact.erased`. |
 | 5 | Native | Log the request date and the done date. Legal deadlines are in `08-market-rules.md`. |
 

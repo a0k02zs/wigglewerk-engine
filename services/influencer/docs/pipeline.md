@@ -30,7 +30,7 @@ The plan has 9 stages. This build splits 2 of them, so the pipeline has 11 stage
 ### 2. Discover
 - **Trigger:** `campaign.planned`.
 - **Input:** market, platforms, audience persona, niche keywords, tier mix, exclusion list.
-- **Steps:** the discovery agent queries the creator tool (Modash or Upfluence API) for each market and platform. It pulls 3 to 5 times the needed creator count. It also searches the client's own followers and tagged posts for fans who are creators.
+- **Steps:** the discovery agent queries the creator tools (TikTok One, Meta creator marketplace, our own creator list) for each market and platform. It pulls 3 to 5 times the needed creator count. It also searches the client's own followers and tagged posts for fans who are creators.
 - **Output:** engine `parties` (`kind=creator`) with `attributes.status = found`.
 
 ### 3. Vet and score
@@ -54,7 +54,7 @@ The plan has 9 stages. This build splits 2 of them, so the pipeline has 11 stage
 ### 6. GATE: negotiate and contract
 - **Steps:** the negotiation agent drafts the offer from the fee method (`playbook.md` §5) and the term sheet (`templates.md` §4). It answers simple questions (dates, deliverables). A person agrees the fee, rights and exclusivity.
 - **Payload to gate:** creator, final fee, deliverables, rights, exclusivity, disclosure terms, market clauses, budget left.
-- **On approval:** the contract goes out from the approved template through DocuSign. Status `contracted` when both sides sign.
+- **On approval:** the contract goes out from the approved template through DocuSeal (self-hosted). Status `contracted` when both sides sign.
 - **Rules:** the agent never agrees a fee, never signs, and never promises a fee above the approved range.
 
 ### 7. Brief and ship
