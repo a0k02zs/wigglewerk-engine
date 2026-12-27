@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { api, HttpError } from "../api";
+import { Wordmark } from "./Brand";
 
 export interface Session { protected: boolean; signed_in: boolean }
 
@@ -40,7 +41,7 @@ export function AccessGate({ children }: { children: (session: Session, signOut:
   return (
     <div className="gate">
       <form className="card gate-card" onSubmit={submit}>
-        <div className="gate-brand"><span className="logo" aria-hidden>P</span><b>Wigglewerk Command Centre</b></div>
+        <div className="gate-brand"><Wordmark className="gate-logo" /><span className="brand-name">Command Centre</span></div>
         <label htmlFor="access-code">Access code</label>
         <input id="access-code" type="password" autoComplete="current-password" autoFocus required value={code} onChange={(e) => setCode(e.target.value)} aria-describedby={error ? "access-error" : undefined} />
         {error && <p id="access-error" className="bad-text" role="alert">{error}</p>}
