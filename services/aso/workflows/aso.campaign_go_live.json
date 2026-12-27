@@ -1,0 +1,58 @@
+{
+  "id": "aso.campaign_go_live",
+  "version": 1,
+  "service": "aso",
+  "description": "Starts on svc.campaigns/market.launched: publish the approved promotional text and custom product pages for the market.",
+  "trigger": {
+    "event": "svc.campaigns/market.launched"
+  },
+  "steps": [
+    {
+      "id": "assets",
+      "type": "tool",
+      "name": "Find the approved assets of the campaign",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.query",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: compliance at go-live",
+      "check": {
+        "kinds": [
+          "compliance"
+        ]
+      },
+      "needs": [
+        "assets"
+      ]
+    },
+    {
+      "id": "publish",
+      "type": "tool",
+      "name": "Publish promotional text and custom product pages",
+      "tool": {
+        "name": "app_store",
+        "action": "listing.submit",
+        "risk": "write_external"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the publish",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "publish"
+      ]
+    }
+  ]
+}

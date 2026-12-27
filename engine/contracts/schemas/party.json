@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://wigglewerk.marketing/contracts/v0/party.json",
-  "title": "A person who is not a customer contact: creator, talent, journalist, partner, affiliate, expert, vendor",
+  "title": "A person who is not a customer contact: creator, talent, journalist, partner, affiliate, expert, vendor, podcast guest",
   "type": "object",
   "properties": {
     "id": {
@@ -23,7 +23,8 @@
         "partner",
         "affiliate",
         "expert",
-        "vendor"
+        "vendor",
+        "guest"
       ]
     },
     "name": {

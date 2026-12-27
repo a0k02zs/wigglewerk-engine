@@ -1,0 +1,89 @@
+{
+  "id": "podcast.monthly_report",
+  "version": 1,
+  "service": "podcast",
+  "description": "Monthly show report. A person reviews it before the client sees it.",
+  "trigger": {
+    "cron": "0 7 1 * *"
+  },
+  "steps": [
+    {
+      "id": "kpis",
+      "type": "tool",
+      "name": "Pull KPIs for this month and last month",
+      "tool": {
+        "name": "engine",
+        "action": "metrics.query",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "stats",
+      "type": "tool",
+      "name": "Pull downloads, listeners and completion from the hosts",
+      "tool": {
+        "name": "podcast",
+        "action": "stats.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "report",
+      "type": "agent",
+      "name": "Write the report",
+      "agent": {
+        "prompt_ref": "podcast/reporter@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/reporter@1"
+      },
+      "needs": [
+        "kpis",
+        "stats"
+      ]
+    },
+    {
+      "id": "approve_report",
+      "type": "gate",
+      "name": "Report review",
+      "gate": {
+        "approval_kind": "report",
+        "required_roles": [
+          "creative_lead",
+          "analytics_lead"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "report"
+      },
+      "needs": [
+        "report"
+      ]
+    },
+    {
+      "id": "deliver",
+      "type": "tool",
+      "name": "Publish to the client portal",
+      "tool": {
+        "name": "engine",
+        "action": "reports.publish",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve_report"
+      ]
+    },
+    {
+      "id": "learn",
+      "type": "emit",
+      "name": "Write learnings to the brain",
+      "emit": {
+        "event": "engine/learning.recorded"
+      },
+      "needs": [
+        "deliver"
+      ]
+    }
+  ]
+}

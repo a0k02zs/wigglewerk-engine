@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reputation/mention_classifier@1",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sentiment": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "risk": {
+            "enum": [
+              "green",
+              "amber",
+              "red"
+            ]
+          },
+          "route": {
+            "enum": [
+              "community_reply",
+              "pr_escalation",
+              "support_ticket",
+              "fake_review_check",
+              "ai_fact_fix",
+              "monitor_only"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "sentiment",
+          "topics",
+          "risk",
+          "route",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_risk": {
+      "enum": [
+        "green",
+        "amber",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "items",
+    "summary",
+    "max_risk"
+  ],
+  "additionalProperties": false
+}

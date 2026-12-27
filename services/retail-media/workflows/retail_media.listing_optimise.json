@@ -1,0 +1,107 @@
+{
+  "id": "retail_media.listing_optimise",
+  "version": 1,
+  "service": "retail_media",
+  "description": "Rewrite the product detail page of 1 SKU, get approval and update the marketplace.",
+  "trigger": {
+    "event": "svc.retail_media/listing.requested"
+  },
+  "steps": [
+    {
+      "id": "product",
+      "type": "tool",
+      "name": "Read the product and its search terms",
+      "tool": {
+        "name": "retail_media",
+        "action": "catalog.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "write",
+      "type": "agent",
+      "name": "Write the product detail page",
+      "agent": {
+        "prompt_ref": "retail_media/listing_writer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "retail_media/listing_writer@1"
+      },
+      "needs": [
+        "product"
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "tool",
+      "name": "Check the marketplace field limits",
+      "tool": {
+        "name": "retail_media",
+        "action": "listing.check_limits",
+        "risk": "read"
+      },
+      "needs": [
+        "write"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance, fact",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance",
+          "fact"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "limits"
+      ]
+    },
+    {
+      "id": "approve_copy",
+      "type": "gate",
+      "name": "Approve the product page",
+      "gate": {
+        "approval_kind": "copy",
+        "required_roles": [
+          "content_lead",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "write"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "update",
+      "type": "tool",
+      "name": "Update the listing on the marketplace",
+      "tool": {
+        "name": "retail_media",
+        "action": "listing.update",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_copy"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the update",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "update"
+      ]
+    }
+  ]
+}

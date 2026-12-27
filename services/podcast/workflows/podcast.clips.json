@@ -1,0 +1,96 @@
+{
+  "id": "podcast.clips",
+  "version": 1,
+  "service": "podcast",
+  "description": "Pick clips from a published episode, check releases and send them to social media as a post set.",
+  "trigger": {
+    "event": "svc.podcast/episode.published"
+  },
+  "steps": [
+    {
+      "id": "pick",
+      "type": "agent",
+      "name": "Pick the clips",
+      "agent": {
+        "prompt_ref": "podcast/clip_picker@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/clip_picker@1"
+      }
+    },
+    {
+      "id": "rights",
+      "type": "tool",
+      "name": "Check releases for every person in each clip (G8)",
+      "tool": {
+        "name": "engine",
+        "action": "rights.check",
+        "risk": "read"
+      },
+      "needs": [
+        "pick"
+      ]
+    },
+    {
+      "id": "render",
+      "type": "tool",
+      "name": "Cut, caption and render the clips",
+      "tool": {
+        "name": "podcast",
+        "action": "clips.render",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "rights"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance, accessibility",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance",
+          "accessibility"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "render"
+      ]
+    },
+    {
+      "id": "approve_clips",
+      "type": "gate",
+      "name": "Approve the clips",
+      "gate": {
+        "approval_kind": "creative",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 24,
+        "on_reject": "fail",
+        "skip_if": "client.clips_auto_approve && steps.check.brand_score >= 90"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "subflow",
+      "name": "Post the clips through the social service",
+      "subflow": {
+        "workflow_id": "social.post_set",
+        "per": "steps.pick.output.clips"
+      },
+      "timeout": "3d",
+      "needs": [
+        "approve_clips"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ const engineSchema = JSON.parse(readFileSync(dir("vendor", "engine", "workflow-d
 const enums = JSON.parse(readFileSync(dir("vendor", "engine", "enums.json"), "utf8"));
 const workflows = loadWorkflows();
 
-const AD_PLATFORMS = ["ads_google", "ads_meta", "ads_linkedin", "ads_tiktok", "ads_snapchat"];
+const AD_PLATFORMS = ["ads_google", "ads_meta", "ads_linkedin", "ads_tiktok", "ads_snapchat", "retail_media"];
 
 const byId = (wf: Workflow, id: string) => wf.steps.find((s) => s.id === id) as WorkflowStep;
 const index = (wf: Workflow, id: string) => wf.steps.findIndex((s) => s.id === id);

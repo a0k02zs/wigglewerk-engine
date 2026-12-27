@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "podcast/episode_producer@1",
+  "type": "object",
+  "properties": {
+    "episode_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "guest_party_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "talking_points": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "segment",
+          "minutes",
+          "talking_points"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "intro_script": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outro_script": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ad_reads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sponsor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "script": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disclosure": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sponsor",
+          "script",
+          "disclosure"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fact_checks_needed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "episode_title",
+    "guest_party_id",
+    "outline",
+    "questions",
+    "intro_script",
+    "outro_script",
+    "ad_reads",
+    "fact_checks_needed"
+  ],
+  "additionalProperties": false
+}

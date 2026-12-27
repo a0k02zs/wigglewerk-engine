@@ -1,0 +1,106 @@
+{
+  "id": "reputation.onboard",
+  "version": 1,
+  "service": "reputation",
+  "description": "Set up monitoring for a new client: platforms, keywords, alert rules and the review growth plan.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "baseline",
+      "type": "tool",
+      "name": "Read current ratings and reviews per platform",
+      "tool": {
+        "name": "reviews",
+        "action": "reviews.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "competitors",
+      "type": "tool",
+      "name": "Read competitor ratings",
+      "tool": {
+        "name": "listings",
+        "action": "listings.read",
+        "risk": "read"
+      },
+      "needs": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "agent",
+      "name": "Plan platforms, alerts and review growth",
+      "agent": {
+        "prompt_ref": "reputation/reputation_strategist@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "reputation/reputation_strategist@1"
+      },
+      "needs": [
+        "competitors"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: compliance on the review plan",
+      "check": {
+        "kinds": [
+          "compliance"
+        ]
+      },
+      "needs": [
+        "plan"
+      ]
+    },
+    {
+      "id": "approve_plan",
+      "type": "gate",
+      "name": "Approve the reputation plan",
+      "gate": {
+        "approval_kind": "plan",
+        "required_roles": [
+          "pr_lead",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 72,
+        "on_reject": "fail",
+        "on_changes": "plan"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "monitors",
+      "type": "tool",
+      "name": "Create the listening monitors",
+      "tool": {
+        "name": "listening",
+        "action": "monitors.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve_plan"
+      ]
+    },
+    {
+      "id": "learn",
+      "type": "tool",
+      "name": "Write the plan to the brain",
+      "tool": {
+        "name": "engine",
+        "action": "learnings.write",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "monitors"
+      ]
+    }
+  ]
+}

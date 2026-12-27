@@ -75,6 +75,11 @@ const WHY: Record<ServiceCode, { B2B: string; B2C: string; cadence: string; weig
   events: { B2B: "Run webinars and trade-show plays that book meetings.", B2C: "Run launch events and pop-ups.", cadence: "1 webinar a month", weight: 0.7 },
   cro: { B2B: "Test demo and pricing pages to raise lead conversion.", B2C: "Test product, booking and checkout pages to raise conversion.", cadence: "2 tests a month", weight: 0.5 },
   community: { B2B: "Run a user community for product feedback and advocacy.", B2C: "Run a member community for reviews and repeat buyers.", cadence: "Daily moderation, weekly prompt", weight: 0.4 },
+  aso: { B2B: "Make the app easy to find and install in the App Store and Google Play.", B2C: "Raise app store rank and install rate with keywords, screenshots and tests.", cadence: "Monthly listing update, 1 store test a month", weight: 0.5 },
+  retail_media: { B2B: "Sell through Amazon Business and other marketplaces with clean listings.", B2C: "Win the marketplace search with strong listings and sponsored ads.", cadence: "Daily bid checks, weekly listing fixes", weight: 1.3 },
+  podcast: { B2B: "Run a branded show that builds trust with buyers and guests from target accounts.", B2C: "Run a show that builds a loyal audience and feeds social clips.", cadence: "2-4 episodes a month", weight: 0.6 },
+  reputation: { B2B: "Keep review sites and listings accurate and answered.", B2C: "Grow ratings and answer every review fast in every market.", cadence: "Hourly monitoring, weekly listings check", weight: 0.4 },
+  localisation: { B2B: "Localise every asset for each market language, with native review.", B2C: "Localise campaigns and product pages, including Arabic and French.", cadence: "On every asset for a non-English market", weight: 0.5 },
 };
 
 const UPLIFT: Record<string, number> = { leads: 0.25, mqls: 0.25, sqls: 0.3, revenue: 0.2, meetings_booked: 0.3, pipeline_value: 0.3, clicks: 0.15, impressions: 0.2, reach: 0.2 };

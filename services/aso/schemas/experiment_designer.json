@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aso/experiment_designer@1",
+  "type": "object",
+  "properties": {
+    "store": {
+      "enum": [
+        "apple",
+        "google"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_type": {
+      "enum": [
+        "icon",
+        "screenshots",
+        "short_description",
+        "feature_graphic",
+        "custom_product_page"
+      ]
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "change"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audience_pct": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "min_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "primary_metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stop_rule": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "store",
+    "locale",
+    "test_type",
+    "hypothesis",
+    "variants",
+    "audience_pct",
+    "min_days",
+    "primary_metric",
+    "stop_rule"
+  ],
+  "additionalProperties": false
+}

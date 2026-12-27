@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "localisation/qa_reviewer@1",
+  "type": "object",
+  "properties": {
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "meaning",
+              "omission",
+              "addition",
+              "glossary",
+              "register",
+              "format",
+              "spelling",
+              "length",
+              "placeholder"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "detail",
+          "severity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "needs_native_review": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "score",
+    "issues",
+    "needs_native_review"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "podcast/show_strategist@1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "enum": [
+        "interview",
+        "co_host",
+        "narrative",
+        "panel",
+        "solo"
+      ]
+    },
+    "positioning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_length_min": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cadence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "season_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "episode_ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "angle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "guest_type": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title",
+          "angle",
+          "guest_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "distribution": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "format",
+    "positioning",
+    "audience",
+    "episode_length_min",
+    "cadence",
+    "season_length",
+    "segments",
+    "episode_ideas",
+    "distribution",
+    "kpis"
+  ],
+  "additionalProperties": false
+}

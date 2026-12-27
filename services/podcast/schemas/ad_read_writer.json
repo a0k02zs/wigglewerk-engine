@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "podcast/ad_read_writer@1",
+  "type": "object",
+  "properties": {
+    "reads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "length_sec": {
+            "enum": [
+              15,
+              30,
+              60
+            ]
+          },
+          "script": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disclosure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "promo_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "claims_used": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "length_sec",
+          "script",
+          "disclosure",
+          "promo_code",
+          "claims_used"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "reads"
+  ],
+  "additionalProperties": false
+}

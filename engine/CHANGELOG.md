@@ -1,5 +1,16 @@
 # Engine contract changelog
 
+## 0.1.3 — 2026-12-27 (additive; 5 new services)
+
+Boss added 5 services. Each one has its own folder, agents, workflows, rules and tests, like the first 18.
+
+- **Services:** `enums.services` adds `aso` (19, app store optimisation), `retail_media` (20, marketplace and retail media), `podcast` (21, podcast production), `reputation` (22, review and reputation management) and `localisation` (23).
+- **Tools:** `enums.tool_registry` adds `app_store`, `retail_media`, `podcast`, `listings`, `listening` and `translation` (provider adapters, not built yet), and the service-local functions `aso`, `reputation` and `localisation`.
+- **Codes:** `channels` adds `app_store_listing`, `marketplace_listing` and `podcast_episode`. `artifact_kinds` adds `app_listing`, `product_listing`, `podcast_episode` and `glossary`. `party_kinds` adds `guest` (podcast guests); `party.json` and the `parties` check in `db/001_core.sql` and `db/002_runtime.sql` follow. `rights_scopes` adds `recording_release`; `rights-grant.json` follows.
+- **Campaigns:** `campaigns.launch` adds `activate_retail_media`. Retail media creates its campaigns paused in `retail_media.campaign_assets`, and Campaigns turns them on after the go-live gate, like the other ad platforms (G1).
+- **Reuse:** reputation sends review replies to `community.review_reply` and red issues to `pr.crisis`. Other services ask localisation for a job with the event `svc.localisation/job.requested`.
+- **Checks:** the lint and the simulator cover 170 workflows (30 new) with 0 errors.
+
 ## Rename to Wigglewerk — 2026-11-17 (contract version stays 0.1.2)
 
 The company was renamed from Pith to Wigglewerk on 2026-11-15. Every name changed in the same way: `Pith` to `Wigglewerk`, `pith` to `wigglewerk` and `PITH` to `WIGGLEWERK`. Nothing else changed.

@@ -1,6 +1,6 @@
 # Wigglewerk Command Centre
 
-One web app to monitor and operate all 18 Wigglewerk Marketing services. It works like an ERP for the agency: every client, every pipeline run, every approval and every KPI in one place.
+One web app to monitor and operate all 23 Wigglewerk Marketing services. It works like an ERP for the agency: every client, every pipeline run, every approval and every KPI in one place.
 
 The app reads the real engine contracts and pipelines from this repo. It uses **test data** for clients, runs and metrics until the engine runs with real clients.
 
@@ -8,7 +8,7 @@ The app reads the real engine contracts and pipelines from this repo. It uses **
 
 | Page | What you do there |
 |------|-------------------|
-| Command deck | See spend, revenue, ROAS and leads for 28 days, what needs you now (overdue and urgent approvals, failed runs, paused clients), and a health tile for each of the 18 services. |
+| Command deck | See spend, revenue, ROAS and leads for 28 days, what needs you now (overdue and urgent approvals, failed runs, paused clients), and a health tile for each of the 23 services. |
 | Approvals | The approval inbox from `engine/specs/approval-inbox.md`. Filter by your roles, overdue or urgent. Approve, request changes (with a comment) or reject. Bulk-approve items of one kind. |
 | Runs | Every workflow run. A run page shows each step with its type, tool risk, gate and status. You can send a waiting event, mark a task done, or cancel the run. |
 | Services | 1 workspace for each service: its pipelines (read from `services/*/workflows/*.json`), daily KPIs, runs and approvals, and links to the real tools the service uses (Meta Ads Manager, Google Ads, Runway and so on) and to its build pack in this repo. **Start run** starts any pipeline for a client and its markets. |

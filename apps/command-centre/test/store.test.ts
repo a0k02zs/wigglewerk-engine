@@ -20,8 +20,8 @@ function expectApiError(fn: () => unknown, status: number) {
 }
 
 describe("catalog", () => {
-  it("loads all 18 services and every workflow file from the repo", () => {
-    expect(SERVICES).toHaveLength(18);
+  it("loads all 23 services and every workflow file from the repo", () => {
+    expect(SERVICES).toHaveLength(23);
     expect(catalog.workflows.length).toBeGreaterThanOrEqual(100);
     for (const s of SERVICES) expect(s.workflow_count, s.code).toBeGreaterThan(0);
   });
@@ -226,7 +226,7 @@ describe("metrics", () => {
   it("groups by service and only returns canonical KPI codes", () => {
     const s = fresh();
     const rows = s.queryMetrics({ group_by: "service" });
-    expect(rows.length).toBe(18);
+    expect(rows.length).toBe(23);
     for (const r of rows) for (const k of Object.keys(r)) if (k !== "service") expect(catalog.kpis[k], k).toBeDefined();
   });
 });

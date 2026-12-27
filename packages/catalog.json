@@ -407,6 +407,111 @@
      "setup_gbp": 0
     }
    }
+  },
+  "aso": {
+   "number": 19,
+   "name": "App store optimisation",
+   "tiers": {
+    "starter": {
+     "name": "ASO Starter",
+     "monthly_gbp": 1200,
+     "setup_gbp": 0
+    },
+    "growth": {
+     "name": "ASO Growth",
+     "monthly_gbp": 2500,
+     "setup_gbp": 0
+    },
+    "scale": {
+     "name": "ASO Scale",
+     "monthly_gbp": 4500,
+     "setup_gbp": 0
+    }
+   }
+  },
+  "retail_media": {
+   "number": 20,
+   "name": "Marketplace and retail media",
+   "tiers": {
+    "starter": {
+     "name": "Marketplace Starter",
+     "monthly_gbp": 1800,
+     "setup_gbp": 0
+    },
+    "growth": {
+     "name": "Marketplace Growth",
+     "monthly_gbp": 3500,
+     "setup_gbp": 0
+    },
+    "scale": {
+     "name": "Marketplace Scale",
+     "monthly_gbp": 6500,
+     "setup_gbp": 0
+    }
+   }
+  },
+  "podcast": {
+   "number": 21,
+   "name": "Podcast production",
+   "tiers": {
+    "starter": {
+     "name": "Podcast Starter",
+     "monthly_gbp": 2000,
+     "setup_gbp": 0
+    },
+    "growth": {
+     "name": "Podcast Growth",
+     "monthly_gbp": 4000,
+     "setup_gbp": 0
+    },
+    "network": {
+     "name": "Podcast Network",
+     "monthly_gbp": 7500,
+     "setup_gbp": 0
+    }
+   }
+  },
+  "reputation": {
+   "number": 22,
+   "name": "Review and reputation management",
+   "tiers": {
+    "starter": {
+     "name": "Reputation Starter",
+     "monthly_gbp": 900,
+     "setup_gbp": 0
+    },
+    "growth": {
+     "name": "Reputation Growth",
+     "monthly_gbp": 2000,
+     "setup_gbp": 0
+    },
+    "scale": {
+     "name": "Reputation Scale",
+     "monthly_gbp": 4000,
+     "setup_gbp": 0
+    }
+   }
+  },
+  "localisation": {
+   "number": 23,
+   "name": "Localisation",
+   "tiers": {
+    "starter": {
+     "name": "Localise Starter",
+     "monthly_gbp": 800,
+     "setup_gbp": 0
+    },
+    "growth": {
+     "name": "Localise Growth",
+     "monthly_gbp": 2200,
+     "setup_gbp": 0
+    },
+    "global": {
+     "name": "Localise Global",
+     "monthly_gbp": 4500,
+     "setup_gbp": 0
+    }
+   }
   }
  },
  "foundation": [

@@ -1,0 +1,216 @@
+{
+  "id": "localisation.job",
+  "version": 1,
+  "service": "localisation",
+  "description": "Localise artifacts for other services: machine translation, post-edit, checks, native review when needed, and save the new artifacts.",
+  "trigger": {
+    "event": "svc.localisation/job.requested"
+  },
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "artifact_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_locales": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "requested_by": {
+        "type": "string"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "source",
+      "type": "tool",
+      "name": "Load the source artifacts",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.query",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "mt",
+      "type": "tool",
+      "name": "Machine translate with the translation memory",
+      "tool": {
+        "name": "translation",
+        "action": "mt.translate",
+        "risk": "read"
+      },
+      "needs": [
+        "source"
+      ]
+    },
+    {
+      "id": "edit",
+      "type": "agent",
+      "name": "Post-edit the translation",
+      "agent": {
+        "prompt_ref": "localisation/translator@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "localisation/translator@1"
+      },
+      "needs": [
+        "mt"
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "tool",
+      "name": "Check placeholders, length and glossary",
+      "tool": {
+        "name": "localisation",
+        "action": "rules.check",
+        "risk": "read"
+      },
+      "needs": [
+        "edit"
+      ]
+    },
+    {
+      "id": "qa",
+      "type": "agent",
+      "name": "Quality check",
+      "agent": {
+        "prompt_ref": "localisation/qa_reviewer@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "localisation/qa_reviewer@1"
+      },
+      "needs": [
+        "rules"
+      ]
+    },
+    {
+      "id": "culture",
+      "type": "agent",
+      "name": "Cultural and legal check",
+      "agent": {
+        "prompt_ref": "localisation/cultural_reviewer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "localisation/cultural_reviewer@1"
+      },
+      "needs": [
+        "qa"
+      ]
+    },
+    {
+      "id": "route",
+      "type": "branch",
+      "name": "Native review needed?",
+      "branch": {
+        "cases": [
+          {
+            "if": "steps.qa.output.needs_native_review || steps.culture.output.verdict != 'pass'",
+            "goto": "native"
+          }
+        ],
+        "else": "approve"
+      },
+      "needs": [
+        "culture"
+      ]
+    },
+    {
+      "id": "native",
+      "type": "gate",
+      "name": "Native editor review",
+      "gate": {
+        "approval_kind": "content",
+        "required_roles": [
+          "native_editor"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "edit"
+      },
+      "needs": [
+        "route"
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "gate",
+      "name": "Approve the localised copy",
+      "gate": {
+        "approval_kind": "content",
+        "required_roles": [
+          "content_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "skip_if": "client.localisation_auto_approve && steps.qa.output.score >= 95 && steps.culture.output.verdict == 'pass'"
+      },
+      "needs": [
+        "route",
+        "native"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "approve"
+      ]
+    },
+    {
+      "id": "save",
+      "type": "tool",
+      "name": "Save the localised artifacts",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "tm",
+      "type": "tool",
+      "name": "Update the translation memory",
+      "tool": {
+        "name": "translation",
+        "action": "memory.update",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "save"
+      ]
+    },
+    {
+      "id": "done",
+      "type": "emit",
+      "name": "Tell the requesting service",
+      "emit": {
+        "event": "svc.localisation/job.done"
+      },
+      "needs": [
+        "tm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "$comment": "Localisation rules per engine market code. Planning summary, not legal advice.",
+  "global": {
+    "expansion": {
+      "en": 1.0,
+      "de": 1.3,
+      "fr": 1.2,
+      "nl": 1.25,
+      "es": 1.25,
+      "it": 1.2,
+      "ar": 1.25,
+      "zh": 0.7,
+      "ms": 1.2,
+      "ta": 1.3
+    },
+    "rtl_languages": [
+      "ar",
+      "he",
+      "fa",
+      "ur"
+    ],
+    "native_review_below": 90,
+    "always_native": [
+      "legal",
+      "regulated",
+      "packaging",
+      "app_listing"
+    ]
+  },
+  "markets": {
+    "GB": {
+      "group": "UK",
+      "languages": [
+        "en-GB"
+      ],
+      "native_review_always": false,
+      "legal_language": "English",
+      "format": "dd/mm/yyyy, £1,234.50",
+      "notes": "British spelling (colour, organise)"
+    },
+    "US": {
+      "group": "NA",
+      "languages": [
+        "en-US"
+      ],
+      "native_review_always": false,
+      "legal_language": "English; Spanish often expected for consumer brands",
+      "format": "mm/dd/yyyy, $1,234.50",
+      "notes": "American spelling; imperial units"
+    },
+    "CA": {
+      "inherits": "US",
+      "languages": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "legal_language": "English and French on labels and packaging (federal)",
+      "format": "yyyy-mm-dd, $1,234.50 or 1 234,50 $",
+      "subdivisions": {
+        "CA-QC": {
+          "languages": [
+            "fr-CA",
+            "en-CA"
+          ],
+          "native_review_always": true,
+          "legal_language": "French must be predominant (Charter of the French Language, Bill 96)",
+          "notes": "Use Quebec French, not France French"
+        }
+      }
+    },
+    "SG": {
+      "group": "SG",
+      "languages": [
+        "en-SG",
+        "zh-SG",
+        "ms-SG",
+        "ta-SG"
+      ],
+      "native_review_always": false,
+      "legal_language": "English",
+      "format": "dd/mm/yyyy, S$1,234.50",
+      "notes": "British spelling; Simplified Chinese"
+    },
+    "AE": {
+      "group": "GCC",
+      "languages": [
+        "ar-AE",
+        "en-AE"
+      ],
+      "native_review_always": true,
+      "legal_language": "Arabic required on labels, contracts and many ads",
+      "format": "dd/mm/yyyy, AED 1,234.50; Western digits are common",
+      "notes": "Modern Standard Arabic; right to left layout; check Ramadan dates"
+    },
+    "SA": {
+      "inherits": "AE",
+      "languages": [
+        "ar-SA",
+        "en-SA"
+      ],
+      "legal_language": "Arabic required",
+      "notes": "Formal Modern Standard Arabic; Hijri dates often shown"
+    },
+    "QA": {
+      "inherits": "AE",
+      "languages": [
+        "ar-QA",
+        "en-QA"
+      ]
+    },
+    "KW": {
+      "inherits": "AE",
+      "languages": [
+        "ar-KW",
+        "en-KW"
+      ]
+    },
+    "BH": {
+      "inherits": "AE",
+      "languages": [
+        "ar-BH",
+        "en-BH"
+      ]
+    },
+    "OM": {
+      "inherits": "AE",
+      "languages": [
+        "ar-OM",
+        "en-OM"
+      ]
+    },
+    "EU_DEFAULT": {
+      "group": "EU",
+      "languages": [
+        "en-GB"
+      ],
+      "native_review_always": false,
+      "legal_language": "The language of the member state for consumer information",
+      "format": "dd.mm.yyyy or dd/mm/yyyy, 1.234,50 €",
+      "notes": "Use the national language in each market"
+    },
+    "DE": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "de-DE"
+      ],
+      "legal_language": "German for consumer information and the Impressum",
+      "notes": "Choose Sie or du in the glossary"
+    },
+    "FR": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "fr-FR"
+      ],
+      "legal_language": "French required in ads (Loi Toubon)",
+      "notes": "French typography: a space before : ; ! ?"
+    },
+    "NL": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "nl-NL"
+      ],
+      "legal_language": "Dutch for consumer information"
+    }
+  }
+}

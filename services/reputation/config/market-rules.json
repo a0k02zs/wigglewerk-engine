@@ -1,0 +1,134 @@
+{
+  "$comment": "Reputation rules per engine market code. Planning summary, not legal advice.",
+  "global": {
+    "spike_amber": 2,
+    "spike_red": 4,
+    "min_mentions": 10,
+    "fake_score_investigate": 60,
+    "reply_hours_negative": 24,
+    "reply_hours_other": 72
+  },
+  "markets": {
+    "GB": {
+      "group": "UK",
+      "languages": [
+        "en-GB"
+      ],
+      "gating_banned": true,
+      "incentives_allowed": false,
+      "law": "DMCC Act 2024: fake reviews and concealed incentivised reviews are banned; businesses must take steps to stop them",
+      "platforms": [
+        "Google",
+        "Trustpilot",
+        "Feefo"
+      ],
+      "defamation_note": "Defamation Act 2013: do not call a reviewer a liar in public"
+    },
+    "US": {
+      "group": "NA",
+      "languages": [
+        "en-US"
+      ],
+      "gating_banned": true,
+      "incentives_allowed": false,
+      "law": "FTC Rule on Consumer Reviews and Testimonials (16 CFR 465): fake reviews, review suppression and conditional incentives are banned; Consumer Review Fairness Act",
+      "platforms": [
+        "Google",
+        "Yelp",
+        "BBB",
+        "Trustpilot"
+      ],
+      "defamation_note": "Do not threaten reviewers with legal action (anti-SLAPP laws in many states)"
+    },
+    "CA": {
+      "inherits": "US",
+      "languages": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "law": "Competition Act: fake or misleading reviews are deceptive marketing"
+    },
+    "SG": {
+      "group": "SG",
+      "languages": [
+        "en-SG"
+      ],
+      "gating_banned": true,
+      "incentives_allowed": false,
+      "law": "Consumer Protection (Fair Trading) Act and ASAS Code",
+      "platforms": [
+        "Google",
+        "Facebook"
+      ],
+      "defamation_note": "Defamation Act 1957 applies to replies"
+    },
+    "AE": {
+      "group": "GCC",
+      "languages": [
+        "ar-AE",
+        "en-AE"
+      ],
+      "gating_banned": true,
+      "incentives_allowed": false,
+      "law": "Cybercrime law (Federal Decree-Law 34/2021): avoid naming or shaming reviewers; take a dispute private",
+      "platforms": [
+        "Google",
+        "Tripadvisor",
+        "Talabat"
+      ],
+      "defamation_note": "Insults and defamation online are criminal offences: replies stay neutral"
+    },
+    "SA": {
+      "inherits": "AE",
+      "languages": [
+        "ar-SA",
+        "en-SA"
+      ],
+      "law": "Anti-Cyber Crime Law: replies stay neutral and private"
+    },
+    "QA": {
+      "inherits": "AE"
+    },
+    "KW": {
+      "inherits": "AE"
+    },
+    "BH": {
+      "inherits": "AE"
+    },
+    "OM": {
+      "inherits": "AE"
+    },
+    "EU_DEFAULT": {
+      "group": "EU",
+      "languages": [
+        "en-GB"
+      ],
+      "gating_banned": true,
+      "incentives_allowed": false,
+      "law": "Omnibus Directive (2019/2161): say how reviews are checked; fake reviews are banned. DSA notice and action for reports",
+      "platforms": [
+        "Google",
+        "Trustpilot"
+      ],
+      "defamation_note": "National defamation law applies"
+    },
+    "DE": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "de-DE"
+      ],
+      "platforms": [
+        "Google",
+        "Trustpilot",
+        "ProvenExpert"
+      ]
+    },
+    "FR": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "fr-FR"
+      ],
+      "law": "Code de la consommation L111-7-2 and NF Z74-501 for review handling"
+    }
+  }
+}

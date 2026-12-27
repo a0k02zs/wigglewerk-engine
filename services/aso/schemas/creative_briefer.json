@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aso/creative_briefer@1",
+  "type": "object",
+  "properties": {
+    "store": {
+      "enum": [
+        "apple",
+        "google"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visual": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cluster": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "order",
+          "headline",
+          "visual",
+          "cluster"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "icon_ideas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "preview_video": {
+      "type": "object",
+      "properties": {
+        "needed": {
+          "type": "boolean"
+        },
+        "storyboard": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "needed",
+        "storyboard"
+      ],
+      "additionalProperties": false
+    },
+    "people_shown": {
+      "type": "boolean"
+    },
+    "rtl": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "store",
+    "locale",
+    "frames",
+    "icon_ideas",
+    "preview_video",
+    "people_shown",
+    "rtl"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retail_media/bid_optimiser@1",
+  "type": "object",
+  "properties": {
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_type": {
+            "enum": [
+              "keyword",
+              "target",
+              "campaign"
+            ]
+          },
+          "action": {
+            "enum": [
+              "raise_bid",
+              "lower_bid",
+              "pause",
+              "budget_change"
+            ]
+          },
+          "from": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "to": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "entity_id",
+          "entity_type",
+          "action",
+          "from",
+          "to",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "within_policy": {
+      "type": "boolean"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "changes",
+    "within_policy",
+    "flags"
+  ],
+  "additionalProperties": false
+}

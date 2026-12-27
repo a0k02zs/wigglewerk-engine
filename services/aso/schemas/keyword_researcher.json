@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aso/keyword_researcher@1",
+  "type": "object",
+  "properties": {
+    "store": {
+      "enum": [
+        "apple",
+        "google"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1
+          },
+          "volume_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "difficulty": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "relevance": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "intent": {
+            "enum": [
+              "brand",
+              "category",
+              "feature",
+              "competitor"
+            ]
+          },
+          "current_rank": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "term",
+          "volume_score",
+          "difficulty",
+          "relevance",
+          "intent",
+          "current_rank"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "name",
+          "terms"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "missing_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "store",
+    "locale",
+    "keywords",
+    "clusters",
+    "notes",
+    "missing_inputs"
+  ],
+  "additionalProperties": false
+}

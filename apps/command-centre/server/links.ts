@@ -54,6 +54,19 @@ export const PLATFORMS: Record<string, Platform> = {
   discord: { id: "discord", name: "Discord", url: "https://discord.com/app", what: "Community server" },
   circle: { id: "circle", name: "Circle", url: "https://login.circle.so/", what: "Community platform" },
   sprout: { id: "sprout", name: "Sprout Social", url: "https://app.sproutsocial.com/", what: "Social publishing and listening" },
+  app_store_connect: { id: "app_store_connect", name: "App Store Connect", url: "https://appstoreconnect.apple.com/", what: "Apple App Store listings and reviews" },
+  play_console: { id: "play_console", name: "Google Play Console", url: "https://play.google.com/console/", what: "Google Play listings and reviews" },
+  apptweak: { id: "apptweak", name: "AppTweak", url: "https://app.apptweak.com/", what: "App store keyword research" },
+  amazon_ads: { id: "amazon_ads", name: "Amazon Ads", url: "https://advertising.amazon.com/", what: "Amazon sponsored ads" },
+  seller_central: { id: "seller_central", name: "Amazon Seller Central", url: "https://sellercentral.amazon.com/", what: "Amazon product listings" },
+  walmart_connect: { id: "walmart_connect", name: "Walmart Connect", url: "https://advertising.walmart.com/", what: "Walmart retail media" },
+  riverside: { id: "riverside", name: "Riverside", url: "https://riverside.fm/dashboard", what: "Podcast recording" },
+  transistor: { id: "transistor", name: "Transistor", url: "https://dashboard.transistor.fm/", what: "Podcast hosting and stats" },
+  trustpilot: { id: "trustpilot", name: "Trustpilot Business", url: "https://businessapp.b2b.trustpilot.com/", what: "Reviews" },
+  google_business: { id: "google_business", name: "Google Business Profile", url: "https://business.google.com/", what: "Local listings and reviews" },
+  brand24: { id: "brand24", name: "Brand24", url: "https://app.brand24.com/", what: "Social and web listening" },
+  deepl: { id: "deepl", name: "DeepL", url: "https://www.deepl.com/translator", what: "Machine translation" },
+  phrase: { id: "phrase", name: "Phrase", url: "https://app.phrase.com/", what: "Translation memory and workflow" },
 };
 
 const BY_SERVICE: Record<ServiceCode, string[]> = {
@@ -75,6 +88,11 @@ const BY_SERVICE: Record<ServiceCode, string[]> = {
   events: ["zoom", "eventbrite", "hubspot", "linkedin_ads"],
   cro: ["hotjar", "vwo", "ga4", "gtm"],
   community: ["discord", "circle", "meta_business"],
+  aso: ["app_store_connect", "play_console", "apptweak"],
+  retail_media: ["amazon_ads", "seller_central", "walmart_connect"],
+  podcast: ["riverside", "descript", "transistor", "youtube"],
+  reputation: ["trustpilot", "google_business", "brand24"],
+  localisation: ["deepl", "phrase", "figma"],
 };
 
 const REPO = "https://github.com/a0k02zs/pith-engine";

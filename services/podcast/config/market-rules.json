@@ -1,0 +1,166 @@
+{
+  "$comment": "Podcast rules per engine market code. Planning summary, not legal advice.",
+  "global": {
+    "target_lufs": -16,
+    "lufs_tolerance": 1,
+    "true_peak_max_db": -1,
+    "length_tolerance_pct": 25,
+    "release_needed_for": [
+      "podcast",
+      "social_post",
+      "paid_ad"
+    ],
+    "clip_auto_approve_min_brand_score": 90
+  },
+  "markets": {
+    "GB": {
+      "group": "UK",
+      "languages": [
+        "en-GB"
+      ],
+      "weekend": [
+        "sat",
+        "sun"
+      ],
+      "sponsor_disclosure": "This episode is sponsored by",
+      "ad_rules": "CAP Code and ASA: ads must be obviously identifiable",
+      "regulated_topics": [
+        "financial promotions (FCA approval)",
+        "health claims"
+      ],
+      "music_licence": "PRS for Music and PPL for any commercial music"
+    },
+    "US": {
+      "group": "NA",
+      "languages": [
+        "en-US"
+      ],
+      "weekend": [
+        "sat",
+        "sun"
+      ],
+      "sponsor_disclosure": "This episode is sponsored by",
+      "ad_rules": "FTC Endorsement Guides: clear sponsor disclosure; host endorsements must reflect honest use",
+      "regulated_topics": [
+        "investment advice (SEC, FINRA)",
+        "health claims (FDA, FTC)"
+      ],
+      "music_licence": "Licence each track; no fair use for intros"
+    },
+    "CA": {
+      "inherits": "US",
+      "languages": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "ad_rules": "Competition Act and Ad Standards: disclose material connections"
+    },
+    "SG": {
+      "group": "SG",
+      "languages": [
+        "en-SG"
+      ],
+      "weekend": [
+        "sat",
+        "sun"
+      ],
+      "sponsor_disclosure": "This episode is sponsored by",
+      "ad_rules": "ASAS Code and IMDA content code; race and religion are sensitive topics",
+      "regulated_topics": [
+        "financial advice (MAS)",
+        "health products (HSA)"
+      ],
+      "music_licence": "COMPASS licence for music"
+    },
+    "AE": {
+      "group": "GCC",
+      "languages": [
+        "ar-AE",
+        "en-AE"
+      ],
+      "weekend": [
+        "sat",
+        "sun"
+      ],
+      "sponsor_disclosure": "This episode is sponsored by",
+      "ad_rules": "UAE Media Council: paid content is labelled; an advertiser permit may be needed",
+      "regulated_topics": [
+        "religion",
+        "politics",
+        "financial promotions (SCA)"
+      ],
+      "music_licence": "Licence each track"
+    },
+    "SA": {
+      "inherits": "AE",
+      "languages": [
+        "ar-SA",
+        "en-SA"
+      ],
+      "weekend": [
+        "fri",
+        "sat"
+      ],
+      "ad_rules": "GCAM rules; influencer and advertiser licence (Mawthooq) may be needed"
+    },
+    "QA": {
+      "inherits": "AE",
+      "weekend": [
+        "fri",
+        "sat"
+      ]
+    },
+    "KW": {
+      "inherits": "AE",
+      "weekend": [
+        "fri",
+        "sat"
+      ]
+    },
+    "BH": {
+      "inherits": "AE",
+      "weekend": [
+        "fri",
+        "sat"
+      ]
+    },
+    "OM": {
+      "inherits": "AE",
+      "weekend": [
+        "fri",
+        "sat"
+      ]
+    },
+    "EU_DEFAULT": {
+      "group": "EU",
+      "languages": [
+        "en-GB"
+      ],
+      "weekend": [
+        "sat",
+        "sun"
+      ],
+      "sponsor_disclosure": "This episode is sponsored by",
+      "ad_rules": "Unfair Commercial Practices Directive and AVMSD for video podcasts: sponsored content is identified",
+      "regulated_topics": [
+        "financial promotions",
+        "health claims"
+      ],
+      "music_licence": "Licence each track through the national collecting society"
+    },
+    "DE": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "de-DE"
+      ],
+      "sponsor_disclosure": "Werbung: Diese Folge wird gesponsert von"
+    },
+    "FR": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "fr-FR"
+      ],
+      "sponsor_disclosure": "Cet épisode est sponsorisé par"
+    }
+  }
+}

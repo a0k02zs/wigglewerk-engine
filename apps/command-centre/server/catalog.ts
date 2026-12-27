@@ -23,7 +23,7 @@ export interface MarketRules {
 
 export const catalog = catalogJson as unknown as Catalog;
 
-// Display names from the Wigglewerk plan (18 services). Lead roles from enums.json roles.
+// Display names from the Wigglewerk plan (23 services). Lead roles from enums.json roles.
 // Headline KPIs are canonical codes from enums.json kpis (count or money only, so they can be summed).
 const META: Record<ServiceCode, { name: string; lead_role: string; kpis: string[] }> = {
   email: { name: "Email marketing", lead_role: "account_lead", kpis: ["sends", "clicks", "revenue"] },
@@ -44,6 +44,11 @@ const META: Record<ServiceCode, { name: string; lead_role: string; kpis: string[
   events: { name: "Events and webinars", lead_role: "account_lead", kpis: ["registrations", "attendees", "leads"] },
   cro: { name: "CRO and landing pages", lead_role: "cro_lead", kpis: ["sessions", "conversions", "revenue"] },
   community: { name: "Community and UGC", lead_role: "community_manager", kpis: ["review_count", "ugc_reuse_count", "sessions"] },
+  aso: { name: "App store optimisation", lead_role: "seo_lead", kpis: ["impressions", "conversions", "review_count"] },
+  retail_media: { name: "Marketplace and retail media", lead_role: "performance_marketer", kpis: ["spend", "conversions", "revenue"] },
+  podcast: { name: "Podcast production", lead_role: "creative_lead", kpis: ["reach", "sessions", "leads"] },
+  reputation: { name: "Review and reputation management", lead_role: "pr_lead", kpis: ["review_count", "reach", "sessions"] },
+  localisation: { name: "Localisation", lead_role: "content_lead", kpis: ["pages_published", "sessions", "conversions"] },
 };
 
 export const SERVICE_CODES = (Object.entries(catalog.services) as [ServiceCode, number][])

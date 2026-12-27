@@ -1,0 +1,161 @@
+{
+  "$comment": "Marketplace and retail media rules per engine market code. Planning summary, not legal advice.",
+  "global": {
+    "max_auto_change_pct": 20,
+    "min_clicks_before_judging": 20,
+    "cpa_pause_pct": 50,
+    "cpa_pause_days": 3,
+    "harvest_min_orders": 2,
+    "negative_min_clicks": 15,
+    "min_bid": 0.1,
+    "budget_split": [
+      0.7,
+      0.2,
+      0.1
+    ]
+  },
+  "markets": {
+    "GB": {
+      "group": "UK",
+      "languages": [
+        "en-GB"
+      ],
+      "marketplaces": [
+        "amazon",
+        "tesco"
+      ],
+      "currency": "GBP",
+      "competitor_terms_allowed": true,
+      "price_claims_rule": "CMA unit pricing and DMCC Act: no fake urgency or drip pricing",
+      "vat_inclusive_prices": true
+    },
+    "US": {
+      "group": "NA",
+      "languages": [
+        "en-US"
+      ],
+      "marketplaces": [
+        "amazon",
+        "walmart",
+        "target"
+      ],
+      "currency": "USD",
+      "competitor_terms_allowed": true,
+      "price_claims_rule": "FTC: no fake reference prices; Made in USA claims need proof",
+      "vat_inclusive_prices": false
+    },
+    "CA": {
+      "inherits": "US",
+      "languages": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "marketplaces": [
+        "amazon",
+        "walmart"
+      ],
+      "currency": "CAD",
+      "price_claims_rule": "Competition Act: no drip pricing; French labels in Quebec"
+    },
+    "SG": {
+      "group": "SG",
+      "languages": [
+        "en-SG"
+      ],
+      "marketplaces": [
+        "shopee",
+        "lazada",
+        "amazon"
+      ],
+      "currency": "SGD",
+      "competitor_terms_allowed": true,
+      "price_claims_rule": "CPFTA: no false or misleading price claims",
+      "vat_inclusive_prices": true
+    },
+    "AE": {
+      "group": "GCC",
+      "languages": [
+        "ar-AE",
+        "en-AE"
+      ],
+      "marketplaces": [
+        "amazon",
+        "noon"
+      ],
+      "currency": "AED",
+      "competitor_terms_allowed": false,
+      "price_claims_rule": "Prices include VAT; Arabic product text required on noon",
+      "vat_inclusive_prices": true
+    },
+    "SA": {
+      "inherits": "AE",
+      "languages": [
+        "ar-SA",
+        "en-SA"
+      ],
+      "currency": "SAR"
+    },
+    "QA": {
+      "inherits": "AE",
+      "marketplaces": [
+        "amazon"
+      ],
+      "currency": "QAR"
+    },
+    "KW": {
+      "inherits": "AE",
+      "currency": "KWD"
+    },
+    "BH": {
+      "inherits": "AE",
+      "currency": "BHD"
+    },
+    "OM": {
+      "inherits": "AE",
+      "currency": "OMR"
+    },
+    "EU_DEFAULT": {
+      "group": "EU",
+      "languages": [
+        "en-GB"
+      ],
+      "marketplaces": [
+        "amazon"
+      ],
+      "currency": "EUR",
+      "competitor_terms_allowed": true,
+      "price_claims_rule": "Omnibus Directive: a price cut shows the lowest price of the last 30 days",
+      "vat_inclusive_prices": true
+    },
+    "DE": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "de-DE"
+      ],
+      "marketplaces": [
+        "amazon",
+        "zalando"
+      ]
+    },
+    "FR": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "fr-FR"
+      ],
+      "marketplaces": [
+        "amazon"
+      ]
+    },
+    "NL": {
+      "inherits": "EU_DEFAULT",
+      "languages": [
+        "nl-NL"
+      ],
+      "marketplaces": [
+        "bol",
+        "amazon",
+        "zalando"
+      ]
+    }
+  }
+}

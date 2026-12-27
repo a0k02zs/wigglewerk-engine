@@ -1,0 +1,141 @@
+{
+  "id": "podcast.show_launch",
+  "version": 1,
+  "service": "podcast",
+  "description": "Plan a new show or a new season, agree it, record the trailer and set up the feed.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "research",
+      "type": "tool",
+      "name": "Collect competitor shows and charts",
+      "tool": {
+        "name": "research",
+        "action": "sources.collect",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "plan",
+      "type": "agent",
+      "name": "Plan the show",
+      "agent": {
+        "prompt_ref": "podcast/show_strategist@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "podcast/show_strategist@1"
+      },
+      "needs": [
+        "research"
+      ]
+    },
+    {
+      "id": "approve_plan",
+      "type": "gate",
+      "name": "Approve the show plan",
+      "gate": {
+        "approval_kind": "plan",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 72,
+        "on_reject": "fail",
+        "on_changes": "plan"
+      },
+      "needs": [
+        "plan"
+      ]
+    },
+    {
+      "id": "trailer",
+      "type": "task",
+      "name": "Record the trailer",
+      "task": {
+        "title": "Record the 60 to 90 second trailer with the hosts and upload the audio",
+        "assignee_roles": [
+          "creative_lead"
+        ],
+        "due_hours": 168
+      },
+      "needs": [
+        "approve_plan"
+      ]
+    },
+    {
+      "id": "edit",
+      "type": "tool",
+      "name": "Edit and master the trailer",
+      "tool": {
+        "name": "podcast",
+        "action": "audio.edit",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "trailer"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "edit"
+      ]
+    },
+    {
+      "id": "approve_trailer",
+      "type": "gate",
+      "name": "Approve the trailer and the show art",
+      "gate": {
+        "approval_kind": "creative",
+        "required_roles": [
+          "creative_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "feed",
+      "type": "tool",
+      "name": "Create the show feed and submit it to Apple, Spotify and YouTube",
+      "tool": {
+        "name": "podcast",
+        "action": "show.create",
+        "risk": "write_external"
+      },
+      "needs": [
+        "approve_trailer"
+      ]
+    },
+    {
+      "id": "learn",
+      "type": "tool",
+      "name": "Write the show plan to the brain",
+      "tool": {
+        "name": "engine",
+        "action": "learnings.write",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "feed"
+      ]
+    }
+  ]
+}

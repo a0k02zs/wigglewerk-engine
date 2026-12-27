@@ -2,13 +2,13 @@
 
 The company was renamed from Pith to Wigglewerk on 2026-11-15. The GitHub repository is still named `pith-engine` until its owner renames it.
 
-The code for Wigglewerk Marketing: 18 marketing services that run as agent workflows on 1 shared engine, and the Command Centre web app that operates them.
+The code for Wigglewerk Marketing: 23 marketing services that run as agent workflows on 1 shared engine, and the Command Centre web app that operates them.
 
 ## Layout
 
 | Path | What it holds |
 |------|---------------|
-| `engine/` | The shared engine. Contracts (v0.1.2): `contracts/` (enums, JSON Schemas, OpenAPI), `specs/` (workflow, approval inbox, compliance, service integration), `db/` (SQL) and `scripts/`. Runtime: `runtime/` runs the workflows of every service with the guardrails in code, on memory or Postgres, with an HTTP API and a run simulator. The agent, tool and compliance adapters are not built yet. |
+| `engine/` | The shared engine. Contracts (v0.1.3): `contracts/` (enums, JSON Schemas, OpenAPI), `specs/` (workflow, approval inbox, compliance, service integration), `db/` (SQL) and `scripts/`. Runtime: `runtime/` runs the workflows of every service with the guardrails in code, on memory or Postgres, with an HTTP API and a run simulator. The agent, tool and compliance adapters are not built yet. |
 | `services/<name>/` | 1 folder for each service: workflows (`workflows/*.json`), prompts, schemas, rules code and tests. |
 | `apps/command-centre/` | The operations web app (React UI and Hono API). It runs on test data. Live at https://pithaimarketing.vercel.app. |
 | `packages/` | The 120 sellable packages (5 regions x 8 industries x 3 tiers). Prices are indicative. |
@@ -26,6 +26,9 @@ The code for Wigglewerk Marketing: 18 marketing services that run as agent workf
 | 7 | Content marketing | `content` | 16 | Events and webinars | `events` |
 | 8 | Account-based marketing | `abm` | 17 | CRO and landing pages | `cro` |
 | 9 | Marketing automation and CRM ops | `crm_ops` | 18 | Community and UGC | `community` |
+| 19 | App store optimisation | `aso` | 22 | Review and reputation management | `reputation` |
+| 20 | Marketplace and retail media | `retail-media` | 23 | Localisation | `localisation` |
+| 21 | Podcast production | `podcast` | | | |
 
 ## Checks
 

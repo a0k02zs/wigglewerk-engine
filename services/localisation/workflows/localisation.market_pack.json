@@ -1,0 +1,97 @@
+{
+  "id": "localisation.market_pack",
+  "version": 1,
+  "service": "localisation",
+  "description": "Build the glossary and style guide for a new language and save them to the brain after native review.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "samples",
+      "type": "tool",
+      "name": "Collect approved source copy",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.query",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "glossary",
+      "type": "agent",
+      "name": "Build the glossary and style guide",
+      "agent": {
+        "prompt_ref": "localisation/glossary_builder@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "localisation/glossary_builder@1"
+      },
+      "needs": [
+        "samples"
+      ]
+    },
+    {
+      "id": "native",
+      "type": "gate",
+      "name": "Native editor review of the glossary",
+      "gate": {
+        "approval_kind": "template",
+        "required_roles": [
+          "native_editor"
+        ],
+        "required_count": 1,
+        "sla_hours": 72,
+        "on_reject": "fail",
+        "on_changes": "glossary"
+      },
+      "needs": [
+        "glossary"
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "gate",
+      "name": "Client approval of the glossary",
+      "gate": {
+        "approval_kind": "template",
+        "required_roles": [
+          "content_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 72,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "native"
+      ]
+    },
+    {
+      "id": "save",
+      "type": "tool",
+      "name": "Save the glossary to the brain",
+      "tool": {
+        "name": "engine",
+        "action": "brain.save_draft",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve"
+      ]
+    },
+    {
+      "id": "tm",
+      "type": "tool",
+      "name": "Load the glossary into the translation tool",
+      "tool": {
+        "name": "translation",
+        "action": "glossary.update",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "save"
+      ]
+    }
+  ]
+}

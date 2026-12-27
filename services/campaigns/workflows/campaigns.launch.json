@@ -352,6 +352,19 @@
       }
     },
     {
+      "id": "activate_retail_media",
+      "type": "tool",
+      "needs": [
+        "approve_go_live"
+      ],
+      "name": "Turn on the approved budget in the first market (retail_media: Amazon, Walmart, noon; no-op when the platform has no approved budget)",
+      "tool": {
+        "name": "retail_media",
+        "action": "campaigns.activate",
+        "risk": "spend"
+      }
+    },
+    {
       "id": "emit_launched",
       "type": "emit",
       "needs": [
@@ -359,7 +372,8 @@
         "activate_meta",
         "activate_linkedin",
         "activate_tiktok",
-        "activate_snapchat"
+        "activate_snapchat",
+        "activate_retail_media"
       ],
       "name": "Channels publish only after this event, per market",
       "emit": {

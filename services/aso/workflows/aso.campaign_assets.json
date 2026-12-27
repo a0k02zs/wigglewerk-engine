@@ -1,0 +1,95 @@
+{
+  "id": "aso.campaign_assets",
+  "version": 1,
+  "service": "aso",
+  "description": "Campaign child run: write promotional text and a custom product page for a campaign, then finish with the artifact_ids. aso.campaign_go_live publishes them after svc.campaigns/market.launched.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "write",
+      "type": "agent",
+      "name": "Write promotional text and custom product page copy",
+      "agent": {
+        "prompt_ref": "aso/listing_writer@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/listing_writer@1"
+      }
+    },
+    {
+      "id": "brief",
+      "type": "agent",
+      "name": "Write the custom product page screenshot brief",
+      "agent": {
+        "prompt_ref": "aso/creative_briefer@1",
+        "model": "claude-sonnet-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/creative_briefer@1"
+      },
+      "needs": [
+        "write"
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "name": "Checks: brand, compliance, fact",
+      "check": {
+        "kinds": [
+          "brand",
+          "compliance",
+          "fact"
+        ],
+        "min_brand_score": 80
+      },
+      "needs": [
+        "brief"
+      ]
+    },
+    {
+      "id": "approve",
+      "type": "gate",
+      "name": "Approve the campaign listing assets",
+      "gate": {
+        "approval_kind": "copy",
+        "required_roles": [
+          "seo_lead",
+          "client_approver"
+        ],
+        "required_count": 1,
+        "sla_hours": 48,
+        "on_reject": "fail",
+        "on_changes": "write"
+      },
+      "needs": [
+        "check"
+      ]
+    },
+    {
+      "id": "register",
+      "type": "tool",
+      "name": "Register the assets with the campaign id",
+      "tool": {
+        "name": "engine",
+        "action": "artifacts.create",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve"
+      ]
+    },
+    {
+      "id": "finish",
+      "type": "emit",
+      "name": "Report the artifact_ids to campaigns",
+      "emit": {
+        "event": "svc.aso/campaign_assets.ready"
+      },
+      "needs": [
+        "register"
+      ]
+    }
+  ]
+}

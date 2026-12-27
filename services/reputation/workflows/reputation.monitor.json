@@ -1,0 +1,155 @@
+{
+  "id": "reputation.monitor",
+  "version": 1,
+  "service": "reputation",
+  "description": "Hourly: read new reviews and mentions, sort them and send each one to the right place.",
+  "trigger": {
+    "cron": "0 * * * *"
+  },
+  "steps": [
+    {
+      "id": "reviews",
+      "type": "tool",
+      "name": "Read new reviews",
+      "tool": {
+        "name": "reviews",
+        "action": "reviews.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "mentions",
+      "type": "tool",
+      "name": "Read new mentions",
+      "tool": {
+        "name": "listening",
+        "action": "mentions.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "classify",
+      "type": "agent",
+      "name": "Sort the reviews and mentions",
+      "agent": {
+        "prompt_ref": "reputation/mention_classifier@1",
+        "model": "claude-haiku-5-5",
+        "reads_brain": true,
+        "output_schema": "reputation/mention_classifier@1"
+      },
+      "needs": [
+        "reviews",
+        "mentions"
+      ]
+    },
+    {
+      "id": "alert",
+      "type": "tool",
+      "name": "Check the alert rules and the spike rule",
+      "tool": {
+        "name": "reputation",
+        "action": "alert.level",
+        "risk": "read"
+      },
+      "needs": [
+        "classify"
+      ]
+    },
+    {
+      "id": "replies",
+      "type": "subflow",
+      "name": "Reply to reviews through the community service",
+      "subflow": {
+        "workflow_id": "community.review_reply",
+        "per": "steps.classify.output.items.filter(i, i.route == 'community_reply')"
+      },
+      "timeout": "2d",
+      "needs": [
+        "alert"
+      ]
+    },
+    {
+      "id": "fake",
+      "type": "emit",
+      "name": "Send suspected fake reviews to the check",
+      "emit": {
+        "event": "svc.reputation/fake_review.suspected"
+      },
+      "needs": [
+        "alert"
+      ]
+    },
+    {
+      "id": "route",
+      "type": "branch",
+      "name": "Red issue?",
+      "branch": {
+        "cases": [
+          {
+            "if": "steps.alert.output.level == 'red' || steps.classify.output.max_risk == 'red'",
+            "goto": "triage"
+          }
+        ],
+        "else": "record"
+      },
+      "needs": [
+        "replies",
+        "fake"
+      ]
+    },
+    {
+      "id": "triage",
+      "type": "agent",
+      "name": "Assess the issue and write the holding statement",
+      "agent": {
+        "prompt_ref": "reputation/risk_triager@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "reputation/risk_triager@1"
+      },
+      "needs": [
+        "route"
+      ]
+    },
+    {
+      "id": "escalation",
+      "type": "gate",
+      "name": "Escalate to the PR lead and the client",
+      "gate": {
+        "approval_kind": "escalation",
+        "required_roles": [
+          "pr_lead",
+          "account_lead"
+        ],
+        "required_count": 1,
+        "sla_hours": 1,
+        "on_reject": "fail"
+      },
+      "needs": [
+        "triage"
+      ]
+    },
+    {
+      "id": "crisis",
+      "type": "subflow",
+      "name": "Run the PR crisis workflow",
+      "subflow": {
+        "workflow_id": "pr.crisis"
+      },
+      "needs": [
+        "escalation"
+      ]
+    },
+    {
+      "id": "record",
+      "type": "emit",
+      "name": "Record the batch",
+      "emit": {
+        "event": "engine/outbound.recorded"
+      },
+      "needs": [
+        "route"
+      ]
+    }
+  ]
+}

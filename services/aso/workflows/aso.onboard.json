@@ -1,0 +1,92 @@
+{
+  "id": "aso.onboard",
+  "version": 1,
+  "service": "aso",
+  "description": "Audit the live listing in each store and locale, research keywords and agree the 90-day plan.",
+  "trigger": {
+    "manual": true
+  },
+  "steps": [
+    {
+      "id": "listing",
+      "type": "tool",
+      "name": "Read the live listings, ratings and ranks",
+      "tool": {
+        "name": "app_store",
+        "action": "listings.read",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "keyword_data",
+      "type": "tool",
+      "name": "Pull keyword popularity, difficulty and competitors",
+      "tool": {
+        "name": "app_store",
+        "action": "keywords.research",
+        "risk": "read"
+      }
+    },
+    {
+      "id": "research",
+      "type": "agent",
+      "name": "Score and group the keywords",
+      "agent": {
+        "prompt_ref": "aso/keyword_researcher@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/keyword_researcher@1"
+      },
+      "needs": [
+        "listing",
+        "keyword_data"
+      ]
+    },
+    {
+      "id": "report",
+      "type": "agent",
+      "name": "Write the audit and the 90-day plan",
+      "agent": {
+        "prompt_ref": "aso/reporter@1",
+        "model": "claude-opus-5-5",
+        "reads_brain": true,
+        "output_schema": "aso/reporter@1"
+      },
+      "needs": [
+        "research"
+      ]
+    },
+    {
+      "id": "approve_plan",
+      "type": "gate",
+      "name": "Approve the ASO plan",
+      "gate": {
+        "approval_kind": "plan",
+        "required_roles": [
+          "seo_lead",
+          "client_approver"
+        ],
+        "required_count": 2,
+        "sla_hours": 72,
+        "on_reject": "fail",
+        "on_changes": "research"
+      },
+      "needs": [
+        "report"
+      ]
+    },
+    {
+      "id": "learn",
+      "type": "tool",
+      "name": "Write the keyword map to the brain",
+      "tool": {
+        "name": "engine",
+        "action": "learnings.write",
+        "risk": "write_internal"
+      },
+      "needs": [
+        "approve_plan"
+      ]
+    }
+  ]
+}
