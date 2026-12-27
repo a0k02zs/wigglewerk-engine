@@ -57,7 +57,7 @@
       "type": "task",
       "name": "Record the episode",
       "task": {
-        "title": "Record the episode with the guest (Riverside or in the studio) and upload the raw tracks",
+        "title": "Record the episode with the guest (Jitsi call with a local track per speaker, or in the studio) and upload the raw tracks",
         "assignee_roles": [
           "creative_lead"
         ],

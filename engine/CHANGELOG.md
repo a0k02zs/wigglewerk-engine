@@ -1,5 +1,9 @@
 # Engine contract changelog
 
+## Free and self-hosted tools for services 19 to 23 — 2026-12-27 (contract version stays 0.1.3)
+
+Boss decided that these 5 services use only free or self-hosted tools. The descriptions of `app_store`, `podcast`, `listings`, `listening` and `translation` in `enums.tool_registry` name the new tools. No tool name, action name, schema or event changed, so no workflow changes its behaviour. The adapters are still not built.
+
 ## 0.1.3 — 2026-12-27 (additive; 5 new services)
 
 Boss added 5 services. Each one has its own folder, agents, workflows, rules and tests, like the first 18.

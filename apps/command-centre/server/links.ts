@@ -56,17 +56,21 @@ export const PLATFORMS: Record<string, Platform> = {
   sprout: { id: "sprout", name: "Sprout Social", url: "https://app.sproutsocial.com/", what: "Social publishing and listening" },
   app_store_connect: { id: "app_store_connect", name: "App Store Connect", url: "https://appstoreconnect.apple.com/", what: "Apple App Store listings and reviews" },
   play_console: { id: "play_console", name: "Google Play Console", url: "https://play.google.com/console/", what: "Google Play listings and reviews" },
-  apptweak: { id: "apptweak", name: "AppTweak", url: "https://app.apptweak.com/", what: "App store keyword research" },
   amazon_ads: { id: "amazon_ads", name: "Amazon Ads", url: "https://advertising.amazon.com/", what: "Amazon sponsored ads" },
   seller_central: { id: "seller_central", name: "Amazon Seller Central", url: "https://sellercentral.amazon.com/", what: "Amazon product listings" },
   walmart_connect: { id: "walmart_connect", name: "Walmart Connect", url: "https://advertising.walmart.com/", what: "Walmart retail media" },
-  riverside: { id: "riverside", name: "Riverside", url: "https://riverside.fm/dashboard", what: "Podcast recording" },
-  transistor: { id: "transistor", name: "Transistor", url: "https://dashboard.transistor.fm/", what: "Podcast hosting and stats" },
   trustpilot: { id: "trustpilot", name: "Trustpilot Business", url: "https://businessapp.b2b.trustpilot.com/", what: "Reviews" },
   google_business: { id: "google_business", name: "Google Business Profile", url: "https://business.google.com/", what: "Local listings and reviews" },
-  brand24: { id: "brand24", name: "Brand24", url: "https://app.brand24.com/", what: "Social and web listening" },
-  deepl: { id: "deepl", name: "DeepL", url: "https://www.deepl.com/translator", what: "Machine translation" },
-  phrase: { id: "phrase", name: "Phrase", url: "https://app.phrase.com/", what: "Translation memory and workflow" },
+  // Self-hosted tools link to the project page until Wigglewerk runs its own server.
+  aso_lib: { id: "aso_lib", name: "aso keyword library", url: "https://github.com/facundoolano/aso", what: "App store keyword research (self-hosted)" },
+  changedetection: { id: "changedetection", name: "changedetection.io", url: "https://github.com/dgtlmoon/changedetection.io", what: "Watches public pages for changes (self-hosted)" },
+  jitsi: { id: "jitsi", name: "Jitsi Meet", url: "https://jitsi.org/", what: "Remote podcast calls (self-hosted)" },
+  audacity: { id: "audacity", name: "Audacity", url: "https://www.audacityteam.org/", what: "Podcast recording and editing (desktop app)" },
+  castopod: { id: "castopod", name: "Castopod", url: "https://castopod.org/", what: "Podcast hosting and stats (self-hosted)" },
+  searxng: { id: "searxng", name: "SearXNG", url: "https://docs.searxng.org/", what: "Web and news mentions (self-hosted)" },
+  weblate: { id: "weblate", name: "Weblate", url: "https://weblate.org/", what: "Translation memory and workflow (self-hosted)" },
+  libretranslate: { id: "libretranslate", name: "LibreTranslate", url: "https://docs.libretranslate.com/", what: "Machine translation (self-hosted)" },
+  penpot: { id: "penpot", name: "Penpot", url: "https://penpot.app/", what: "Layout checks for translated designs (self-hosted)" },
 };
 
 const BY_SERVICE: Record<ServiceCode, string[]> = {
@@ -88,11 +92,11 @@ const BY_SERVICE: Record<ServiceCode, string[]> = {
   events: ["zoom", "eventbrite", "hubspot", "linkedin_ads"],
   cro: ["hotjar", "vwo", "ga4", "gtm"],
   community: ["discord", "circle", "meta_business"],
-  aso: ["app_store_connect", "play_console", "apptweak"],
+  aso: ["app_store_connect", "play_console", "aso_lib", "changedetection"],
   retail_media: ["amazon_ads", "seller_central", "walmart_connect"],
-  podcast: ["riverside", "descript", "transistor", "youtube"],
-  reputation: ["trustpilot", "google_business", "brand24"],
-  localisation: ["deepl", "phrase", "figma"],
+  podcast: ["jitsi", "audacity", "castopod", "youtube"],
+  reputation: ["trustpilot", "google_business", "searxng", "changedetection"],
+  localisation: ["weblate", "libretranslate", "penpot"],
 };
 
 const REPO = "https://github.com/a0k02zs/pith-engine";

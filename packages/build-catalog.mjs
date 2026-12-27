@@ -37,11 +37,12 @@ const SERVICES = {
   events: { n: 16, name: "Events and webinars", tiers: { webinar_starter: ["Webinar Starter", 2500], pipeline: ["Pipeline Webinars", 5500], programme: ["Events Programme", 11000] } },
   cro: { n: 17, name: "CRO and landing pages", tiers: { starter: ["Starter", 2500], growth: ["Growth", 5000], scale: ["Scale", 9000] } },
   community: { n: 18, name: "Community and UGC", tiers: { review_engine: ["Review Engine", 1500], community_builder: ["Community Builder", 3000], ugc_studio: ["UGC Studio", 3500], full_advocacy: ["Full Advocacy", 7000] } },
-  aso: { n: 19, name: "App store optimisation", tiers: { starter: ["ASO Starter", 1200], growth: ["ASO Growth", 2500], scale: ["ASO Scale", 4500] } },
-  retail_media: { n: 20, name: "Marketplace and retail media", tiers: { starter: ["Marketplace Starter", 1800], growth: ["Marketplace Growth", 3500], scale: ["Marketplace Scale", 6500] } },
-  podcast: { n: 21, name: "Podcast production", tiers: { starter: ["Podcast Starter", 2000], growth: ["Podcast Growth", 4000], network: ["Podcast Network", 7500] } },
-  reputation: { n: 22, name: "Review and reputation management", tiers: { starter: ["Reputation Starter", 900], growth: ["Reputation Growth", 2000], scale: ["Reputation Scale", 4000] } },
-  localisation: { n: 23, name: "Localisation", tiers: { starter: ["Localise Starter", 800], growth: ["Localise Growth", 2200], global: ["Localise Global", 4500] } },
+  // Services 19-23: average market rates, December 2026. Method and sources: packages/README.md.
+  aso: { n: 19, name: "App store optimisation", tiers: { starter: ["ASO Starter", 2100], growth: ["ASO Growth", 3450], scale: ["ASO Scale", 7700] } },
+  retail_media: { n: 20, name: "Marketplace and retail media", tiers: { starter: ["Marketplace Starter", 1900], growth: ["Marketplace Growth", 4250], scale: ["Marketplace Scale", 8650] } },
+  podcast: { n: 21, name: "Podcast production", tiers: { starter: ["Podcast Starter", 1250], growth: ["Podcast Growth", 3000], network: ["Podcast Network", 11900] } },
+  reputation: { n: 22, name: "Review and reputation management", tiers: { starter: ["Reputation Starter", 1650], growth: ["Reputation Growth", 4250], scale: ["Reputation Scale", 7700] } },
+  localisation: { n: 23, name: "Localisation", tiers: { starter: ["Localise Starter", 950], growth: ["Localise Growth", 3800], global: ["Localise Global", 8400] } },
 };
 
 // Every package starts with the same foundation (brand pack: "Package A for every new client";

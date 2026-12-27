@@ -414,17 +414,17 @@
    "tiers": {
     "starter": {
      "name": "ASO Starter",
-     "monthly_gbp": 1200,
+     "monthly_gbp": 2100,
      "setup_gbp": 0
     },
     "growth": {
      "name": "ASO Growth",
-     "monthly_gbp": 2500,
+     "monthly_gbp": 3450,
      "setup_gbp": 0
     },
     "scale": {
      "name": "ASO Scale",
-     "monthly_gbp": 4500,
+     "monthly_gbp": 7700,
      "setup_gbp": 0
     }
    }
@@ -435,17 +435,17 @@
    "tiers": {
     "starter": {
      "name": "Marketplace Starter",
-     "monthly_gbp": 1800,
+     "monthly_gbp": 1900,
      "setup_gbp": 0
     },
     "growth": {
      "name": "Marketplace Growth",
-     "monthly_gbp": 3500,
+     "monthly_gbp": 4250,
      "setup_gbp": 0
     },
     "scale": {
      "name": "Marketplace Scale",
-     "monthly_gbp": 6500,
+     "monthly_gbp": 8650,
      "setup_gbp": 0
     }
    }
@@ -456,17 +456,17 @@
    "tiers": {
     "starter": {
      "name": "Podcast Starter",
-     "monthly_gbp": 2000,
+     "monthly_gbp": 1250,
      "setup_gbp": 0
     },
     "growth": {
      "name": "Podcast Growth",
-     "monthly_gbp": 4000,
+     "monthly_gbp": 3000,
      "setup_gbp": 0
     },
     "network": {
      "name": "Podcast Network",
-     "monthly_gbp": 7500,
+     "monthly_gbp": 11900,
      "setup_gbp": 0
     }
    }
@@ -477,17 +477,17 @@
    "tiers": {
     "starter": {
      "name": "Reputation Starter",
-     "monthly_gbp": 900,
+     "monthly_gbp": 1650,
      "setup_gbp": 0
     },
     "growth": {
      "name": "Reputation Growth",
-     "monthly_gbp": 2000,
+     "monthly_gbp": 4250,
      "setup_gbp": 0
     },
     "scale": {
      "name": "Reputation Scale",
-     "monthly_gbp": 4000,
+     "monthly_gbp": 7700,
      "setup_gbp": 0
     }
    }
@@ -498,17 +498,17 @@
    "tiers": {
     "starter": {
      "name": "Localise Starter",
-     "monthly_gbp": 800,
+     "monthly_gbp": 950,
      "setup_gbp": 0
     },
     "growth": {
      "name": "Localise Growth",
-     "monthly_gbp": 2200,
+     "monthly_gbp": 3800,
      "setup_gbp": 0
     },
     "global": {
      "name": "Localise Global",
-     "monthly_gbp": 4500,
+     "monthly_gbp": 8400,
      "setup_gbp": 0
     }
    }
